@@ -32,6 +32,23 @@ The seed data was written from general knowledge and has **not** been checked ag
 1. PWA (installable from the browser, works offline after first load).
 2. Tauri 2 desktop installers (.dmg / .exe) built by GitHub Actions. Unsigned at first, so users click through the first-launch warning on macOS ("Open Anyway") and Windows (SmartScreen: "More info" then "Run anyway").
 
+## Desktop build
+
+The desktop app is the same Vite build wrapped in Tauri 2 (`src-tauri/`).
+
+Prerequisites:
+
+- **Rust** (stable toolchain).
+- **macOS:** Xcode command line tools (`xcode-select --install`).
+- **Windows:** [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
+
+Commands:
+
+- `pnpm tauri:dev` — launch the desktop window against the Vite dev server.
+- `pnpm tauri:build` — create installers in `src-tauri/target/release/bundle/`.
+
+The identifier is `com.example.cyndr` in `src-tauri/tauri.conf.json` (a placeholder to change before release). Tauri enables no fs, shell, or HTTP plugins, and the PWA service worker is disabled inside the desktop webview because all assets are bundled locally.
+
 ## License
 
 Pick one before publishing (MIT is a common choice). Add a "provided as is, no warranty" notice since users paste these commands into terminals.

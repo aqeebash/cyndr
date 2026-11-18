@@ -1,5 +1,6 @@
 import { Download } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import { isTauri } from '../lib/tauri';
 import { Toast } from './Toast';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -19,7 +20,7 @@ export function PwaControls() {
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
 
   useEffect(() => {
-    if (!('serviceWorker' in navigator)) return;
+    if (isTauri() || !('serviceWorker' in navigator)) return;
 
     let cancelled = false;
     let watchedWorker: ServiceWorker | null = null;

@@ -9,6 +9,9 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'prompt',
+      // Tauri bundles all assets locally; SW registration is handled in main.tsx
+      // and skipped entirely when running inside the desktop webview.
+      injectRegister: null,
       includeAssets: ['icons/icon.svg'],
       manifest: {
         name: 'Cyndr',
