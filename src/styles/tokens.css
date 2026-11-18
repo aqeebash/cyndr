@@ -1,0 +1,31 @@
+:root {
+  --app-bg: #e9e9e7;
+  --app-panel: #f4f4f2;
+  --app-card: #ffffff;
+  --app-ink: #111111;
+  --app-ink-2: #5f5f5b;
+  --app-ink-3: #8e8e89;
+  --app-line: #e3e3e0;
+  --app-on-solid: #ffffff;
+  --app-accent: #6e8b3d;
+  --app-accent-ink: #4f6b22;
+  --app-accent-soft: #e6edd9;
+  --app-warn: #c9392b;
+  --app-warn-soft: #fbe7e4;
+}
+
+.dark {
+  --app-bg: #0e0e0d;
+  --app-panel: #161615;
+  --app-card: #1c1c1b;
+  --app-ink: #f4f4f1;
+  --app-ink-2: #b5b5af;
+  --app-ink-3: #8a8a84;
+  --app-line: #2a2a28;
+  --app-on-solid: #111111;
+  --app-accent: #a3c264;
+  --app-accent-ink: #b7d27a;
+  --app-accent-soft: #232b16;
+  --app-warn: #ff8576;
+  --app-warn-soft: #34201d;
+}

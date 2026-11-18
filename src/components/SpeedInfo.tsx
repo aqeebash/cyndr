@@ -18,17 +18,17 @@ export function SpeedInfo() {
         aria-expanded={open}
         aria-controls={tooltipId}
         onClick={() => setOpen((current) => !current)}
-        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-slate-600 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:text-slate-300 dark:hover:bg-slate-800"
+        className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-card px-3 text-chip font-medium text-ink-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
-        <Info size={14} aria-hidden="true" />
-        Ordered by typical speed
+        <Info size={16} strokeWidth={1.75} aria-hidden="true" />
+        Sort: Typical speed
       </button>
 
       {open && (
         <div
           id={tooltipId}
           role="tooltip"
-          className="absolute left-0 top-full z-20 mt-2 w-72 rounded-lg border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-700 shadow-lg dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          className="absolute right-0 top-full z-30 mt-2 w-72 rounded-card border border-line bg-card p-4 text-body leading-relaxed text-ink-2 shadow-card"
         >
           {SPEED_DISCLAIMER}
         </div>

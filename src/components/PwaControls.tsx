@@ -1,5 +1,6 @@
-import { Download, RefreshCw } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import { Toast } from './Toast';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -107,7 +108,7 @@ export function PwaControls() {
           type="button"
           onClick={() => void handleInstall()}
           aria-label="Install app"
-          className="inline-flex items-center gap-1 rounded-md bg-slate-900 px-2 py-1 text-xs font-medium text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink bg-ink px-3 text-chip font-medium text-on-solid transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           <Download size={13} aria-hidden="true" />
           Install
@@ -115,32 +116,13 @@ export function PwaControls() {
       )}
 
       {needRefresh && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-4 right-4 z-50 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm shadow-lg dark:border-slate-700 dark:bg-slate-900"
-        >
-          <span className="font-medium text-slate-800 dark:text-slate-100">
-            New version available — Refresh
-          </span>
-          <button
-            type="button"
-            onClick={handleRefresh}
-            aria-label="Refresh to new version"
-            className="inline-flex items-center gap-1 rounded-md bg-sky-600 px-2 py-1 text-xs font-medium text-white hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
-          >
-            <RefreshCw size={13} aria-hidden="true" />
-            Refresh
-          </button>
-          <button
-            type="button"
-            onClick={() => setNeedRefresh(false)}
-            aria-label="Dismiss update notification"
-            className="rounded-md px-1.5 py-1 text-xs text-slate-500 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:text-slate-400 dark:hover:bg-slate-800"
-          >
-            Dismiss
-          </button>
-        </div>
+        <Toast
+          message="New version available — Refresh"
+          actionLabel="Refresh to new version"
+          onAction={handleRefresh}
+          dismissLabel="Dismiss update notification"
+          onDismiss={() => setNeedRefresh(false)}
+        />
       )}
     </>
   );

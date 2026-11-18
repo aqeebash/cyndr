@@ -1,7 +1,10 @@
 import { useMemo } from 'react';
+import { categories } from '../data';
 import type { Manager, Task } from '../data/types';
+import { categoryIconElement } from '../lib/categoryIcons';
 import { commandFavoriteKey } from '../lib/preferences';
 import { sortVariants } from '../search/ranking';
+import { Badge } from './Badge';
 import { FavoriteButton } from './FavoriteButton';
 import { VariantRow } from './VariantRow';
 
@@ -37,22 +40,16 @@ export function TaskCard({
     () => sortVariants(task.variants, managers, preferredManagers),
     [task.variants, managers, preferredManagers],
   );
-
+  const category = categories.find((candidate) => candidate.id === task.category);
   return (
-    <article className="rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex flex-wrap items-start justify-between gap-2 px-4 pt-4">
-        <div>
-          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
-            {task.title}
-          </h2>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{task.description}</p>
-        </div>
-        <div className="flex items-center gap-2">
-          {!task.verified && !hideUnverified && (
-            <span className="rounded border border-slate-200 px-1.5 py-0.5 text-[11px] text-slate-500 dark:border-slate-700 dark:text-slate-400">
-              Unverified
-            </span>
-          )}
+    <article className="rounded-card border border-line bg-card p-5 shadow-card transition-colors duration-150 hover:border-ink-3">
+      <div className="flex items-start justify-between gap-3">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-panel px-2.5 py-1 text-count font-medium text-ink-2">
+          {categoryIconElement(category?.icon ?? '', 14)}
+          {category?.name ?? task.category}
+        </span>
+        <div className="flex shrink-0 items-center gap-2">
+          {!task.verified && !hideUnverified && <Badge tone="dashed">Unverified</Badge>}
           {onToggleFavorite && (
             <FavoriteButton
               active={isFavorite}
@@ -63,23 +60,25 @@ export function TaskCard({
         </div>
       </div>
 
-      <p className="px-4 pt-2 text-xs text-slate-500 dark:text-slate-400">
-        Variants ordered by typical speed
-      </p>
+      <h2 className="mt-3 text-card-title font-semibold text-ink">{task.title}</h2>
+      <p className="mt-1 line-clamp-2 text-body font-medium text-ink-2">{task.description}</p>
+      <p className="mt-3 text-count text-ink-2">Variants ordered by typical speed</p>
 
-      <div className="px-4 pb-3 pt-1">
+      <div className="mt-3 flex flex-col gap-2">
         {variants.map((variant, index) => {
           const key = commandFavoriteKey(task.id, variant.manager);
+          const manager = managerById.get(variant.manager);
 
           return (
             <VariantRow
               key={`${variant.manager}-${index}`}
               variant={variant}
-              manager={managerById.get(variant.manager)}
+              manager={manager}
+              isFastest={index === 0}
               favoriteKey={onToggleCommandFavorite ? key : undefined}
               isFavorite={favoriteCommands.includes(key)}
               onToggleFavorite={onToggleCommandFavorite}
-              favoriteSubject={`${managerById.get(variant.manager)?.name ?? variant.manager} command for ${task.title}`}
+              favoriteSubject={`${manager?.name ?? variant.manager} command for ${task.title}`}
             />
           );
         })}

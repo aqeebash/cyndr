@@ -1,3 +1,4 @@
+import { createElement, type ReactElement } from 'react';
 import {
   Download,
   Layers,
@@ -34,4 +35,12 @@ const icons: Record<string, LucideIcon> = {
 
 export function categoryIcon(name: string): LucideIcon {
   return icons[name] ?? List;
+}
+
+export function categoryIconElement(name: string, size = 18): ReactElement {
+  return createElement(categoryIcon(name), {
+    size,
+    strokeWidth: 1.75,
+    'aria-hidden': true,
+  });
 }

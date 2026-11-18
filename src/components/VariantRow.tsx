@@ -1,10 +1,14 @@
+import { AlertTriangle, Zap } from 'lucide-react';
 import type { Manager, Variant } from '../data/types';
+import { Badge } from './Badge';
 import { CopyButton } from './CopyButton';
 import { FavoriteButton } from './FavoriteButton';
+import { ManagerMonogram } from './ManagerMonogram';
 
 interface VariantRowProps {
   variant: Variant;
   manager?: Manager;
+  isFastest?: boolean;
   favoriteKey?: string;
   isFavorite?: boolean;
   onToggleFavorite?: (key: string) => void;
@@ -14,51 +18,81 @@ interface VariantRowProps {
 export function VariantRow({
   variant,
   manager,
+  isFastest = false,
   favoriteKey,
   isFavorite = false,
   onToggleFavorite,
   favoriteSubject,
 }: VariantRowProps) {
   const managerName = manager?.name ?? variant.manager;
+  const speedRank = variant.speedRank ?? manager?.speedRank ?? 9;
+  const filledDots = Math.max(1, 5 - Math.min(4, speedRank));
 
   return (
-    <div className="flex flex-col gap-2 border-t border-slate-200 py-3 first:border-t-0 dark:border-slate-800 sm:flex-row sm:items-start sm:gap-4">
-      <span className="w-28 shrink-0 rounded-md bg-slate-100 px-2 py-1 text-center text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-        {managerName}
-      </span>
+    <div
+      className={`flex flex-col gap-3 rounded-row bg-panel p-3 sm:flex-row sm:items-start sm:gap-4 ${
+        isFastest ? 'border-l-2 border-accent pl-4' : ''
+      }`}
+    >
+      <div className="flex shrink-0 items-center gap-2 sm:w-28">
+        <ManagerMonogram manager={manager} managerId={variant.manager} />
+        <span className="sr-only">{managerName}</span>
+        {isFastest && (
+          <Badge tone="accent">
+            <Zap size={12} strokeWidth={2} fill="currentColor" aria-hidden="true" />
+            Fastest
+          </Badge>
+        )}
+      </div>
 
       <div className="min-w-0 flex-1">
-        <div className="flex items-start gap-2">
-          <code className="min-w-0 flex-1 break-all rounded-md bg-slate-50 px-2 py-1 font-mono text-sm text-slate-900 dark:bg-slate-800/60 dark:text-slate-100">
-            {variant.command}
-          </code>
-          <CopyButton command={variant.command} label={`Copy ${managerName} command`} />
-          {favoriteKey && onToggleFavorite && (
-            <FavoriteButton
-              active={isFavorite}
-              subject={favoriteSubject ?? `${managerName} command`}
-              onToggle={() => onToggleFavorite(favoriteKey)}
-            />
-          )}
-        </div>
+        <code className="block overflow-x-auto whitespace-pre-wrap break-words font-mono text-command text-ink">
+          {variant.command}
+        </code>
 
-        {variant.note && (
-          <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-300">{variant.note}</p>
-        )}
+        {variant.note && <p className="mt-1.5 text-[13px] font-medium leading-relaxed text-ink-2">{variant.note}</p>}
 
         {(variant.minVersion || variant.caveat) && (
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {variant.minVersion && (
-              <span className="rounded border border-sky-200 bg-sky-50 px-1.5 py-0.5 text-[11px] font-medium text-sky-800 dark:border-sky-900 dark:bg-sky-950 dark:text-sky-200">
-                Min {variant.minVersion}
-              </span>
-            )}
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            {variant.minVersion && <Badge tone="neutral">v{variant.minVersion}+</Badge>}
             {variant.caveat && (
-              <span className="rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
-                Caveat: {variant.caveat}
-              </span>
+              <Badge tone="warn" title={variant.caveat}>
+                <AlertTriangle size={12} strokeWidth={2} aria-hidden="true" />
+                Caveat
+                <span className="sr-only">{variant.caveat}</span>
+              </Badge>
             )}
           </div>
+        )}
+      </div>
+
+      <div className="flex shrink-0 items-center gap-2 sm:flex-col sm:items-end">
+        <CopyButton
+          command={variant.command}
+          label={`Copy ${managerName} command`}
+          variant={isFastest ? 'solid' : 'quiet'}
+        />
+        {favoriteKey && onToggleFavorite && (
+          <FavoriteButton
+            active={isFavorite}
+            subject={favoriteSubject ?? `${managerName} command`}
+            onToggle={() => onToggleFavorite(favoriteKey)}
+          />
+        )}
+        {!isFastest && (
+          <span
+            role="img"
+            aria-label={`Typical speed: ${managerName}, rank ${speedRank}`}
+            className="hidden items-center gap-1 panel:flex"
+          >
+            {[0, 1, 2, 3].map((dot) => (
+              <span
+                key={dot}
+                aria-hidden="true"
+                className={`h-1 w-1 rounded-full ${dot < filledDots ? 'bg-accent' : 'bg-ink-3'}`}
+              />
+            ))}
+          </span>
         )}
       </div>
     </div>

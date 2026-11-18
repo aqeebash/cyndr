@@ -16,13 +16,11 @@ export function FavoriteButton({ active, subject, onToggle }: FavoriteButtonProp
       title={label}
       aria-pressed={active}
       onClick={onToggle}
-      className={`inline-flex shrink-0 items-center rounded-md p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 ${
-        active
-          ? 'text-amber-500 hover:text-amber-600'
-          : 'text-slate-400 hover:text-amber-500 dark:text-slate-500'
+      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+        active ? 'text-accent-ink hover:bg-accent-soft' : 'text-ink-3 hover:bg-card hover:text-ink'
       }`}
     >
-      <Star size={16} aria-hidden="true" fill={active ? 'currentColor' : 'none'} />
+      <Star size={18} strokeWidth={1.75} aria-hidden="true" fill={active ? 'currentColor' : 'none'} />
     </button>
   );
 }

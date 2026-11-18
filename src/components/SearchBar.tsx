@@ -40,32 +40,40 @@ export function SearchBar({ value, onValueChange }: SearchBarProps) {
   }, [onValueChange]);
 
   return (
-    <div className="relative mt-3">
+    <div className="relative w-full wide:min-w-[360px]">
       <Search
         size={18}
+        strokeWidth={1.75}
         aria-hidden="true"
-        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+        className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-2"
       />
       <input
         ref={inputRef}
         type="search"
         value={value}
         onChange={(event) => onValueChange(event.target.value)}
-        placeholder="Search tasks, commands, packages..."
+        placeholder="Search tasks or commands"
         aria-label="Search tasks"
         autoComplete="off"
         spellCheck={false}
-        className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-10 pr-10 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-50 dark:placeholder:text-slate-400"
+        className="h-12 w-full rounded-full border border-line bg-card pl-11 pr-12 text-body text-ink placeholder:text-ink-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       />
-      {value.length > 0 && (
+      {value.length > 0 ? (
         <button
           type="button"
           onClick={() => onValueChange('')}
           aria-label="Clear search"
-          className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-500 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:text-slate-300 dark:hover:bg-slate-700"
+          className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-ink-2 transition-colors duration-150 hover:bg-panel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
-          <X size={16} aria-hidden="true" />
+          <X size={16} strokeWidth={1.75} aria-hidden="true" />
         </button>
+      ) : (
+        <kbd
+          aria-hidden="true"
+          className="pointer-events-none absolute right-3 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-panel font-mono text-count text-ink-2"
+        >
+          /
+        </kbd>
       )}
     </div>
   );

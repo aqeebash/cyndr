@@ -17,7 +17,7 @@ export function ThemeToggle({ value, onChange }: ThemeToggleProps) {
     <div
       role="group"
       aria-label="Theme"
-      className="flex items-center gap-0.5 rounded-md border border-slate-300 p-0.5 dark:border-slate-700"
+      className="flex flex-col gap-0.5 rounded-full bg-panel p-1"
     >
       {options.map(({ value: option, label, Icon }) => (
         <button
@@ -27,13 +27,13 @@ export function ThemeToggle({ value, onChange }: ThemeToggleProps) {
           title={label}
           aria-pressed={value === option}
           onClick={() => onChange(option)}
-          className={`rounded p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 ${
+          className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
             value === option
-              ? 'bg-slate-200 text-slate-900 dark:bg-slate-700 dark:text-slate-50'
-              : 'text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'
+              ? 'bg-card text-ink shadow-card'
+              : 'text-ink-2 hover:text-ink'
           }`}
         >
-          <Icon size={15} aria-hidden="true" />
+          <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
         </button>
       ))}
     </div>

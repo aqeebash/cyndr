@@ -1,17 +1,22 @@
-import { Menu, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { AppShell } from './components/AppShell';
+import { Badge } from './components/Badge';
 import { BackupPanel } from './components/BackupPanel';
 import { EmptyState } from './components/EmptyState';
-import { FavoriteCommands, type FavoriteCommandEntry } from './components/FavoriteCommands';
-import { ManagerFilter } from './components/ManagerFilter';
+import { FavoritesPanel } from './components/FavoritesPanel';
+import { type FavoriteCommandEntry } from './components/FavoriteCommands';
+import { FilterChips } from './components/FilterChips';
+import type { RailItem } from './components/IconRail';
 import { PwaControls } from './components/PwaControls';
 import { SearchBar } from './components/SearchBar';
-import { Sidebar } from './components/Sidebar';
+import { SegmentedControl, type ResultView } from './components/SegmentedControl';
+import { SettingsMenu } from './components/SettingsMenu';
 import { SnippetCard } from './components/SnippetCard';
 import { SnippetEditor } from './components/SnippetEditor';
 import { SpeedInfo } from './components/SpeedInfo';
 import { TaskCard } from './components/TaskCard';
-import { ThemeToggle } from './components/ThemeToggle';
+import { TaskListRow } from './components/TaskListRow';
 import { categories, getManager, getTasksByCategory, managers, tasks } from './data';
 import type { Task } from './data/types';
 import { useDebouncedValue } from './hooks/useDebouncedValue';
@@ -54,8 +59,10 @@ export default function App() {
   const query = useDebouncedValue(searchInput, 100);
   const [selectedManagers, setSelectedManagers] = useState<string[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [drawerOpen, setDrawerOpen] = useState(false);
   const [editor, setEditor] = useState<EditorState>(null);
+  const [view, setView] = useState<ResultView>('cards');
+  const [activeNav, setActiveNav] = useState<RailItem>('browse');
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -88,6 +95,15 @@ export default function App() {
     }),
     [snippets.length],
   );
+  const managerCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: tasks.length };
+    for (const manager of managers) {
+      counts[manager.id] = tasks.filter((task) =>
+        task.variants.some((variant) => variant.manager === manager.id),
+      ).length;
+    }
+    return counts;
+  }, []);
   const results = useMemo(
     () =>
       searchAll(query, {
@@ -124,10 +140,36 @@ export default function App() {
     query.trim().length === 0 &&
     selectedCategory === null &&
     (favoriteTasks.length > 0 || favoriteCommands.length > 0);
+  const activeCategory = allCategories.find((category) => category.id === selectedCategory);
 
   const toggleManager = useCallback((id: string) => {
     setSelectedManagers((current) => toggleInList(current, id));
   }, []);
+  const clearManagers = useCallback(() => setSelectedManagers([]), []);
+  const selectCategory = useCallback(
+    (id: string | null) => {
+      setSelectedCategory(id);
+      setActiveNav('browse');
+    },
+    [],
+  );
+  const navigate = useCallback(
+    (item: RailItem) => {
+      setActiveNav(item);
+      if (item === 'browse') {
+        setSelectedCategory(null);
+      } else if (item === 'my-commands') {
+        setSelectedCategory(MY_COMMANDS_CATEGORY_ID);
+      } else if (item === 'favorites') {
+        setSearchInput('');
+        setSelectedCategory(null);
+        document.getElementById('favorites-panel')?.scrollIntoView?.({ block: 'nearest' });
+      } else {
+        setSettingsOpen(true);
+      }
+    },
+    [setSearchInput],
+  );
   const toggleTaskFavorite = useCallback(
     (id: string) => {
       setPreferences((current) => ({
@@ -204,12 +246,11 @@ export default function App() {
     },
     [setPreferences, setSnippets],
   );
-  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
   const clearFilters = useCallback(() => {
     setSearchInput('');
     setSelectedManagers([]);
     setSelectedCategory(null);
-  }, []);
+  }, [setSearchInput]);
 
   const renderTaskCard = (task: Task) => (
     <TaskCard
@@ -225,7 +266,18 @@ export default function App() {
     />
   );
   const renderResult = (result: SearchResult) => {
-    if (result.kind === 'task') return renderTaskCard(result.task);
+    if (result.kind === 'task') {
+      return view === 'cards' ? (
+        renderTaskCard(result.task)
+      ) : (
+        <TaskListRow
+          key={result.task.id}
+          task={result.task}
+          managers={managers}
+          preferredManagers={preferences.preferredManagers}
+        />
+      );
+    }
 
     return (
       <SnippetCard
@@ -238,123 +290,134 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white font-sans text-slate-900 dark:bg-slate-950 dark:text-slate-50">
-      <div className="flex min-h-screen">
-        <Sidebar
-          categories={allCategories}
-          taskCounts={taskCounts}
-          selectedCategory={selectedCategory}
-          onSelect={setSelectedCategory}
-          open={drawerOpen}
-          onClose={closeDrawer}
-        />
-
-        <main className="min-w-0 flex-1">
-          <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
-            <div className="flex flex-wrap items-center gap-3">
+    <AppShell
+      categories={allCategories}
+      taskCounts={taskCounts}
+      selectedCategory={selectedCategory}
+      onSelectCategory={selectCategory}
+      managers={managers}
+      selectedManagers={selectedManagers}
+      onToggleManager={toggleManager}
+      preferredManagers={preferences.preferredManagers}
+      onTogglePreferred={togglePreferredManager}
+      activeNav={activeNav}
+      onNavigate={navigate}
+      theme={preferences.theme}
+      onThemeChange={setTheme}
+      title={activeCategory?.name ?? 'Commands'}
+      search={<SearchBar value={searchInput} onValueChange={setSearchInput} />}
+      actions={
+        <>
+          <button
+            type="button"
+            onClick={() => navigate('favorites')}
+            className="hidden h-12 items-center gap-2 rounded-full bg-ink px-5 text-chip font-semibold text-on-solid transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink panel:inline-flex"
+          >
+            Favorites
+            <Badge tone="count" decorative>
+              {preferences.favoriteTasks.length + preferences.favoriteCommands.length}
+            </Badge>
+          </button>
+          <SettingsMenu open={settingsOpen} onToggle={() => setSettingsOpen((open) => !open)}>
+            <div className="space-y-4">
               <button
                 type="button"
-                onClick={() => setDrawerOpen(true)}
-                aria-label="Open categories"
-                className="rounded-md p-1 text-slate-600 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:text-slate-300 dark:hover:bg-slate-800 lg:hidden"
+                onClick={startNewSnippet}
+                aria-label="Add command"
+                className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-ink px-4 text-chip font-semibold text-on-solid transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
-                <Menu size={20} aria-hidden="true" />
+                <Plus size={16} strokeWidth={1.75} aria-hidden="true" />
+                Add command
               </button>
-              <h1 className="text-lg font-semibold tracking-tight">Cyndr</h1>
-              <SpeedInfo />
-
-              <div className="ml-auto flex flex-wrap items-center gap-3">
-                <PwaControls />
+              <label className="flex items-center gap-2 text-body text-ink-2">
+                <input
+                  type="checkbox"
+                  checked={preferences.hideUnverified}
+                  onChange={(event) => setHideUnverified(event.target.checked)}
+                  className="h-4 w-4 rounded border-line accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                />
+                Hide unverified
+              </label>
+              <div className="border-t border-line pt-3">
                 <BackupPanel
                   preferences={preferences}
                   snippets={snippets}
                   onImport={handleImport}
                 />
-                <button
-                  type="button"
-                  onClick={startNewSnippet}
-                  aria-label="Add command"
-                  className="inline-flex items-center gap-1 rounded-md bg-sky-600 px-2 py-1 text-xs font-medium text-white hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
-                >
-                  <Plus size={13} aria-hidden="true" />
-                  Add command
-                </button>
-                <ThemeToggle value={preferences.theme} onChange={setTheme} />
-                <label className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
-                  <input
-                    type="checkbox"
-                    checked={preferences.hideUnverified}
-                    onChange={(event) => setHideUnverified(event.target.checked)}
-                    className="h-4 w-4 rounded border-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
-                  />
-                  Hide unverified
-                </label>
+              </div>
+              <div className="border-t border-line pt-3">
+                <PwaControls />
               </div>
             </div>
+          </SettingsMenu>
+        </>
+      }
+      aside={
+        <FavoritesPanel
+          entries={favoriteCommands}
+          favoriteTasks={favoriteTasks}
+          onToggle={toggleCommandFavorite}
+        />
+      }
+    >
+      {editor && (
+        <section
+          aria-labelledby="snippet-editor-heading"
+          className="mb-5 rounded-card border border-line bg-card p-5 shadow-card"
+        >
+          <h2 id="snippet-editor-heading" className="text-card-title font-semibold text-ink">
+            {editor.mode === 'edit' ? 'Edit command' : 'Add command'}
+          </h2>
+          <SnippetEditor
+            key={editor.mode === 'edit' ? editor.snippet.id : 'new'}
+            snippet={editor.mode === 'edit' ? editor.snippet : undefined}
+            onSave={saveSnippet}
+            onCancel={() => setEditor(null)}
+          />
+        </section>
+      )}
 
-            <SearchBar value={searchInput} onValueChange={setSearchInput} />
-            <ManagerFilter
-              managers={managers}
-              selected={selectedManagers}
-              onToggle={toggleManager}
-              preferred={preferences.preferredManagers}
-              onTogglePreferred={togglePreferredManager}
-            />
-          </header>
-
-          <section className="px-4 py-5">
-            {editor && (
-              <section
-                aria-labelledby="snippet-editor-heading"
-                className="mb-6 rounded-xl border border-violet-200 bg-violet-50/40 p-4 dark:border-violet-900 dark:bg-violet-950/30"
-              >
-                <h2
-                  id="snippet-editor-heading"
-                  className="text-sm font-semibold text-slate-800 dark:text-slate-100"
-                >
-                  {editor.mode === 'edit' ? 'Edit command' : 'Add command'}
-                </h2>
-                <SnippetEditor
-                  key={editor.mode === 'edit' ? editor.snippet.id : 'new'}
-                  snippet={editor.mode === 'edit' ? editor.snippet : undefined}
-                  onSave={saveSnippet}
-                  onCancel={() => setEditor(null)}
-                />
-              </section>
-            )}
-
-            {showFavorites && (
-              <section aria-labelledby="favorites-heading" className="mb-8">
-                <h2
-                  id="favorites-heading"
-                  className="mb-3 text-sm font-semibold text-slate-800 dark:text-slate-100"
-                >
-                  Favorites
-                </h2>
-                <div className="grid gap-4">{favoriteTasks.map(renderTaskCard)}</div>
-                <FavoriteCommands entries={favoriteCommands} onToggle={toggleCommandFavorite} />
-              </section>
-            )}
-
-            <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">
-              {results.length} {results.length === 1 ? 'result' : 'results'}
-            </p>
-            {results.length === 0 ? (
-              <EmptyState
-                onClear={clearFilters}
-                title={selectedCategory === MY_COMMANDS_CATEGORY_ID ? 'No commands yet' : undefined}
-                message={
-                  selectedCategory === MY_COMMANDS_CATEGORY_ID
-                    ? 'Use Add command to create your first snippet.'
-                    : undefined
-                }
-              />
-            ) : (
-              <div className="grid gap-4">{results.map(renderResult)}</div>
-            )}
-          </section>
-        </main>
+      <div className="mb-5 flex flex-col gap-3 rounded-panel bg-panel p-3 panel:p-4 wide:flex-row wide:items-center wide:justify-between">
+        <FilterChips
+          managers={managers}
+          counts={managerCounts}
+          selected={selectedManagers}
+          onToggle={toggleManager}
+          onClear={clearManagers}
+        />
+        <div className="flex shrink-0 items-center gap-2">
+          <SpeedInfo />
+          <SegmentedControl value={view} onChange={setView} />
+        </div>
       </div>
-    </div>
+
+      {showFavorites && (
+        <section aria-labelledby="starred-tasks-heading" className="mb-6">
+          <h2 id="starred-tasks-heading" className="mb-3 text-card-title font-semibold text-ink">
+            Starred tasks
+          </h2>
+          <div className="grid gap-4 panel:grid-cols-2">{favoriteTasks.map(renderTaskCard)}</div>
+        </section>
+      )}
+
+      <p className="mb-3 text-body text-ink-2">
+        {results.length} {results.length === 1 ? 'result' : 'results'}
+      </p>
+      {results.length === 0 ? (
+        <EmptyState
+          onClear={clearFilters}
+          title={selectedCategory === MY_COMMANDS_CATEGORY_ID ? 'No commands yet' : undefined}
+          message={
+            selectedCategory === MY_COMMANDS_CATEGORY_ID
+              ? 'Use Add command to create your first snippet.'
+              : undefined
+          }
+        />
+      ) : (
+        <div className={`grid gap-4 ${view === 'cards' ? 'panel:grid-cols-2' : ''}`}>
+          {results.map(renderResult)}
+        </div>
+      )}
+    </AppShell>
   );
 }
