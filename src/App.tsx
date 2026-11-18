@@ -4,6 +4,7 @@ import { BackupPanel } from './components/BackupPanel';
 import { EmptyState } from './components/EmptyState';
 import { FavoriteCommands, type FavoriteCommandEntry } from './components/FavoriteCommands';
 import { ManagerFilter } from './components/ManagerFilter';
+import { PwaControls } from './components/PwaControls';
 import { SearchBar } from './components/SearchBar';
 import { Sidebar } from './components/Sidebar';
 import { SnippetCard } from './components/SnippetCard';
@@ -263,6 +264,7 @@ export default function App() {
               <SpeedInfo />
 
               <div className="ml-auto flex flex-wrap items-center gap-3">
+                <PwaControls />
                 <BackupPanel
                   preferences={preferences}
                   snippets={snippets}
