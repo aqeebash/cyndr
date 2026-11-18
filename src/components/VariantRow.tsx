@@ -1,12 +1,24 @@
 import type { Manager, Variant } from '../data/types';
 import { CopyButton } from './CopyButton';
+import { FavoriteButton } from './FavoriteButton';
 
 interface VariantRowProps {
   variant: Variant;
   manager?: Manager;
+  favoriteKey?: string;
+  isFavorite?: boolean;
+  onToggleFavorite?: (key: string) => void;
+  favoriteSubject?: string;
 }
 
-export function VariantRow({ variant, manager }: VariantRowProps) {
+export function VariantRow({
+  variant,
+  manager,
+  favoriteKey,
+  isFavorite = false,
+  onToggleFavorite,
+  favoriteSubject,
+}: VariantRowProps) {
   const managerName = manager?.name ?? variant.manager;
 
   return (
@@ -21,6 +33,13 @@ export function VariantRow({ variant, manager }: VariantRowProps) {
             {variant.command}
           </code>
           <CopyButton command={variant.command} label={`Copy ${managerName} command`} />
+          {favoriteKey && onToggleFavorite && (
+            <FavoriteButton
+              active={isFavorite}
+              subject={favoriteSubject ?? `${managerName} command`}
+              onToggle={() => onToggleFavorite(favoriteKey)}
+            />
+          )}
         </div>
 
         {variant.note && (
