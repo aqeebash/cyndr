@@ -1,0 +1,169 @@
+[
+  {
+    "id": "workspaces-run-all",
+    "category": "workspaces",
+    "title": "Run a script in all workspaces",
+    "description": "Run the same script in every workspace package of a monorepo.",
+    "tags": [
+      "workspaces",
+      "monorepo",
+      "run",
+      "all",
+      "recursive"
+    ],
+    "aliases": [
+      "run in all packages",
+      "monorepo run all",
+      "recursive run"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run <script> --workspaces",
+        "note": "Alias: -ws. Add --if-present to skip workspaces without the script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm -r run <script>",
+        "note": "-r means recursive. Runs in topological order."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn workspaces run <script>",
+        "note": "Runs the script in each workspace."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn workspaces foreach -A run <script>",
+        "note": "-A means all workspaces. Add -t for topological order, -p for parallel."
+      },
+      {
+        "manager": "bun",
+        "command": "bun run --filter '*' <script>",
+        "minVersion": "1.2"
+      }
+    ]
+  },
+  {
+    "id": "workspaces-run-one",
+    "category": "workspaces",
+    "title": "Run a script in one workspace",
+    "description": "Run a script in a single named workspace package.",
+    "tags": [
+      "workspaces",
+      "monorepo",
+      "run",
+      "filter",
+      "single"
+    ],
+    "aliases": [
+      "run in one package",
+      "filter workspace",
+      "pnpm filter",
+      "workspace run"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run <script> -w <name>",
+        "note": "Long form: --workspace. <name> is the package name or its path."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm --filter <name> run <script>",
+        "note": "--filter also supports globs and dependency selectors."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn workspace <name> run <script>"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn workspace <name> run <script>"
+      },
+      {
+        "manager": "bun",
+        "command": "bun run --filter <name> <script>",
+        "minVersion": "1.2"
+      }
+    ]
+  },
+  {
+    "id": "workspaces-add-dependency",
+    "category": "workspaces",
+    "title": "Add a dependency to one workspace",
+    "description": "Install a package into a specific workspace package.",
+    "tags": [
+      "workspaces",
+      "monorepo",
+      "add",
+      "dependency",
+      "filter"
+    ],
+    "aliases": [
+      "add package to workspace",
+      "install in workspace"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install <pkg> -w <name>",
+        "note": "Long form: --workspace."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm add <pkg> --filter <name>"
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn workspace <name> add <pkg>"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn workspace <name> add <pkg>"
+      }
+    ]
+  },
+  {
+    "id": "workspaces-list",
+    "category": "workspaces",
+    "title": "List workspaces",
+    "description": "Show the workspace packages in the monorepo.",
+    "tags": [
+      "workspaces",
+      "monorepo",
+      "list",
+      "packages"
+    ],
+    "aliases": [
+      "list packages",
+      "show workspaces"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm query .workspace",
+        "note": "Prints workspace packages as JSON."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm ls -r --depth -1",
+        "note": "Lists each workspace package."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn workspaces info",
+        "note": "Prints workspace info as JSON."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn workspaces list",
+        "note": "Add --json for machine-readable output."
+      }
+    ]
+  }
+]

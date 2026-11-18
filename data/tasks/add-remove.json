@@ -1,0 +1,357 @@
+[
+  {
+    "id": "add-dependency",
+    "category": "add-remove",
+    "title": "Add a dependency",
+    "description": "Add a package to dependencies and install it.",
+    "tags": [
+      "add",
+      "install",
+      "dependency",
+      "save"
+    ],
+    "aliases": [
+      "install package",
+      "add package",
+      "npm install package"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install <pkg>",
+        "note": "Alias: npm i. Saves to dependencies by default."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm add <pkg>"
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn add <pkg>"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn add <pkg>"
+      },
+      {
+        "manager": "bun",
+        "command": "bun add <pkg>",
+        "note": "Alias: bun a."
+      },
+      {
+        "manager": "deno",
+        "command": "deno add npm:<pkg>",
+        "note": "Adds an npm dependency to deno.json / package.json.",
+        "minVersion": "2.0"
+      }
+    ]
+  },
+  {
+    "id": "add-dev-dependency",
+    "category": "add-remove",
+    "title": "Add a dev dependency",
+    "description": "Add a package to devDependencies.",
+    "tags": [
+      "add",
+      "dev",
+      "devDependencies",
+      "-D"
+    ],
+    "aliases": [
+      "save dev",
+      "install as dev dependency",
+      "dev dep"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install -D <pkg>",
+        "note": "Long form: --save-dev."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm add -D <pkg>",
+        "note": "Long form: --save-dev."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn add -D <pkg>",
+        "note": "Long form: --dev."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn add -D <pkg>",
+        "note": "Long form: --dev."
+      },
+      {
+        "manager": "bun",
+        "command": "bun add -d <pkg>",
+        "note": "Long form: --dev. Note the lowercase -d."
+      },
+      {
+        "manager": "deno",
+        "command": "deno add -D npm:<pkg>",
+        "minVersion": "2.0"
+      }
+    ]
+  },
+  {
+    "id": "add-exact-version",
+    "category": "add-remove",
+    "title": "Add a dependency pinned to the exact version",
+    "description": "Save the exact installed version instead of a ^ range.",
+    "tags": [
+      "add",
+      "exact",
+      "pin",
+      "version",
+      "-E"
+    ],
+    "aliases": [
+      "pin version",
+      "no caret",
+      "save exact"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install -E <pkg>",
+        "note": "Long form: --save-exact."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm add -E <pkg>",
+        "note": "Long form: --save-exact."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn add -E <pkg>",
+        "note": "Long form: --exact."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn add -E <pkg>",
+        "note": "Long form: --exact."
+      },
+      {
+        "manager": "bun",
+        "command": "bun add -E <pkg>",
+        "note": "Long form: --exact."
+      }
+    ]
+  },
+  {
+    "id": "add-specific-version",
+    "category": "add-remove",
+    "title": "Add a specific version or tag",
+    "description": "Install a particular version, range or dist-tag of a package.",
+    "tags": [
+      "add",
+      "version",
+      "tag",
+      "latest",
+      "beta"
+    ],
+    "aliases": [
+      "install version",
+      "install specific version",
+      "install @latest"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install <pkg>@<version>",
+        "note": "Also works with tags: <pkg>@latest, <pkg>@beta."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm add <pkg>@<version>",
+        "note": "Also works with tags and ranges."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn add <pkg>@<version>"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn add <pkg>@<version>"
+      },
+      {
+        "manager": "bun",
+        "command": "bun add <pkg>@<version>"
+      }
+    ]
+  },
+  {
+    "id": "add-optional-dependency",
+    "category": "add-remove",
+    "title": "Add an optional dependency",
+    "description": "Add a package to optionalDependencies (install failure is not fatal).",
+    "tags": [
+      "add",
+      "optional",
+      "optionalDependencies"
+    ],
+    "aliases": [
+      "optional dep",
+      "save optional"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install -O <pkg>",
+        "note": "Long form: --save-optional."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm add -O <pkg>",
+        "note": "Long form: --save-optional."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn add -O <pkg>",
+        "note": "Long form: --optional."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn add -O <pkg>",
+        "note": "Long form: --optional."
+      },
+      {
+        "manager": "bun",
+        "command": "bun add --optional <pkg>"
+      }
+    ]
+  },
+  {
+    "id": "add-peer-dependency",
+    "category": "add-remove",
+    "title": "Add a peer dependency",
+    "description": "Add a package to peerDependencies (for library authors).",
+    "tags": [
+      "add",
+      "peer",
+      "peerDependencies",
+      "library"
+    ],
+    "aliases": [
+      "save peer",
+      "peer dep"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install --save-peer <pkg>",
+        "note": "Also installs it unless --legacy-peer-deps style options say otherwise."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm add --save-peer <pkg>"
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn add --peer <pkg>"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn add --peer <pkg>"
+      }
+    ]
+  },
+  {
+    "id": "add-from-git",
+    "category": "add-remove",
+    "title": "Add a package from a GitHub repo",
+    "description": "Install a package directly from a git repository instead of the registry.",
+    "tags": [
+      "add",
+      "git",
+      "github",
+      "repo",
+      "branch"
+    ],
+    "aliases": [
+      "install from github",
+      "install from git",
+      "install from branch"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install github:<user>/<repo>",
+        "note": "Append #<branch-or-tag> to pick a ref."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm add github:<user>/<repo>",
+        "note": "Append #<branch-or-tag> to pick a ref."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn add <user>/<repo>",
+        "note": "Append #<branch-or-tag> to pick a ref."
+      },
+      {
+        "manager": "bun",
+        "command": "bun add github:<user>/<repo>",
+        "note": "Append #<branch-or-tag> to pick a ref."
+      }
+    ]
+  },
+  {
+    "id": "remove-dependency",
+    "category": "add-remove",
+    "title": "Remove a dependency",
+    "description": "Remove a package from package.json and node_modules.",
+    "tags": [
+      "remove",
+      "uninstall",
+      "delete",
+      "dependency"
+    ],
+    "aliases": [
+      "uninstall package",
+      "npm uninstall",
+      "delete package",
+      "remove package"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm uninstall <pkg>",
+        "note": "Aliases: npm remove, npm rm, npm un."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm remove <pkg>",
+        "note": "Aliases: pnpm rm, pnpm uninstall, pnpm un."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn remove <pkg>"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn remove <pkg>"
+      },
+      {
+        "manager": "bun",
+        "command": "bun remove <pkg>",
+        "note": "Alias: bun rm."
+      },
+      {
+        "manager": "deno",
+        "command": "deno remove <pkg>",
+        "minVersion": "2.0"
+      }
+    ]
+  }
+]

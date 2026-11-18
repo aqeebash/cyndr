@@ -1,0 +1,170 @@
+[
+  {
+    "id": "cache-location",
+    "category": "cache",
+    "title": "Find the cache or store location",
+    "description": "Print where the package cache / content store lives.",
+    "tags": [
+      "cache",
+      "store",
+      "location",
+      "path",
+      "directory"
+    ],
+    "aliases": [
+      "where is cache",
+      "cache path",
+      "cache dir"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm config get cache"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm store path",
+        "note": "pnpm uses a global content-addressable store."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn cache dir"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn config get cacheFolder",
+        "note": "Per project by default (.yarn/cache)."
+      },
+      {
+        "manager": "bun",
+        "command": "bun pm cache"
+      }
+    ]
+  },
+  {
+    "id": "cache-clear",
+    "category": "cache",
+    "title": "Clear the package cache",
+    "description": "Delete cached packages to free space or fix corrupted downloads.",
+    "tags": [
+      "cache",
+      "clear",
+      "clean",
+      "purge",
+      "corrupt"
+    ],
+    "aliases": [
+      "clean cache",
+      "clear cache",
+      "npm cache clean",
+      "delete cache",
+      "free disk space"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm cache clean --force",
+        "note": "--force is required. Use `npm cache verify` for a gentler check."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm store prune",
+        "note": "Only removes packages no project references. It does not wipe the whole store.",
+        "caveat": "Prune, not a full clear."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn cache clean",
+        "note": "Add a package name to clear one package."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn cache clean",
+        "note": "Add --all to also clear the global cache."
+      },
+      {
+        "manager": "bun",
+        "command": "bun pm cache rm",
+        "note": "Clears Bun's global install cache."
+      }
+    ]
+  },
+  {
+    "id": "cache-verify",
+    "category": "cache",
+    "title": "Verify the cache",
+    "description": "Check the cache or store for problems.",
+    "tags": [
+      "cache",
+      "verify",
+      "check",
+      "integrity"
+    ],
+    "aliases": [
+      "check cache",
+      "verify store"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm cache verify",
+        "note": "Garbage-collects and verifies cache integrity."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm store status",
+        "note": "Checks that packages in the store were not modified."
+      }
+    ]
+  },
+  {
+    "id": "cache-clean-reinstall",
+    "category": "cache",
+    "title": "Delete node_modules and reinstall from scratch",
+    "description": "The classic 'turn it off and on again' for dependency problems.",
+    "tags": [
+      "clean",
+      "reinstall",
+      "node_modules",
+      "reset",
+      "fix"
+    ],
+    "aliases": [
+      "fresh install",
+      "reinstall dependencies",
+      "delete node_modules",
+      "nuke node_modules"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "rm -rf node_modules package-lock.json && npm install",
+        "note": "Deletes the lockfile too. To keep versions, use `rm -rf node_modules && npm ci`."
+      },
+      {
+        "manager": "pnpm",
+        "command": "rm -rf node_modules pnpm-lock.yaml && pnpm install",
+        "note": "To keep versions, only delete node_modules."
+      },
+      {
+        "manager": "yarn1",
+        "command": "rm -rf node_modules yarn.lock && yarn install",
+        "note": "To keep versions, only delete node_modules."
+      },
+      {
+        "manager": "yarn",
+        "command": "rm -rf node_modules yarn.lock && yarn install",
+        "note": "To keep versions, only delete node_modules. With Plug'n'Play there is no node_modules, so delete .pnp.* and .yarn/cache instead."
+      },
+      {
+        "manager": "bun",
+        "command": "rm -rf node_modules bun.lock && bun install",
+        "note": "Older Bun versions use bun.lockb instead of bun.lock."
+      }
+    ]
+  }
+]

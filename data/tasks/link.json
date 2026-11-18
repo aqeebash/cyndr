@@ -1,0 +1,47 @@
+[
+  {
+    "id": "link-local-package",
+    "category": "link",
+    "title": "Link a local package for development",
+    "description": "Use a package from your disk inside another project without publishing.",
+    "tags": [
+      "link",
+      "local",
+      "development",
+      "symlink"
+    ],
+    "aliases": [
+      "npm link",
+      "use local package",
+      "symlink package"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm link && cd <consumer-path> && npm link <name>",
+        "note": "First command registers the package globally, the rest links it into the consumer project."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm link <path-to-package>",
+        "note": "Run in the consumer project. Alternative: use the `link:` protocol in package.json."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn link && cd <consumer-path> && yarn link <name>",
+        "note": "Registers then links, like npm."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn link <path-to-package>",
+        "note": "Run in the consumer project. Alternative: use the `portal:` protocol in package.json."
+      },
+      {
+        "manager": "bun",
+        "command": "bun link && cd <consumer-path> && bun link <name>",
+        "note": "Registers then links, like npm."
+      }
+    ]
+  }
+]

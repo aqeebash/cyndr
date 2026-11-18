@@ -1,0 +1,281 @@
+[
+  {
+    "id": "publish-login",
+    "category": "publish",
+    "title": "Log in to the registry",
+    "description": "Authenticate so you can publish packages.",
+    "tags": [
+      "publish",
+      "login",
+      "auth",
+      "registry",
+      "token"
+    ],
+    "aliases": [
+      "npm login",
+      "authenticate",
+      "sign in registry"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm login"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm login",
+        "note": "Same as npm login."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn login"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn npm login"
+      }
+    ]
+  },
+  {
+    "id": "publish-whoami",
+    "category": "publish",
+    "title": "Check who you are logged in as",
+    "description": "Print the registry username for the current login.",
+    "tags": [
+      "publish",
+      "whoami",
+      "auth",
+      "user"
+    ],
+    "aliases": [
+      "logged in user",
+      "npm whoami"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm whoami"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm whoami"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn npm whoami"
+      }
+    ]
+  },
+  {
+    "id": "publish-package",
+    "category": "publish",
+    "title": "Publish a package",
+    "description": "Publish the current package to the registry.",
+    "tags": [
+      "publish",
+      "release",
+      "registry",
+      "public"
+    ],
+    "aliases": [
+      "npm publish",
+      "release package",
+      "publish to npm"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm publish",
+        "note": "Scoped packages are private by default. Add --access public for a public scoped package."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm publish",
+        "note": "Checks for a clean git state and branch by default. Add --no-git-checks to skip."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn publish",
+        "note": "Prompts for a version bump."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn npm publish",
+        "note": "Add --access public for a public scoped package."
+      },
+      {
+        "manager": "bun",
+        "command": "bun publish",
+        "minVersion": "1.2.15"
+      }
+    ]
+  },
+  {
+    "id": "publish-dry-run",
+    "category": "publish",
+    "title": "Preview a publish (dry run)",
+    "description": "See what would be published without sending anything.",
+    "tags": [
+      "publish",
+      "dry-run",
+      "preview",
+      "files"
+    ],
+    "aliases": [
+      "publish dry run",
+      "test publish",
+      "what will be published"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm publish --dry-run",
+        "note": "Also lists the files that would be included."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm publish --dry-run"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn npm publish --dry-run"
+      },
+      {
+        "manager": "bun",
+        "command": "bun publish --dry-run",
+        "minVersion": "1.2.15"
+      }
+    ]
+  },
+  {
+    "id": "publish-pack",
+    "category": "publish",
+    "title": "Create a tarball of the package",
+    "description": "Build the .tgz that would be published, to inspect or install locally.",
+    "tags": [
+      "publish",
+      "pack",
+      "tarball",
+      "tgz"
+    ],
+    "aliases": [
+      "npm pack",
+      "create tarball",
+      "package tgz"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm pack",
+        "note": "Add --dry-run to list contents without writing a file."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm pack"
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn pack"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn pack"
+      },
+      {
+        "manager": "bun",
+        "command": "bun pm pack"
+      }
+    ]
+  },
+  {
+    "id": "publish-set-registry",
+    "category": "publish",
+    "title": "Use a different registry",
+    "description": "Point the package manager at a private or alternative registry.",
+    "tags": [
+      "registry",
+      "config",
+      "mirror",
+      "private",
+      "url"
+    ],
+    "aliases": [
+      "change registry",
+      "private registry",
+      "set registry"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm config set registry <url>",
+        "note": "Per project: put `registry=<url>` in .npmrc."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm config set registry <url>",
+        "note": "Reads .npmrc too."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn config set registry <url>"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn config set npmRegistryServer <url>",
+        "note": "Stored in .yarnrc.yml."
+      },
+      {
+        "manager": "bun",
+        "command": "printf '[install]\\nregistry = \"<url>\"\\n' >> bunfig.toml",
+        "note": "Bun has no config command. It reads the registry from bunfig.toml (or .npmrc), so this appends it to that file.",
+        "caveat": "Appends to bunfig.toml. Edit the file by hand if it already has an [install] section."
+      }
+    ]
+  },
+  {
+    "id": "publish-version-bump",
+    "category": "publish",
+    "title": "Bump the package version",
+    "description": "Increase the version in package.json (patch, minor or major).",
+    "tags": [
+      "version",
+      "bump",
+      "release",
+      "semver"
+    ],
+    "aliases": [
+      "npm version",
+      "bump version",
+      "increment version"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm version patch",
+        "note": "Also creates a git commit and tag if inside a git repo. Use minor or major as needed."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn version --patch",
+        "note": "Prompts if you omit the flag."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn version patch",
+        "note": "Needs the version plugin on Yarn 2/3 (bundled in Yarn 4)."
+      },
+      {
+        "manager": "bun",
+        "command": "bun pm version patch",
+        "minVersion": "1.2"
+      }
+    ]
+  }
+]

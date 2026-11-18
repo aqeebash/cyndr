@@ -1,0 +1,182 @@
+[
+  {
+    "id": "exec-run-once",
+    "category": "exec",
+    "title": "Run a package binary without installing it",
+    "description": "Download and run a package's CLI one time (npx-style).",
+    "tags": [
+      "exec",
+      "npx",
+      "dlx",
+      "bunx",
+      "run once",
+      "binary"
+    ],
+    "aliases": [
+      "npx",
+      "dlx",
+      "bunx",
+      "run without installing",
+      "one-off command"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npx <pkg>",
+        "note": "Also: npm exec <pkg>. Asks for confirmation before installing unless you pass --yes."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm dlx <pkg>",
+        "note": "Downloads to a temporary location and runs it."
+      },
+      {
+        "manager": "yarn1",
+        "command": "npx <pkg>",
+        "note": "Yarn Classic has no dlx. Use npx.",
+        "caveat": "No dlx in Yarn 1."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn dlx <pkg>",
+        "note": "Runs the package in a temporary environment."
+      },
+      {
+        "manager": "bun",
+        "command": "bunx <pkg>",
+        "note": "Alias: bun x <pkg>. Much faster startup than npx."
+      },
+      {
+        "manager": "deno",
+        "command": "deno run npm:<pkg>",
+        "note": "Add -A to allow all permissions.",
+        "minVersion": "2.0"
+      }
+    ]
+  },
+  {
+    "id": "exec-local-binary",
+    "category": "exec",
+    "title": "Run a locally installed binary",
+    "description": "Run a CLI from this project's node_modules/.bin (for example tsc or eslint).",
+    "tags": [
+      "exec",
+      "local",
+      "bin",
+      "node_modules/.bin"
+    ],
+    "aliases": [
+      "run tsc",
+      "run eslint",
+      "local bin",
+      "npx local"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npx <bin>",
+        "note": "Uses the local copy if installed. Also: npm exec -- <bin>."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm exec <bin>",
+        "note": "Runs from node_modules/.bin."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn <bin>",
+        "note": "Same as yarn run <bin>."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn <bin>",
+        "note": "Resolves binaries through the project's dependencies."
+      },
+      {
+        "manager": "bun",
+        "command": "bunx <bin>",
+        "note": "Prefers the local copy when installed. Use `bunx --bun` to force Bun's runtime."
+      }
+    ]
+  },
+  {
+    "id": "exec-specific-version",
+    "category": "exec",
+    "title": "Run a specific version of a package binary",
+    "description": "Run a one-off command pinned to a version or tag.",
+    "tags": [
+      "exec",
+      "npx",
+      "dlx",
+      "version",
+      "tag"
+    ],
+    "aliases": [
+      "npx version",
+      "run older version",
+      "run @latest"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npx <pkg>@<version>"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm dlx <pkg>@<version>"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn dlx <pkg>@<version>"
+      },
+      {
+        "manager": "bun",
+        "command": "bunx <pkg>@<version>"
+      }
+    ]
+  },
+  {
+    "id": "exec-different-package",
+    "category": "exec",
+    "title": "Run a binary that comes from a differently named package",
+    "description": "Use a package whose name differs from the command it provides.",
+    "tags": [
+      "exec",
+      "npx",
+      "dlx",
+      "package",
+      "binary name"
+    ],
+    "aliases": [
+      "npx -p",
+      "dlx --package",
+      "bin name differs"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npx -p <pkg> <bin>",
+        "note": "Long form: --package."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm dlx --package=<pkg> <bin>",
+        "note": "Can be repeated to bring in several packages."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn dlx -p <pkg> <bin>",
+        "note": "Can be repeated to bring in several packages."
+      },
+      {
+        "manager": "bun",
+        "command": "bunx -p <pkg> <bin>",
+        "note": "Long form: --package."
+      }
+    ]
+  }
+]

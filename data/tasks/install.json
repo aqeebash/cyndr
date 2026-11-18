@@ -1,0 +1,326 @@
+[
+  {
+    "id": "install-all",
+    "category": "install",
+    "title": "Install all dependencies",
+    "description": "Install everything listed in package.json, using the lockfile when one exists.",
+    "tags": [
+      "install",
+      "setup",
+      "dependencies",
+      "node_modules"
+    ],
+    "aliases": [
+      "install packages",
+      "npm i",
+      "get dependencies",
+      "install deps"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install",
+        "note": "Alias: npm i. Updates the lockfile if package.json changed."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm install",
+        "note": "Alias: pnpm i. Hard-links from a shared global store, so repeat installs are quick."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn install",
+        "note": "Plain `yarn` does the same."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn install",
+        "note": "Plain `yarn` does the same. Behavior follows nodeLinker in .yarnrc.yml (node_modules or Plug'n'Play)."
+      },
+      {
+        "manager": "bun",
+        "command": "bun install",
+        "note": "Alias: bun i. Writes bun.lock (text) on Bun 1.2+; older versions wrote the binary bun.lockb."
+      },
+      {
+        "manager": "deno",
+        "command": "deno install",
+        "note": "With no arguments, installs the dependencies from package.json / deno.json.",
+        "minVersion": "2.0"
+      }
+    ]
+  },
+  {
+    "id": "install-frozen",
+    "category": "install",
+    "title": "Install exactly from the lockfile (CI)",
+    "description": "Clean, reproducible install that fails if package.json and the lockfile disagree.",
+    "tags": [
+      "install",
+      "ci",
+      "lockfile",
+      "frozen",
+      "reproducible",
+      "immutable"
+    ],
+    "aliases": [
+      "frozen lockfile",
+      "ci install",
+      "clean install",
+      "immutable install",
+      "npm ci"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm ci",
+        "note": "Deletes node_modules first, installs exactly what the lockfile says, errors if they are out of sync."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm install --frozen-lockfile",
+        "note": "Errors if the lockfile needs changes. This is already the default in CI environments."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn install --frozen-lockfile",
+        "note": "Errors if the lockfile would need an update."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn install --immutable",
+        "note": "Errors if the lockfile would change. Default on CI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun install --frozen-lockfile",
+        "note": "`bun ci` is a shortcut for the same thing."
+      },
+      {
+        "manager": "deno",
+        "command": "deno install --frozen",
+        "note": "Errors if the lockfile would change."
+      }
+    ]
+  },
+  {
+    "id": "install-production",
+    "category": "install",
+    "title": "Install production dependencies only",
+    "description": "Skip devDependencies, for example in a production image.",
+    "tags": [
+      "install",
+      "production",
+      "prod",
+      "devDependencies",
+      "docker"
+    ],
+    "aliases": [
+      "no dev dependencies",
+      "omit dev",
+      "prod only"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm ci --omit=dev",
+        "note": "Use `npm install --omit=dev` if there is no lockfile."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm install --prod",
+        "note": "Alias: -P. Add --frozen-lockfile in CI."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn install --production",
+        "note": "Skips devDependencies."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn workspaces focus --production",
+        "note": "No plain flag in Yarn 2+. This focuses on the current workspace.",
+        "caveat": "May need the workspace-tools plugin on Yarn 2/3."
+      },
+      {
+        "manager": "bun",
+        "command": "bun install --production",
+        "note": "Skips devDependencies."
+      }
+    ]
+  },
+  {
+    "id": "install-offline",
+    "category": "install",
+    "title": "Install using only the local cache (offline)",
+    "description": "Install without hitting the network, using packages already in the cache.",
+    "tags": [
+      "install",
+      "offline",
+      "cache",
+      "no network"
+    ],
+    "aliases": [
+      "install offline",
+      "prefer offline",
+      "no internet"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install --offline",
+        "note": "Fails if something is not cached. `--prefer-offline` falls back to the network."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm install --offline",
+        "note": "Fails if something is not in the store. `--prefer-offline` falls back to the network."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn install --offline",
+        "note": "Fails if something is not in the offline mirror or cache."
+      },
+      {
+        "manager": "yarn",
+        "command": "YARN_ENABLE_NETWORK=0 yarn install",
+        "note": "Uses the enableNetwork setting (shown here as an env var). Fails if anything is missing from the cache."
+      }
+    ]
+  },
+  {
+    "id": "install-ignore-scripts",
+    "category": "install",
+    "title": "Install without running lifecycle scripts",
+    "description": "Skip postinstall and similar scripts, for example when you do not trust a package.",
+    "tags": [
+      "install",
+      "scripts",
+      "security",
+      "postinstall"
+    ],
+    "aliases": [
+      "no postinstall",
+      "ignore scripts",
+      "skip build scripts"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install --ignore-scripts",
+        "note": "Also skips scripts of your own project."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm install --ignore-scripts",
+        "note": "Recent pnpm versions already block dependency build scripts unless you allow them."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn install --ignore-scripts"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn install --mode=skip-build",
+        "note": "Skips the build step (including lifecycle scripts)."
+      },
+      {
+        "manager": "bun",
+        "command": "bun install --ignore-scripts",
+        "note": "Bun already skips dependency lifecycle scripts unless the package is in trustedDependencies."
+      }
+    ]
+  },
+  {
+    "id": "install-global",
+    "category": "install",
+    "title": "Install a package globally",
+    "description": "Install a CLI tool so it is available everywhere on your machine.",
+    "tags": [
+      "install",
+      "global",
+      "cli",
+      "-g"
+    ],
+    "aliases": [
+      "global install",
+      "install globally",
+      "install cli tool"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install -g <pkg>",
+        "note": "Alias: npm i -g."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm add -g <pkg>",
+        "note": "Needs PNPM_HOME set up (run `pnpm setup` once)."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn global add <pkg>"
+      },
+      {
+        "manager": "bun",
+        "command": "bun add -g <pkg>",
+        "note": "Binaries go to ~/.bun/bin."
+      },
+      {
+        "manager": "deno",
+        "command": "deno install -g npm:<pkg>",
+        "note": "Installs a runnable command from an npm package.",
+        "minVersion": "2.0"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn dlx <pkg>",
+        "note": "Yarn 2+ has no global installs. Run tools on demand with dlx, or install them per project.",
+        "caveat": "No `yarn global` in Yarn 2+."
+      }
+    ]
+  },
+  {
+    "id": "install-lockfile-only",
+    "category": "install",
+    "title": "Update the lockfile without installing",
+    "description": "Resolve dependencies and write the lockfile without touching node_modules.",
+    "tags": [
+      "install",
+      "lockfile",
+      "resolve"
+    ],
+    "aliases": [
+      "lockfile only",
+      "only lockfile",
+      "regenerate lockfile"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install --package-lock-only"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm install --lockfile-only"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn install --mode=update-lockfile",
+        "note": "Updates the lockfile and skips the link step."
+      },
+      {
+        "manager": "bun",
+        "command": "bun install --lockfile-only"
+      }
+    ]
+  }
+]

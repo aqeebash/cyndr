@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cyndr/task.schema.json",
+  "title": "Cyndr task file",
+  "description": "A tasks/<category>.json file: an array of tasks, each with one command variant per package manager.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/task" },
+  "$defs": {
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "category", "title", "description", "tags", "aliases", "verified", "variants"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "category": { "type": "string", "description": "Must match an id in categories.json" },
+        "title": { "type": "string", "minLength": 3 },
+        "description": { "type": "string", "minLength": 3, "description": "One sentence: what this task does." },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "aliases": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Phrases people might search for."
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "True only after every variant was checked against official docs."
+        },
+        "variants": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/variant" } }
+      }
+    },
+    "variant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["manager", "command"],
+      "properties": {
+        "manager": { "type": "string", "description": "Must match an id in managers.json" },
+        "command": { "type": "string", "minLength": 1, "description": "Single copy-pasteable shell line." },
+        "note": { "type": "string", "description": "What is different about this variant." },
+        "minVersion": { "type": "string", "description": "Minimum tool version, e.g. '4.0'." },
+        "caveat": { "type": "string", "description": "Important limitation or gotcha." },
+        "speedRank": {
+          "type": "number",
+          "description": "Overrides the manager default. Lower = typically faster."
+        }
+      }
+    }
+  }
+}

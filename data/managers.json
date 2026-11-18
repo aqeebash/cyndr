@@ -1,0 +1,58 @@
+[
+  {
+    "id": "bun",
+    "name": "Bun",
+    "kind": "runtime",
+    "runner": "bunx",
+    "speedRank": 1,
+    "website": "https://bun.sh/docs"
+  },
+  {
+    "id": "pnpm",
+    "name": "pnpm",
+    "kind": "package-manager",
+    "runner": "pnpm dlx",
+    "speedRank": 2,
+    "website": "https://pnpm.io/cli/install"
+  },
+  {
+    "id": "yarn",
+    "name": "Yarn (v2+)",
+    "kind": "package-manager",
+    "runner": "yarn dlx",
+    "speedRank": 3,
+    "website": "https://yarnpkg.com/cli"
+  },
+  {
+    "id": "deno",
+    "name": "Deno",
+    "kind": "runtime",
+    "runner": "deno run npm:<pkg>",
+    "speedRank": 3,
+    "website": "https://docs.deno.com"
+  },
+  {
+    "id": "npm",
+    "name": "npm",
+    "kind": "package-manager",
+    "runner": "npx",
+    "speedRank": 4,
+    "website": "https://docs.npmjs.com/cli"
+  },
+  {
+    "id": "yarn1",
+    "name": "Yarn Classic (v1)",
+    "kind": "package-manager",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://classic.yarnpkg.com/en/docs/cli"
+  },
+  {
+    "id": "corepack",
+    "name": "Corepack",
+    "kind": "version-manager",
+    "runner": null,
+    "speedRank": 9,
+    "website": "https://nodejs.org/api/corepack.html"
+  }
+]

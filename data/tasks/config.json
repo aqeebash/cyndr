@@ -1,0 +1,188 @@
+[
+  {
+    "id": "config-version",
+    "category": "config",
+    "title": "Check tool versions",
+    "description": "Print the installed version of the package manager.",
+    "tags": [
+      "version",
+      "check",
+      "installed"
+    ],
+    "aliases": [
+      "which version",
+      "npm -v",
+      "check version"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm --version",
+        "note": "Short: npm -v."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm --version",
+        "note": "Short: pnpm -v."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn --version",
+        "note": "Starts with 1."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn --version",
+        "note": "Starts with 2 or higher."
+      },
+      {
+        "manager": "bun",
+        "command": "bun --version",
+        "note": "Short: bun -v."
+      },
+      {
+        "manager": "deno",
+        "command": "deno --version"
+      }
+    ]
+  },
+  {
+    "id": "config-self-update",
+    "category": "config",
+    "title": "Update the package manager itself",
+    "description": "Upgrade npm, pnpm, Yarn, Bun or Deno to a newer version.",
+    "tags": [
+      "update",
+      "upgrade",
+      "self",
+      "version",
+      "manager"
+    ],
+    "aliases": [
+      "upgrade npm",
+      "update pnpm",
+      "upgrade bun",
+      "self update"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install -g npm@latest",
+        "note": "May need sudo or a Node version manager depending on how Node was installed."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm self-update",
+        "note": "If pnpm was installed via Corepack, use `corepack use pnpm@latest` instead."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn set version stable",
+        "note": "Updates the version pinned in the project (.yarn/releases and packageManager)."
+      },
+      {
+        "manager": "bun",
+        "command": "bun upgrade",
+        "note": "Add --canary or --stable to switch channels."
+      },
+      {
+        "manager": "deno",
+        "command": "deno upgrade"
+      }
+    ]
+  },
+  {
+    "id": "config-show",
+    "category": "config",
+    "title": "Show current configuration",
+    "description": "Print the active configuration values.",
+    "tags": [
+      "config",
+      "settings",
+      "list",
+      "npmrc"
+    ],
+    "aliases": [
+      "npm config list",
+      "show config",
+      "view settings"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm config list",
+        "note": "Add -l for all defaults, or `npm config get <key>` for one value."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm config list",
+        "note": "Reads .npmrc and pnpm's own settings."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn config list"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn config",
+        "note": "Add `get <key>` for one value. Settings live in .yarnrc.yml."
+      }
+    ]
+  },
+  {
+    "id": "config-corepack-enable",
+    "category": "config",
+    "title": "Enable Corepack",
+    "description": "Let Node manage pnpm and Yarn versions through the packageManager field.",
+    "tags": [
+      "corepack",
+      "enable",
+      "packageManager",
+      "version",
+      "pnpm",
+      "yarn"
+    ],
+    "aliases": [
+      "enable corepack",
+      "corepack setup",
+      "packageManager field"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "corepack",
+        "command": "corepack enable",
+        "note": "Creates pnpm and yarn shims. Newer Node releases no longer bundle Corepack, so you may need `npm install -g corepack` first.",
+        "caveat": "Check whether your Node version still ships Corepack."
+      }
+    ]
+  },
+  {
+    "id": "config-corepack-pin",
+    "category": "config",
+    "title": "Pin the package manager version for a project",
+    "description": "Write the exact package manager version into package.json so everyone uses the same one.",
+    "tags": [
+      "corepack",
+      "pin",
+      "packageManager",
+      "version"
+    ],
+    "aliases": [
+      "corepack use",
+      "pin pnpm version",
+      "set packageManager"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "corepack",
+        "command": "corepack use pnpm@latest",
+        "note": "Writes the packageManager field in package.json. Works with yarn@<version> and npm@<version> too."
+      }
+    ]
+  }
+]

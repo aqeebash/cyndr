@@ -1,0 +1,146 @@
+[
+  {
+    "id": "init-project",
+    "category": "init",
+    "title": "Create a package.json",
+    "description": "Initialize a new project in the current folder.",
+    "tags": [
+      "init",
+      "new",
+      "project",
+      "package.json"
+    ],
+    "aliases": [
+      "npm init",
+      "new project",
+      "create package.json"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm init -y",
+        "note": "-y accepts all defaults. Without it, you answer prompts."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm init",
+        "note": "Creates a package.json with defaults."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn init -y",
+        "note": "-y accepts all defaults."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn init",
+        "note": "Also sets up Yarn files in the folder (.yarnrc.yml, packageManager field)."
+      },
+      {
+        "manager": "bun",
+        "command": "bun init -y",
+        "note": "Also creates a tsconfig.json and entry file."
+      },
+      {
+        "manager": "deno",
+        "command": "deno init",
+        "note": "Creates deno.json and a starter file."
+      }
+    ]
+  },
+  {
+    "id": "init-create-app",
+    "category": "init",
+    "title": "Scaffold a new app from a starter",
+    "description": "Create a new project from a `create-*` starter package (Vite as the example).",
+    "tags": [
+      "init",
+      "create",
+      "scaffold",
+      "starter",
+      "vite"
+    ],
+    "aliases": [
+      "npm create",
+      "create vite",
+      "new vite app",
+      "create-react-app",
+      "scaffold project"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm create vite@latest",
+        "note": "Runs create-vite. To pass flags, add -- before them (npm 7+)."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm create vite",
+        "note": "Runs create-vite. Flags pass through directly."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn create vite",
+        "note": "Runs create-vite."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn create vite",
+        "note": "Runs create-vite."
+      },
+      {
+        "manager": "bun",
+        "command": "bun create vite",
+        "note": "Runs create-vite."
+      },
+      {
+        "manager": "deno",
+        "command": "deno run -A npm:create-vite",
+        "note": "Runs create-vite with all permissions."
+      }
+    ]
+  },
+  {
+    "id": "init-typescript",
+    "category": "init",
+    "title": "Create a tsconfig.json",
+    "description": "Generate a TypeScript config file with commented defaults.",
+    "tags": [
+      "init",
+      "typescript",
+      "tsconfig",
+      "tsc"
+    ],
+    "aliases": [
+      "tsc --init",
+      "new tsconfig"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npx tsc --init",
+        "note": "Needs typescript installed in the project (or it will be downloaded)."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm exec tsc --init",
+        "note": "Needs typescript installed in the project."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn tsc --init"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tsc --init"
+      },
+      {
+        "manager": "bun",
+        "command": "bunx tsc --init"
+      }
+    ]
+  }
+]

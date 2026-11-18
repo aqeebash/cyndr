@@ -1,0 +1,259 @@
+[
+  {
+    "id": "update-outdated",
+    "category": "update",
+    "title": "List outdated packages",
+    "description": "Show which dependencies have newer versions available.",
+    "tags": [
+      "update",
+      "outdated",
+      "check",
+      "upgrade"
+    ],
+    "aliases": [
+      "check for updates",
+      "what is outdated",
+      "outdated packages"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm outdated",
+        "note": "Exits with code 1 if anything is outdated."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm outdated",
+        "note": "Add -r to check all workspaces."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn outdated"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn upgrade-interactive",
+        "note": "No plain `outdated` list in core. The interactive upgrader shows what has updates.",
+        "caveat": "Different workflow from the other managers."
+      },
+      {
+        "manager": "bun",
+        "command": "bun outdated",
+        "minVersion": "1.2"
+      }
+    ]
+  },
+  {
+    "id": "update-all",
+    "category": "update",
+    "title": "Update all dependencies",
+    "description": "Update packages to the newest versions allowed by the ranges in package.json (Yarn 2+ differs, see note).",
+    "tags": [
+      "update",
+      "upgrade",
+      "all"
+    ],
+    "aliases": [
+      "upgrade all",
+      "update everything",
+      "update packages"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm update",
+        "note": "Respects semver ranges in package.json."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm update",
+        "note": "Alias: pnpm up. Respects semver ranges in package.json."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn upgrade",
+        "note": "Respects semver ranges in package.json."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn up '*'",
+        "note": "In Yarn 2+, `yarn up` moves packages to the newest version and rewrites the range.",
+        "caveat": "Behaves like --latest, unlike the other managers."
+      },
+      {
+        "manager": "bun",
+        "command": "bun update",
+        "note": "Respects semver ranges in package.json."
+      }
+    ]
+  },
+  {
+    "id": "update-one-package",
+    "category": "update",
+    "title": "Update one package",
+    "description": "Update a single dependency (Yarn 2+ differs, see note).",
+    "tags": [
+      "update",
+      "upgrade",
+      "single",
+      "package"
+    ],
+    "aliases": [
+      "upgrade one package",
+      "update single dependency"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm update <pkg>",
+        "note": "Respects the range in package.json."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm update <pkg>",
+        "note": "Respects the range in package.json."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn upgrade <pkg>",
+        "note": "Respects the range in package.json."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn up <pkg>",
+        "note": "Moves to the newest version and rewrites the range."
+      },
+      {
+        "manager": "bun",
+        "command": "bun update <pkg>",
+        "note": "Respects the range in package.json."
+      }
+    ]
+  },
+  {
+    "id": "update-to-latest",
+    "category": "update",
+    "title": "Update to latest, ignoring version ranges",
+    "description": "Jump to the newest published version even across major versions, and rewrite package.json.",
+    "tags": [
+      "update",
+      "latest",
+      "major",
+      "upgrade"
+    ],
+    "aliases": [
+      "upgrade to latest",
+      "update major versions",
+      "bump to latest"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install <pkg>@latest",
+        "note": "Per package. For all packages at once, use `npx npm-check-updates -u` then `npm install`."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm update --latest",
+        "note": "Alias: -L. Add a package name to limit it."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn upgrade --latest",
+        "note": "Add a package name to limit it."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn up '*'",
+        "note": "Yarn 2+ updates to the newest version by default."
+      },
+      {
+        "manager": "bun",
+        "command": "bun update --latest",
+        "minVersion": "1.2"
+      }
+    ]
+  },
+  {
+    "id": "update-interactive",
+    "category": "update",
+    "title": "Update interactively (pick what to update)",
+    "description": "Choose which dependencies to update from a list.",
+    "tags": [
+      "update",
+      "interactive",
+      "upgrade"
+    ],
+    "aliases": [
+      "interactive upgrade",
+      "choose updates",
+      "select packages to update"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npx npm-check-updates --interactive",
+        "note": "npm has no built-in interactive mode. This uses a popular third-party tool.",
+        "caveat": "Third-party tool (npm-check-updates)."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm update --interactive --latest",
+        "note": "Aliases: -i and -L."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn upgrade-interactive --latest"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn upgrade-interactive",
+        "note": "Needs the interactive-tools plugin on Yarn 2/3 (bundled in Yarn 4)."
+      },
+      {
+        "manager": "bun",
+        "command": "bun update --interactive",
+        "minVersion": "1.2"
+      }
+    ]
+  },
+  {
+    "id": "update-dedupe",
+    "category": "update",
+    "title": "Deduplicate dependencies",
+    "description": "Collapse duplicate versions in the lockfile where ranges allow.",
+    "tags": [
+      "update",
+      "dedupe",
+      "duplicates",
+      "lockfile"
+    ],
+    "aliases": [
+      "remove duplicates",
+      "dedupe lockfile"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm dedupe",
+        "note": "Alias: npm ddp."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm dedupe",
+        "note": "Add --check to see if dedupe is needed (useful in CI)."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn dedupe",
+        "note": "Add --check to fail instead of changing anything."
+      }
+    ]
+  }
+]

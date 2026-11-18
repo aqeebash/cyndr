@@ -1,0 +1,15 @@
+[
+  { "id": "install", "name": "Install & Setup", "description": "Install dependencies, CI installs, global installs", "icon": "download", "order": 1 },
+  { "id": "add-remove", "name": "Add & Remove", "description": "Add, remove and pin packages", "icon": "package-plus", "order": 2 },
+  { "id": "update", "name": "Update & Outdated", "description": "Check for and apply updates", "icon": "refresh-cw", "order": 3 },
+  { "id": "scripts", "name": "Run Scripts", "description": "Run package.json scripts and tests", "icon": "play", "order": 4 },
+  { "id": "exec", "name": "Run Binaries (npx / dlx)", "description": "Run package binaries once or from local installs", "icon": "terminal", "order": 5 },
+  { "id": "init", "name": "Init & Create", "description": "Start new projects and scaffolds", "icon": "sparkles", "order": 6 },
+  { "id": "cache", "name": "Cache & Cleanup", "description": "Find, clear and rebuild caches and installs", "icon": "trash-2", "order": 7 },
+  { "id": "audit", "name": "Security & Audit", "description": "Vulnerability checks and fixes", "icon": "shield-check", "order": 8 },
+  { "id": "inspect", "name": "Inspect & Info", "description": "List, explain and look up packages", "icon": "search", "order": 9 },
+  { "id": "workspaces", "name": "Workspaces & Monorepos", "description": "Run and add things across workspaces", "icon": "layers", "order": 10 },
+  { "id": "publish", "name": "Publish & Registry", "description": "Login, pack, version and publish", "icon": "upload", "order": 11 },
+  { "id": "link", "name": "Link & Local Dev", "description": "Develop packages against local copies", "icon": "link", "order": 12 },
+  { "id": "config", "name": "Config & Versions", "description": "Tool versions, self-update and Corepack", "icon": "settings", "order": 13 }
+]

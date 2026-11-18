@@ -1,0 +1,315 @@
+[
+  {
+    "id": "inspect-list-dependencies",
+    "category": "inspect",
+    "title": "List installed dependencies",
+    "description": "Show the dependency tree of the project.",
+    "tags": [
+      "list",
+      "ls",
+      "tree",
+      "dependencies",
+      "installed"
+    ],
+    "aliases": [
+      "npm ls",
+      "dependency tree",
+      "show installed packages"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm ls",
+        "note": "Add --depth=0 for top-level only, or --all for the full tree."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm ls",
+        "note": "Add --depth=0 for top-level only, -r for all workspaces."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn list",
+        "note": "Add --depth=0 for top-level only."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn info --recursive",
+        "note": "Lists all resolved packages. Add --all for the entire tree."
+      },
+      {
+        "manager": "bun",
+        "command": "bun pm ls",
+        "note": "Add --all for the full tree."
+      }
+    ]
+  },
+  {
+    "id": "inspect-why",
+    "category": "inspect",
+    "title": "Why is this package installed?",
+    "description": "Show which dependencies pull a package in.",
+    "tags": [
+      "why",
+      "explain",
+      "dependency",
+      "who depends"
+    ],
+    "aliases": [
+      "why installed",
+      "who requires",
+      "npm explain",
+      "dependency path"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm explain <pkg>",
+        "note": "Alias: npm why <pkg>."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm why <pkg>"
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn why <pkg>"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn why <pkg>"
+      },
+      {
+        "manager": "bun",
+        "command": "bun why <pkg>",
+        "minVersion": "1.2"
+      }
+    ]
+  },
+  {
+    "id": "inspect-package-info",
+    "category": "inspect",
+    "title": "Show package info from the registry",
+    "description": "Print metadata for a package: latest version, dependencies, links.",
+    "tags": [
+      "info",
+      "view",
+      "registry",
+      "metadata",
+      "package"
+    ],
+    "aliases": [
+      "npm view",
+      "package details",
+      "package info"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm view <pkg>",
+        "note": "Aliases: npm info, npm show."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm view <pkg>",
+        "note": "Aliases: pnpm info, pnpm show."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn info <pkg>"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn npm info <pkg>"
+      },
+      {
+        "manager": "bun",
+        "command": "bun info <pkg>",
+        "minVersion": "1.2.19"
+      }
+    ]
+  },
+  {
+    "id": "inspect-versions",
+    "category": "inspect",
+    "title": "List all published versions of a package",
+    "description": "Show every version available on the registry.",
+    "tags": [
+      "versions",
+      "view",
+      "registry",
+      "published",
+      "releases"
+    ],
+    "aliases": [
+      "available versions",
+      "all versions",
+      "latest version"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm view <pkg> versions",
+        "note": "Use `npm view <pkg> version` for just the latest."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm view <pkg> versions"
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn info <pkg> versions"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn npm info <pkg> --fields versions"
+      },
+      {
+        "manager": "bun",
+        "command": "bun info <pkg> versions",
+        "minVersion": "1.2.19"
+      }
+    ]
+  },
+  {
+    "id": "inspect-global-packages",
+    "category": "inspect",
+    "title": "List globally installed packages",
+    "description": "Show CLI tools installed globally.",
+    "tags": [
+      "list",
+      "global",
+      "ls -g",
+      "installed"
+    ],
+    "aliases": [
+      "global packages",
+      "what is installed globally"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm ls -g --depth=0"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm ls -g --depth=0"
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn global list"
+      },
+      {
+        "manager": "bun",
+        "command": "bun pm ls -g"
+      }
+    ]
+  },
+  {
+    "id": "inspect-global-path",
+    "category": "inspect",
+    "title": "Find the global install location",
+    "description": "Print where global packages and their binaries live.",
+    "tags": [
+      "global",
+      "path",
+      "location",
+      "bin",
+      "prefix"
+    ],
+    "aliases": [
+      "global directory",
+      "where are global packages",
+      "global bin path"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm root -g",
+        "note": "Use `npm prefix -g` for the prefix (its bin folder is on your PATH)."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm root -g",
+        "note": "Use `pnpm bin -g` for the binaries folder."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn global dir",
+        "note": "Use `yarn global bin` for the binaries folder."
+      },
+      {
+        "manager": "bun",
+        "command": "bun pm bin -g",
+        "note": "Prints the global bin folder."
+      }
+    ]
+  },
+  {
+    "id": "inspect-search-registry",
+    "category": "inspect",
+    "title": "Search the registry",
+    "description": "Search for packages by keyword.",
+    "tags": [
+      "search",
+      "registry",
+      "find",
+      "packages"
+    ],
+    "aliases": [
+      "find a package",
+      "search npm"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm search <keyword>",
+        "note": "Alias: npm find."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm search <keyword>",
+        "note": "Alias: pnpm find."
+      }
+    ]
+  },
+  {
+    "id": "inspect-licenses",
+    "category": "inspect",
+    "title": "List dependency licenses",
+    "description": "Show the licenses of installed packages.",
+    "tags": [
+      "licenses",
+      "license",
+      "compliance"
+    ],
+    "aliases": [
+      "check licenses",
+      "license report"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npx license-checker --summary",
+        "note": "npm has no built-in license report. This uses a popular third-party tool.",
+        "caveat": "Third-party tool (license-checker)."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm licenses list"
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn licenses list"
+      }
+    ]
+  }
+]

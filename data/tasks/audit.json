@@ -1,0 +1,132 @@
+[
+  {
+    "id": "audit-vulnerabilities",
+    "category": "audit",
+    "title": "Check for known vulnerabilities",
+    "description": "Scan dependencies against the registry's security advisories.",
+    "tags": [
+      "audit",
+      "security",
+      "vulnerabilities",
+      "cve"
+    ],
+    "aliases": [
+      "security audit",
+      "npm audit",
+      "check vulnerabilities"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm audit"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm audit"
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn audit"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn npm audit",
+        "note": "Add --all --recursive to cover every workspace and dependency."
+      },
+      {
+        "manager": "bun",
+        "command": "bun audit",
+        "minVersion": "1.2.15"
+      }
+    ]
+  },
+  {
+    "id": "audit-fix",
+    "category": "audit",
+    "title": "Automatically fix vulnerabilities",
+    "description": "Apply safe updates (or overrides) that resolve reported advisories.",
+    "tags": [
+      "audit",
+      "fix",
+      "security",
+      "vulnerabilities"
+    ],
+    "aliases": [
+      "audit fix",
+      "fix vulnerabilities",
+      "patch vulnerabilities"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm audit fix",
+        "note": "Add --force to allow breaking (major) updates. Review the diff first."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm audit --fix",
+        "note": "Adds overrides to package.json to force patched versions."
+      }
+    ]
+  },
+  {
+    "id": "audit-production",
+    "category": "audit",
+    "title": "Audit production dependencies only",
+    "description": "Ignore devDependencies when scanning.",
+    "tags": [
+      "audit",
+      "production",
+      "prod",
+      "security"
+    ],
+    "aliases": [
+      "audit prod only",
+      "ignore dev dependencies"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm audit --omit=dev"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm audit --prod"
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn audit --groups dependencies"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn npm audit --environment production"
+      }
+    ]
+  },
+  {
+    "id": "audit-signatures",
+    "category": "audit",
+    "title": "Verify package signatures",
+    "description": "Verify registry signatures and provenance attestations of installed packages.",
+    "tags": [
+      "audit",
+      "signatures",
+      "provenance",
+      "supply chain"
+    ],
+    "aliases": [
+      "verify signatures",
+      "provenance check"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm audit signatures"
+      }
+    ]
+  }
+]

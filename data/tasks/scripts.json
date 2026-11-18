@@ -1,0 +1,264 @@
+[
+  {
+    "id": "run-script",
+    "category": "scripts",
+    "title": "Run a package.json script",
+    "description": "Run a script defined in the scripts section of package.json.",
+    "tags": [
+      "run",
+      "script",
+      "dev",
+      "build"
+    ],
+    "aliases": [
+      "npm run",
+      "run dev",
+      "run build",
+      "execute script"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run <script>",
+        "note": "Required for custom names. npm start and npm test work without `run`."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm run <script>",
+        "note": "Shortcut: `pnpm <script>` works unless it clashes with a pnpm command."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn run <script>",
+        "note": "Shortcut: `yarn <script>`."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn run <script>",
+        "note": "Shortcut: `yarn <script>`."
+      },
+      {
+        "manager": "bun",
+        "command": "bun run <script>",
+        "note": "Starts faster than npm because Bun skips spinning up Node."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task <script>",
+        "note": "Runs tasks from deno.json (and scripts from package.json in Deno 2).",
+        "minVersion": "2.0"
+      }
+    ]
+  },
+  {
+    "id": "run-script-with-args",
+    "category": "scripts",
+    "title": "Run a script and pass extra arguments",
+    "description": "Pass flags through to the underlying command of a script.",
+    "tags": [
+      "run",
+      "script",
+      "arguments",
+      "flags",
+      "passthrough"
+    ],
+    "aliases": [
+      "pass args to script",
+      "npm run -- flag",
+      "forward arguments"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run <script> -- --flag",
+        "note": "The -- is required, otherwise npm swallows the flag."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm run <script> --flag",
+        "note": "No -- needed. Flags after the script name are passed through."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn run <script> --flag",
+        "note": "No -- needed."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn run <script> --flag",
+        "note": "No -- needed."
+      },
+      {
+        "manager": "bun",
+        "command": "bun run <script> --flag",
+        "note": "No -- needed."
+      }
+    ]
+  },
+  {
+    "id": "list-scripts",
+    "category": "scripts",
+    "title": "List available scripts",
+    "description": "Show the scripts defined in package.json.",
+    "tags": [
+      "scripts",
+      "list",
+      "available"
+    ],
+    "aliases": [
+      "show scripts",
+      "what scripts can I run"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run",
+        "note": "Prints all scripts with their commands."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm run",
+        "note": "Prints all scripts with their commands."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn run",
+        "note": "Lists scripts and binaries."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn run",
+        "note": "Lists scripts and binaries."
+      },
+      {
+        "manager": "bun",
+        "command": "bun run",
+        "note": "Lists scripts and runnable files."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task",
+        "note": "Lists tasks."
+      }
+    ]
+  },
+  {
+    "id": "run-tests",
+    "category": "scripts",
+    "title": "Run tests",
+    "description": "Run the project's test script.",
+    "tags": [
+      "test",
+      "tests",
+      "run"
+    ],
+    "aliases": [
+      "npm test",
+      "run tests",
+      "execute tests"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm test",
+        "note": "Alias: npm t."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm test",
+        "note": "Runs the test script."
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn test"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn test"
+      },
+      {
+        "manager": "bun",
+        "command": "bun run test",
+        "note": "Careful: plain `bun test` runs Bun's own test runner, not your test script.",
+        "caveat": "`bun test` is not the same as `bun run test`."
+      },
+      {
+        "manager": "deno",
+        "command": "deno test",
+        "note": "Deno's built-in test runner, not your package.json script."
+      }
+    ]
+  },
+  {
+    "id": "run-start",
+    "category": "scripts",
+    "title": "Start the app",
+    "description": "Run the project's start script.",
+    "tags": [
+      "start",
+      "run",
+      "serve"
+    ],
+    "aliases": [
+      "npm start",
+      "start app",
+      "start server"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm start",
+        "note": "Runs the start script (falls back to node server.js if none exists)."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm start"
+      },
+      {
+        "manager": "yarn1",
+        "command": "yarn start"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn start"
+      },
+      {
+        "manager": "bun",
+        "command": "bun run start"
+      }
+    ]
+  },
+  {
+    "id": "run-if-present",
+    "category": "scripts",
+    "title": "Run a script only if it exists",
+    "description": "Run a script but do not fail when it is not defined (handy in CI or monorepos).",
+    "tags": [
+      "run",
+      "script",
+      "optional",
+      "if-present"
+    ],
+    "aliases": [
+      "skip missing script",
+      "optional script"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run <script> --if-present"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm run --if-present <script>",
+        "note": "The flag goes before the script name."
+      }
+    ]
+  }
+]
