@@ -19,7 +19,7 @@ export function IconRail({ active, onNavigate, onLogoClick }: IconRailProps) {
   return (
     <nav
       aria-label="Main navigation"
-      className="sticky top-6 flex h-[calc(100vh-3rem)] w-[72px] shrink-0 flex-col items-center gap-6 py-1"
+      className="flex h-full w-[72px] shrink-0 flex-col items-center gap-6 border-r border-line py-4"
     >
       <button
         type="button"

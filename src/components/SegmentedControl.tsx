@@ -12,18 +12,17 @@ const options: Array<{ value: ResultView; label: string }> = [
 
 export function SegmentedControl({ value, onChange }: SegmentedControlProps) {
   return (
-    <div role="group" aria-label="Result view" className="flex items-center gap-1 rounded-full bg-card p-1">
+    <div role="radiogroup" aria-label="Result view" className="flex shrink-0 items-center gap-1 rounded-full bg-panel p-1">
       {options.map((option) => (
         <button
           key={option.value}
           type="button"
+          role="radio"
           data-testid={`view-${option.value}`}
-          aria-pressed={value === option.value}
+          aria-checked={value === option.value}
           onClick={() => onChange(option.value)}
-          className={`rounded-full px-3 py-1.5 text-chip transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
-            value === option.value
-              ? 'border border-line bg-bg font-semibold text-ink shadow-card'
-              : 'border border-transparent text-ink-2 hover:text-ink'
+          className={`h-8 rounded-full px-3 text-chip transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+            value === option.value ? 'bg-ink font-semibold text-on-solid' : 'text-ink-2 hover:text-ink'
           }`}
         >
           {option.label}

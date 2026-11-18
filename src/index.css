@@ -7,9 +7,9 @@
   --font-sans: 'Montserrat Variable', system-ui, sans-serif;
   --font-mono: 'Share Tech Mono', ui-monospace, monospace;
 
-  --breakpoint-panel: 900px;
+  --breakpoint-panel: 800px;
   --breakpoint-wide: 1100px;
-  --breakpoint-aside: 1400px;
+  --breakpoint-aside: 1440px;
 
   --color-bg: var(--app-bg);
   --color-panel: var(--app-panel);
@@ -43,9 +43,38 @@
   --text-chip: 14px;
   --text-count: 12px;
   --text-section-label: 13px;
-  --text-command: 15px;
+  --text-command: 16px;
   --text-command--line-height: 1.5;
   --text-command--letter-spacing: 0.01em;
+}
+
+@layer utilities {
+  .chip-scroll {
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 24px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 24px), transparent 100%);
+  }
+
+  .chip-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chip-scroll > * {
+    scroll-snap-align: start;
+  }
+}
+
+.task-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  align-items: start;
+}
+
+.task-grid[data-view='list'] {
+  display: flex;
+  flex-direction: column;
 }
 
 @layer base {

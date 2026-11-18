@@ -44,10 +44,14 @@ export function TaskCard({
     [selectedVariants, task.variants, managers, preferredManagers],
   );
   const category = categories.find((candidate) => candidate.id === task.category);
+
   return (
-    <article data-testid="task-card" className="rounded-card border border-line bg-card p-5 shadow-card transition-colors duration-150 hover:border-ink-3">
-      <div className="flex items-start justify-between gap-3">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-panel px-2.5 py-1 text-count font-medium text-ink-2">
+    <article
+      data-testid="task-card"
+      className="rounded-card border border-line bg-card p-5 shadow-card transition-colors duration-150"
+    >
+      <div className="flex min-h-9 items-start justify-between gap-3">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-panel px-2.5 py-1 text-section-label font-medium text-ink-2">
           {categoryIconElement(category?.icon ?? '', 14)}
           {category?.name ?? task.category}
         </span>
@@ -64,25 +68,25 @@ export function TaskCard({
         </div>
       </div>
 
-      <h2 className="mt-3 text-card-title font-semibold text-ink">{task.title}</h2>
-      <p className="mt-1 line-clamp-2 text-body font-medium text-ink-2">{task.description}</p>
-      <p className="mt-3 text-count text-ink-2">Variants ordered by typical speed</p>
+      <div className="mt-3 min-h-[4.5rem]">
+        <h2 className="text-card-title font-semibold text-ink">{task.title}</h2>
+        <p className="mt-1 line-clamp-2 text-body text-ink-2">{task.description}</p>
+      </div>
 
-      <div className="mt-3 flex flex-col gap-2">
+      <div className="mt-4 flex flex-col gap-2">
         {variants.map((variant, index) => {
           const key = commandFavoriteKey(task.id, variant.manager);
-          const manager = managerById.get(variant.manager);
 
           return (
             <VariantRow
               key={`${variant.manager}-${index}`}
               variant={variant}
-              manager={manager}
+              manager={managerById.get(variant.manager)}
               isFastest={index === 0}
               favoriteKey={onToggleCommandFavorite ? key : undefined}
               isFavorite={favoriteCommands.includes(key)}
               onToggleFavorite={onToggleCommandFavorite}
-              favoriteSubject={`${manager?.name ?? variant.manager} command for ${task.title}`}
+              favoriteSubject={`${managerById.get(variant.manager)?.name ?? variant.manager} command for ${task.title}`}
               copyTestId={`copy-${task.id}-${variant.manager}`}
             />
           );

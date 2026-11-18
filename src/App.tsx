@@ -20,6 +20,7 @@ import { SpeedInfo } from './components/SpeedInfo';
 import { Switch } from './components/Switch';
 import { TaskCard } from './components/TaskCard';
 import { TaskListRow } from './components/TaskListRow';
+import { ViewSwitcher } from './components/ViewSwitcher';
 import { categories, managers, tasks } from './data';
 import { useDebouncedValue } from './hooks/useDebouncedValue';
 import { useHashView } from './hooks/useHashView';
@@ -243,9 +244,49 @@ export default function App() {
         managers={managers}
         preferredManagers={preferences.preferredManagers}
         variants={item.variants}
+        isFavorite={favorites.includes(taskFavoriteKey(task.id))}
+        onToggleFavorite={toggleTaskFavorite}
       />
     );
   };
+
+  const filterBar = (
+    <div className="flex flex-col gap-2">
+      <FilterChips
+        managers={managers}
+        counts={result.managerCounts}
+        allCount={result.allManagersCount}
+        selected={selectedManagers}
+        onToggle={toggleManager}
+        onClear={clearManagers}
+      />
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <Switch
+          checked={preferences.verifiedOnly}
+          onChange={setVerifiedOnly}
+          label="Verified only"
+          testId="verified-switch"
+        />
+        <span className="text-body tabular-nums text-ink-2">
+          {result.total} {result.total === 1 ? 'result' : 'results'}
+        </span>
+        {hasFilters && (
+          <button
+            type="button"
+            data-testid="clear-filters"
+            onClick={clearFilters}
+            className="rounded-full text-body font-medium text-ink underline decoration-line underline-offset-4 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            Clear filters
+          </button>
+        )}
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <SpeedInfo />
+          <SegmentedControl value={preferences.view} onChange={setViewMode} />
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <AppShell
@@ -264,6 +305,9 @@ export default function App() {
       onLogoClick={goToBrowseWithClear}
       title={title}
       search={<SearchBar value={searchInput} onValueChange={setSearchInput} />}
+      filters={filterBar}
+      viewSwitcher={<ViewSwitcher active={view} onNavigate={navigateView} />}
+      panelCount={favoriteCount}
       actions={
         <>
           <button
@@ -292,12 +336,6 @@ export default function App() {
                 <Plus size={16} strokeWidth={1.75} aria-hidden="true" />
                 Add command
               </button>
-              <Switch
-                checked={preferences.verifiedOnly}
-                onChange={setVerifiedOnly}
-                label="Verified only"
-                testId="verified-switch"
-              />
               <div className="border-t border-line pt-3">
                 <BackupPanel
                   preferences={preferences}
@@ -339,37 +377,6 @@ export default function App() {
         </section>
       )}
 
-      <div className="mb-5 flex flex-col gap-3 rounded-panel bg-panel p-3 panel:p-4 wide:flex-row wide:items-center wide:justify-between">
-        <FilterChips
-          managers={managers}
-          counts={result.managerCounts}
-          allCount={result.allManagersCount}
-          selected={selectedManagers}
-          onToggle={toggleManager}
-          onClear={clearManagers}
-        />
-        <div className="flex shrink-0 items-center gap-2">
-          <SpeedInfo />
-          <SegmentedControl value={preferences.view} onChange={setViewMode} />
-        </div>
-      </div>
-
-      <p className="mb-3 flex items-center gap-3 text-body text-ink-2">
-        <span>
-          {result.total} {result.total === 1 ? 'result' : 'results'}
-        </span>
-        {hasFilters && (
-          <button
-            type="button"
-            data-testid="clear-filters"
-            onClick={clearFilters}
-            className="rounded-full text-body font-medium text-ink underline decoration-line underline-offset-4 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-          >
-            Clear filters
-          </button>
-        )}
-      </p>
-
       {result.total === 0 ? (
         preferences.verifiedOnly && view !== 'mine' ? (
           <div className="flex flex-col items-center rounded-card border border-line bg-card px-6 py-14 text-center shadow-card">
@@ -396,9 +403,7 @@ export default function App() {
           <EmptyState onClear={clearFilters} />
         )
       ) : (
-        <div
-          className={`grid gap-4 ${preferences.view === 'cards' ? 'panel:grid-cols-2' : ''}`}
-        >
+        <div className="task-grid" data-view={preferences.view}>
           {result.tasks.map(renderResult)}
         </div>
       )}

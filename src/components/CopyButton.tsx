@@ -44,7 +44,7 @@ export function CopyButton({
       data-testid={testId}
       onClick={handleCopy}
       aria-label={copied ? 'Copied' : label}
-      className={`inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 text-chip font-medium panel:h-9 ${appearance} transition duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${copied ? 'scale-95 opacity-90' : ''}`}
+      className={`inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 text-chip font-medium ${appearance} transition duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${copied ? 'scale-95 opacity-90' : ''}`}
     >
       {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
       <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>

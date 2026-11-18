@@ -4,6 +4,7 @@ import { Badge } from './Badge';
 import { CopyButton } from './CopyButton';
 import { FavoriteButton } from './FavoriteButton';
 import { ManagerMonogram } from './ManagerMonogram';
+import { SpeedMeter } from './SpeedMeter';
 
 interface VariantRowProps {
   variant: Variant;
@@ -28,77 +29,61 @@ export function VariantRow({
 }: VariantRowProps) {
   const managerName = manager?.name ?? variant.manager;
   const speedRank = variant.speedRank ?? manager?.speedRank ?? 9;
-  const filledDots = Math.max(1, 5 - Math.min(4, speedRank));
+  const commandKey = favoriteKey?.startsWith('cmd:') ? favoriteKey.slice(4) : favoriteKey;
 
   return (
     <div
-      className={`flex flex-col gap-3 rounded-row bg-panel p-3 sm:flex-row sm:items-start sm:gap-4 ${
-        isFastest ? 'border-l-2 border-accent pl-4' : ''
+      className={`flex min-w-0 flex-col gap-3 rounded-row border p-3 sm:p-4 ${
+        isFastest ? 'border-accent/40 bg-accent-soft/40' : 'border-line bg-panel'
       }`}
     >
-      <div className="flex shrink-0 items-center gap-2 sm:w-28">
+      <div className="flex min-w-0 flex-wrap items-center gap-2">
         <ManagerMonogram manager={manager} managerId={variant.manager} />
-        <span className="sr-only">{managerName}</span>
+        <span className="min-w-0 truncate text-body font-semibold text-ink">{managerName}</span>
         {isFastest && (
           <Badge tone="accent">
             <Zap size={12} strokeWidth={2} fill="currentColor" aria-hidden="true" />
             Fastest
           </Badge>
         )}
+        <div className="ml-auto flex shrink-0 items-center gap-1.5">
+          <SpeedMeter rank={speedRank} />
+          {favoriteKey && onToggleFavorite && (
+            <FavoriteButton
+              active={isFavorite}
+              subject={favoriteSubject ?? `${managerName} command`}
+              onToggle={() => onToggleFavorite(favoriteKey)}
+              testId={commandKey ? `star-cmd-${commandKey.replace(':', '-')}` : undefined}
+            />
+          )}
+        </div>
       </div>
 
-      <div className="min-w-0 flex-1">
-        <code className="block overflow-x-auto whitespace-pre-wrap break-words font-mono text-command text-ink">
+      <div className="flex min-w-0 items-center gap-2">
+        <code className="min-w-0 flex-1 whitespace-pre-wrap break-words rounded-xl border border-line bg-bg px-3 py-2.5 font-mono text-command text-ink">
           {variant.command}
         </code>
-
-        {variant.note && <p className="mt-1.5 text-[13px] font-medium leading-relaxed text-ink-2">{variant.note}</p>}
-
-        {(variant.minVersion || variant.caveat) && (
-          <div className="mt-2 flex flex-wrap items-center gap-1.5">
-            {variant.minVersion && <Badge tone="neutral">v{variant.minVersion}+</Badge>}
-            {variant.caveat && (
-              <Badge tone="warn" title={variant.caveat}>
-                <AlertTriangle size={12} strokeWidth={2} aria-hidden="true" />
-                Caveat
-                <span className="sr-only">{variant.caveat}</span>
-              </Badge>
-            )}
-          </div>
-        )}
-      </div>
-
-      <div className="flex shrink-0 items-center gap-2 sm:flex-col sm:items-end">
         <CopyButton
           command={variant.command}
           label={`Copy ${managerName} command`}
           variant={isFastest ? 'solid' : 'quiet'}
           testId={copyTestId}
         />
-        {favoriteKey && onToggleFavorite && (
-          <FavoriteButton
-            active={isFavorite}
-            subject={favoriteSubject ?? `${managerName} command`}
-            onToggle={() => onToggleFavorite(favoriteKey)}
-            testId={favoriteKey ? `star-cmd-${favoriteKey.replace(':', '-')}` : undefined}
-          />
-        )}
-        {!isFastest && (
-          <span
-            role="img"
-            aria-label={`Typical speed: ${managerName}, rank ${speedRank}`}
-            className="hidden items-center gap-1 panel:flex"
-          >
-            {[0, 1, 2, 3].map((dot) => (
-              <span
-                key={dot}
-                aria-hidden="true"
-                className={`h-1 w-1 rounded-full ${dot < filledDots ? 'bg-accent' : 'bg-ink-3'}`}
-              />
-            ))}
-          </span>
-        )}
       </div>
+
+      {variant.note && <p className="text-body leading-relaxed text-ink-2">{variant.note}</p>}
+
+      {(variant.minVersion || variant.caveat) && (
+        <div className="flex flex-wrap items-start gap-2">
+          {variant.minVersion && <Badge tone="neutral">v{variant.minVersion}+</Badge>}
+          {variant.caveat && (
+            <Badge tone="warn" className="max-w-full whitespace-normal text-left">
+              <AlertTriangle size={12} strokeWidth={2} aria-hidden="true" />
+              {variant.caveat}
+            </Badge>
+          )}
+        </div>
+      )}
     </div>
   );
 }

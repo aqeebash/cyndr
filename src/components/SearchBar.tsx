@@ -50,17 +50,19 @@ export function SearchBar({ value, onValueChange }: SearchBarProps) {
       <input
         ref={inputRef}
         type="search"
+        data-testid="search-input"
         value={value}
         onChange={(event) => onValueChange(event.target.value)}
         placeholder="Search tasks or commands"
         aria-label="Search tasks"
         autoComplete="off"
         spellCheck={false}
-        className="h-12 w-full rounded-full border border-line bg-card pl-11 pr-12 text-body text-ink placeholder:text-ink-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        className="h-12 w-full rounded-full border border-line bg-card pl-11 pr-12 text-body text-ink placeholder:text-ink-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       />
       {value.length > 0 ? (
         <button
           type="button"
+          data-testid="search-clear"
           onClick={() => onValueChange('')}
           aria-label="Clear search"
           className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-ink-2 transition-colors duration-150 hover:bg-panel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"

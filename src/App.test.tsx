@@ -135,6 +135,27 @@ describe('views and filters', () => {
     expect(screen.getAllByTestId('task-row').length).toBeGreaterThan(0);
   });
 
+  it('keeps the filter bar sticky and expands list rows by row click or keyboard', () => {
+    render(<App />);
+
+    expect(screen.getByTestId('sticky-filters')).toHaveClass('sticky');
+    expect(document.querySelector('.task-grid')).toHaveAttribute('data-view', 'cards');
+
+    fireEvent.click(screen.getByTestId('view-list'));
+    expect(document.querySelector('.task-grid')).toHaveAttribute('data-view', 'list');
+
+    const rows = screen.getAllByTestId('task-row');
+    const firstToggle = within(rows[0] as HTMLElement).getByRole('button', { expanded: false });
+    fireEvent.keyDown(firstToggle, { key: 'ArrowDown' });
+    expect(within(rows[1] as HTMLElement).getByRole('button', { expanded: false })).toHaveFocus();
+
+    fireEvent.click(rows[1] as HTMLElement);
+    expect(within(rows[1] as HTMLElement).getByRole('button', { expanded: true })).toBeInTheDocument();
+    expect(
+      within(rows[1] as HTMLElement).getAllByRole('img', { name: /typical speed/i }).length,
+    ).toBeGreaterThan(0);
+  });
+
   it('switches rail views and updates the hash; no theme controls exist', () => {
     render(<App />);
 

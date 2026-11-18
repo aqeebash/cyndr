@@ -1,8 +1,9 @@
 import { ChevronRight } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useRef, useState, type MouseEvent, type KeyboardEvent } from 'react';
 import type { Manager, Task, Variant } from '../data/types';
 import { sortVariants } from '../search/ranking';
 import { CopyButton } from './CopyButton';
+import { FavoriteButton } from './FavoriteButton';
 import { VariantRow } from './VariantRow';
 
 interface TaskListRowProps {
@@ -10,6 +11,8 @@ interface TaskListRowProps {
   managers: Manager[];
   preferredManagers?: string[];
   variants?: Variant[];
+  isFavorite?: boolean;
+  onToggleFavorite?: (id: string) => void;
 }
 
 const NO_PREFERRED_MANAGERS: string[] = [];
@@ -19,8 +22,12 @@ export function TaskListRow({
   managers,
   preferredManagers = NO_PREFERRED_MANAGERS,
   variants: selectedVariants,
+  isFavorite = false,
+  onToggleFavorite,
 }: TaskListRowProps) {
   const [expanded, setExpanded] = useState(false);
+  const rowRef = useRef<HTMLElement>(null);
+  const detailsId = useId();
   const variants = useMemo(
     () => selectedVariants ?? sortVariants(task.variants, managers, preferredManagers),
     [selectedVariants, task.variants, managers, preferredManagers],
@@ -32,27 +39,60 @@ export function TaskListRow({
   const fastest = variants[0];
   const fastestManager = fastest ? managerById.get(fastest.manager) : undefined;
 
+  function toggle(): void {
+    setExpanded((current) => !current);
+  }
+
+  function handleRowClick(event: MouseEvent<HTMLElement>): void {
+    if (event.target instanceof Element && event.target.closest('button')) return;
+    toggle();
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>): void {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+
+    const rows = [...document.querySelectorAll<HTMLElement>('[data-testid="task-row"]')];
+    const current = rowRef.current ? rows.indexOf(rowRef.current) : -1;
+    if (current < 0) return;
+
+    const next = rows[current + (event.key === 'ArrowDown' ? 1 : -1)];
+    next?.querySelector<HTMLButtonElement>('[data-testid^="row-toggle-"]')?.focus();
+  }
+
   return (
-    <article data-testid="task-row" className="rounded-card border border-line bg-card shadow-card">
-      <div className="flex items-center gap-3 p-4">
+    <article
+      ref={rowRef}
+      data-testid="task-row"
+      onClick={handleRowClick}
+      className="flex min-w-0 flex-col rounded-row border border-line bg-card px-3 py-2"
+    >
+      <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
           data-testid={`row-toggle-${task.id}`}
           aria-expanded={expanded}
-          onClick={() => setExpanded((current) => !current)}
-          className="flex min-w-0 flex-1 items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          aria-controls={detailsId}
+          onClick={(event) => {
+            event.stopPropagation();
+            toggle();
+          }}
+          onKeyDown={handleKeyDown}
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-2 transition-colors duration-150 hover:bg-panel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           <ChevronRight
             size={18}
             strokeWidth={1.75}
             aria-hidden="true"
-            className={`shrink-0 text-ink-2 transition-transform duration-150 ${expanded ? 'rotate-90' : ''}`}
+            className={`transition-transform duration-150 ${expanded ? 'rotate-90' : ''}`}
           />
-          <span className="min-w-0">
-            <span className="block truncate text-card-title font-semibold text-ink">{task.title}</span>
-            <span className="block truncate text-body text-ink-2">{task.description}</span>
-          </span>
         </button>
+
+        <div className="min-w-0 flex-1">
+          <h2 className="truncate text-body font-semibold text-ink">{task.title}</h2>
+          <p className="truncate text-section-label text-ink-2">{task.description}</p>
+        </div>
+
         {fastest && (
           <>
             <code className="hidden max-w-[38%] truncate font-mono text-command text-ink panel:block">
@@ -62,12 +102,23 @@ export function TaskListRow({
               command={fastest.command}
               label={`Copy ${fastestManager?.name ?? fastest.manager} command`}
               variant="solid"
+              testId={`copy-${task.id}-${fastest.manager}`}
             />
           </>
         )}
+
+        {onToggleFavorite && (
+          <FavoriteButton
+            active={isFavorite}
+            subject={`task ${task.title}`}
+            onToggle={() => onToggleFavorite(task.id)}
+            testId={`star-task-${task.id}`}
+          />
+        )}
       </div>
+
       {expanded && (
-        <div className="flex flex-col gap-2 border-t border-line p-4 pt-3">
+        <div id={detailsId} className="mt-2 flex flex-col gap-2 border-t border-line pt-3">
           {variants.map((variant, index) => (
             <VariantRow
               key={`${variant.manager}-${index}`}

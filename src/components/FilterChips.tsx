@@ -29,7 +29,7 @@ export function FilterChips({
     <div
       role="group"
       aria-label="Filter by manager"
-      className="flex min-w-0 gap-2 overflow-x-auto pb-1 wide:flex-wrap wide:overflow-visible"
+      className="chip-scroll flex min-w-0 items-center gap-2 overflow-x-auto pb-1"
     >
       <button
         type="button"

@@ -39,7 +39,7 @@ describe('TaskCard', () => {
     expect(screen.getByRole('heading', { name: task.title })).toBeInTheDocument();
     expect(screen.getByText(task.description)).toBeInTheDocument();
     expect(screen.getByText('Unverified')).toBeInTheDocument();
-    expect(screen.getByText(/ordered by typical speed/i)).toBeInTheDocument();
+    expect(screen.getAllByRole('img', { name: /typical speed/i }).length).toBeGreaterThan(0);
     expect(commands).toEqual(
       sortVariants(task.variants, managers).map((variant) => variant.command),
     );

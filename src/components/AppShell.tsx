@@ -1,7 +1,8 @@
-import { Menu, X } from 'lucide-react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { Menu, Star } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
 import type { Category, Manager } from '../data/types';
 import { CategorySidebar } from './CategorySidebar';
+import { Drawer } from './Drawer';
 import { IconRail, type RailItem } from './IconRail';
 
 interface AppShellProps {
@@ -21,6 +22,9 @@ interface AppShellProps {
   title: string;
   search: ReactNode;
   actions: ReactNode;
+  filters: ReactNode;
+  viewSwitcher?: ReactNode;
+  panelCount?: number;
   aside?: ReactNode;
   children: ReactNode;
 }
@@ -42,21 +46,14 @@ export function AppShell({
   title,
   search,
   actions,
+  filters,
+  viewSwitcher,
+  panelCount = 0,
   aside,
   children,
 }: AppShellProps) {
-  const [drawerOpen, setDrawerOpen] = useState(false);
-
-  useEffect(() => {
-    if (!drawerOpen) return;
-
-    function handleKeyDown(event: KeyboardEvent): void {
-      if (event.key === 'Escape') setDrawerOpen(false);
-    }
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [drawerOpen]);
+  const [categoriesOpen, setCategoriesOpen] = useState(false);
+  const [panelOpen, setPanelOpen] = useState(false);
 
   const sidebar = (
     <CategorySidebar
@@ -74,75 +71,114 @@ export function AppShell({
   );
 
   return (
-    <div className="min-h-screen bg-bg font-sans text-ink">
-      <div className="mx-auto flex w-full max-w-[1800px] gap-4 p-4 panel:gap-5 panel:p-6">
-        <div className="hidden panel:block">
-          <IconRail active={activeNav} onNavigate={onNavigate} onLogoClick={onLogoClick} />
-        </div>
+    <div className="flex h-dvh w-full overflow-hidden bg-bg font-sans text-ink">
+      <div className="hidden w-[72px] shrink-0 panel:flex">
+        <IconRail active={activeNav} onNavigate={onNavigate} onLogoClick={onLogoClick} />
+      </div>
 
-        <aside className="sticky top-6 hidden h-[calc(100vh-3rem)] w-[260px] shrink-0 overflow-y-auto rounded-panel bg-panel p-5 wide:block">
-          {sidebar}
-        </aside>
+      <aside className="hidden w-[232px] shrink-0 overflow-y-auto border-r border-line bg-panel p-4 panel:block">
+        {sidebar}
+      </aside>
 
-        <main className="min-w-0 flex-1">
-          <header className="mb-5 flex flex-col gap-3 wide:flex-row wide:items-center wide:justify-between">
-            <div className="flex min-w-0 items-center gap-3 wide:block">
+      <main className="flex min-w-0 flex-1 flex-col">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          <header className="px-3 pb-3 pt-3 panel:px-4 panel:pt-4">
+            <div className="flex items-center gap-3">
               <button
                 type="button"
-                onClick={() => setDrawerOpen(true)}
+                data-testid="menu-toggle"
+                onClick={() => setCategoriesOpen(true)}
                 aria-label="Open categories"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-card text-ink transition-colors duration-150 hover:bg-panel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink wide:hidden"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-card text-ink-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink panel:hidden"
               >
                 <Menu size={18} strokeWidth={1.75} aria-hidden="true" />
               </button>
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink text-on-solid panel:hidden">
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+              <button
+                type="button"
+                data-testid="mobile-logo"
+                onClick={onLogoClick}
+                aria-label="Cyndr home"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-ink text-on-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink panel:hidden"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                >
                   <path d="M9 5 4 12l5 7M15 5l5 7-5 7" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-              </span>
-              <div className="hidden wide:block">
-                <h1 className="text-page font-bold tracking-tight">{title}</h1>
-                <p className="mt-1 text-subtitle text-ink-2">
+              </button>
+              <div className="hidden min-w-0 panel:block">
+                <h1 className="truncate text-page font-bold tracking-tight">{title}</h1>
+                <p className="mt-1 truncate text-subtitle text-ink-2">
                   Search by task. Every command is copy-ready.
                 </p>
               </div>
             </div>
-            <div className="flex w-full items-center gap-2 wide:w-auto">
+          </header>
+
+          <div
+            data-testid="sticky-filters"
+            className="sticky top-0 z-10 border-b border-line bg-bg px-3 pb-3 pt-2 panel:px-4"
+          >
+            <div className="flex min-w-0 items-center gap-2">
               {search}
               {actions}
+              {aside && (
+                <button
+                  type="button"
+                  data-testid="panel-toggle"
+                  onClick={() => setPanelOpen(true)}
+                  aria-label="Open favorites panel"
+                  className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line bg-card text-ink-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink wide:hidden"
+                >
+                  <Star size={18} strokeWidth={1.75} aria-hidden="true" />
+                  {panelCount > 0 && (
+                    <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1 text-count font-semibold text-on-solid">
+                      {panelCount}
+                    </span>
+                  )}
+                </button>
+              )}
             </div>
-          </header>
-          {children}
-        </main>
+            {viewSwitcher && <div className="mt-2 panel:hidden">{viewSwitcher}</div>}
+            <div className="mt-2">{filters}</div>
+          </div>
 
-        {aside && <aside className="hidden w-[300px] shrink-0 aside:block">{aside}</aside>}
+          <div className="px-3 pb-6 pt-4 panel:px-4">{children}</div>
+        </div>
+      </main>
+
+      {aside && (
+        <aside className="hidden w-[288px] shrink-0 overflow-y-auto border-l border-line bg-panel p-4 wide:block">
+          {aside}
+        </aside>
+      )}
+
+      <div className="panel:hidden">
+        <Drawer
+          open={categoriesOpen}
+          onClose={() => setCategoriesOpen(false)}
+          side="left"
+          label="Categories"
+        >
+          {sidebar}
+        </Drawer>
       </div>
 
-      {drawerOpen && (
-        <div className="fixed inset-0 z-50 wide:hidden">
-          <button
-            type="button"
-            aria-label="Close categories overlay"
-            onClick={() => setDrawerOpen(false)}
-            className="absolute inset-0 h-full w-full bg-ink/40"
-          />
-          <div className="absolute inset-y-0 left-0 w-80 max-w-[85vw] overflow-y-auto rounded-r-panel bg-panel p-5">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-card-title font-semibold">Cyndr</h2>
-              <button
-                type="button"
-                aria-label="Close categories"
-                autoFocus
-                onClick={() => setDrawerOpen(false)}
-                className="flex h-9 w-9 items-center justify-center rounded-full text-ink-2 hover:bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-              >
-                <X size={18} strokeWidth={1.75} aria-hidden="true" />
-              </button>
-            </div>
-            {sidebar}
-          </div>
-        </div>
-      )}
+      <div className="wide:hidden">
+        <Drawer
+          open={panelOpen}
+          onClose={() => setPanelOpen(false)}
+          side="right"
+          label="Favorites panel"
+        >
+          {aside}
+        </Drawer>
+      </div>
     </div>
   );
 }
