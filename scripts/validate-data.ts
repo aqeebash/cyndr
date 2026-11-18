@@ -1,0 +1,52 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { categoriesSchema, managersSchema, parseData, tasksSchema } from '../src/data/schema';
+import { validateDataset } from '../src/data/validation';
+
+const rootDir = fileURLToPath(new URL('..', import.meta.url));
+
+function readJson(label: string): unknown {
+  const raw: unknown = JSON.parse(readFileSync(path.join(rootDir, label), 'utf8'));
+  return raw;
+}
+
+function main(): void {
+  const managers = parseData(readJson('data/managers.json'), managersSchema, 'data/managers.json');
+  const categories = parseData(
+    readJson('data/categories.json'),
+    categoriesSchema,
+    'data/categories.json',
+  );
+  const taskFiles = readdirSync(path.join(rootDir, 'data/tasks'))
+    .filter((file) => file.endsWith('.json'))
+    .sort();
+  const tasks = taskFiles.flatMap((file) => {
+    const label = `data/tasks/${file}`;
+    return parseData(readJson(label), tasksSchema, label);
+  });
+
+  const errors = validateDataset(managers, categories, tasks);
+
+  if (errors.length > 0) {
+    console.error(`Data validation failed with ${errors.length} error(s):`);
+    for (const error of errors) {
+      console.error(`  - ${error}`);
+    }
+    process.exitCode = 1;
+    return;
+  }
+
+  console.log(
+    `Data validation passed: ${managers.length} managers, ${categories.length} categories, ${tasks.length} tasks.`,
+  );
+}
+
+try {
+  main();
+} catch (error) {
+  console.error(
+    `Data validation failed: ${error instanceof Error ? error.message : String(error)}`,
+  );
+  process.exitCode = 1;
+}
