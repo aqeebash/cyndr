@@ -4,7 +4,8 @@ import { ManagerToggles } from './ManagerToggles';
 
 interface CategorySidebarProps {
   categories: Category[];
-  taskCounts: Record<string, number>;
+  counts: Record<string, number>;
+  allCount: number;
   selectedCategory: string | null;
   onSelect: (id: string | null) => void;
   managers: Manager[];
@@ -16,7 +17,8 @@ interface CategorySidebarProps {
 
 export function CategorySidebar({
   categories,
-  taskCounts,
+  counts,
+  allCount,
   selectedCategory,
   onSelect,
   managers,
@@ -25,8 +27,6 @@ export function CategorySidebar({
   preferredManagers,
   onTogglePreferred,
 }: CategorySidebarProps) {
-  const total = Object.values(taskCounts).reduce((sum, count) => sum + count, 0);
-
   const rowClass = (active: boolean): string =>
     `flex w-full items-center gap-2 rounded-full px-3 py-2 text-left text-body transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
       active
@@ -40,12 +40,13 @@ export function CategorySidebar({
       <nav aria-label="Categories" className="space-y-1">
         <button
           type="button"
+          data-testid="category-all"
           onClick={() => onSelect(null)}
           aria-current={selectedCategory === null ? 'page' : undefined}
           className={rowClass(selectedCategory === null)}
         >
-          <span className="min-w-0 flex-1">All tasks</span>
-          <span className="text-count tabular-nums text-ink-2">{total}</span>
+          <span className="min-w-0 flex-1">All</span>
+          <span className="text-count tabular-nums text-ink-2">{allCount}</span>
         </button>
 
         {categories.map((category) => {
@@ -55,14 +56,16 @@ export function CategorySidebar({
             <button
               key={category.id}
               type="button"
+              data-testid={`category-${category.id}`}
               onClick={() => onSelect(category.id)}
               aria-current={active ? 'page' : undefined}
+              title={category.name}
               className={rowClass(active)}
             >
               {categoryIconElement(category.icon)}
               <span className="min-w-0 flex-1 truncate">{category.name}</span>
               <span className="text-count tabular-nums text-ink-2">
-                {taskCounts[category.id] ?? 0}
+                {counts[category.id] ?? 0}
               </span>
             </button>
           );

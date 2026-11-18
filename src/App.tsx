@@ -1,53 +1,61 @@
 import { Plus } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { AppShell } from './components/AppShell';
 import { Badge } from './components/Badge';
 import { BackupPanel } from './components/BackupPanel';
 import { EmptyState } from './components/EmptyState';
 import { FavoritesPanel } from './components/FavoritesPanel';
-import { type FavoriteCommandEntry } from './components/FavoriteCommands';
 import { FilterChips } from './components/FilterChips';
 import type { RailItem } from './components/IconRail';
 import { PwaControls } from './components/PwaControls';
 import { SearchBar } from './components/SearchBar';
-import { SegmentedControl, type ResultView } from './components/SegmentedControl';
+import {
+  SegmentedControl,
+  type ResultView,
+} from './components/SegmentedControl';
 import { SettingsMenu } from './components/SettingsMenu';
 import { SnippetCard } from './components/SnippetCard';
 import { SnippetEditor } from './components/SnippetEditor';
 import { SpeedInfo } from './components/SpeedInfo';
+import { Switch } from './components/Switch';
 import { TaskCard } from './components/TaskCard';
 import { TaskListRow } from './components/TaskListRow';
-import { categories, getManager, getTasksByCategory, managers, tasks } from './data';
-import type { Task } from './data/types';
+import { categories, managers, tasks } from './data';
 import { useDebouncedValue } from './hooks/useDebouncedValue';
+import { useHashView } from './hooks/useHashView';
 import { useLocalStorage } from './hooks/useLocalStorage';
+import type { UserData } from './lib/backup';
 import {
-  DEFAULT_PREFERENCES,
+  countValidFavorites,
+  FAVORITES_STORAGE_KEY,
+  isFavoriteList,
+  migrateLegacyFavorites,
+  resolveFavorites,
+  taskFavoriteKey,
+  toggleFavorite,
+} from './lib/favorites';
+import {
   isPreferences,
-  parseCommandFavoriteKey,
+  readNormalizedPreferences,
   STORAGE_KEY,
-  toggleInList,
   type Preferences,
-  type Theme,
 } from './lib/preferences';
+import { selectTasks, type TaskView } from './lib/selectTasks';
 import {
   createSnippet,
   isSnippetList,
-  MY_COMMANDS_CATEGORY,
-  MY_COMMANDS_CATEGORY_ID,
   SNIPPETS_STORAGE_KEY,
   updateSnippet,
   type Snippet,
   type SnippetInput,
 } from './lib/snippets';
-import { searchAll, type SearchResult } from './search';
 
 type EditorState = { mode: 'new' } | { mode: 'edit'; snippet: Snippet } | null;
 
 export default function App() {
   const [preferences, setPreferences] = useLocalStorage<Preferences>(
     STORAGE_KEY,
-    DEFAULT_PREFERENCES,
+    readNormalizedPreferences(),
     isPreferences,
   );
   const [snippets, setSnippets] = useLocalStorage<Snippet[]>(
@@ -55,158 +63,107 @@ export default function App() {
     [],
     isSnippetList,
   );
+  const [favorites, setFavorites] = useLocalStorage<string[]>(
+    FAVORITES_STORAGE_KEY,
+    migrateLegacyFavorites(),
+    isFavoriteList,
+  );
+  const [view, navigateView] = useHashView();
   const [searchInput, setSearchInput] = useState('');
   const query = useDebouncedValue(searchInput, 100);
   const [selectedManagers, setSelectedManagers] = useState<string[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [editor, setEditor] = useState<EditorState>(null);
-  const [view, setView] = useState<ResultView>('cards');
-  const [activeNav, setActiveNav] = useState<RailItem>('browse');
   const [settingsOpen, setSettingsOpen] = useState(false);
 
-  useEffect(() => {
-    const root = document.documentElement;
-    const media =
-      typeof window.matchMedia === 'function'
-        ? window.matchMedia('(prefers-color-scheme: dark)')
-        : null;
-
-    const applyTheme = (): void => {
-      const dark =
-        preferences.theme === 'dark' || (preferences.theme === 'system' && media?.matches === true);
-      root.classList.toggle('dark', dark);
-    };
-
-    applyTheme();
-
-    if (preferences.theme === 'system' && media?.addEventListener) {
-      media.addEventListener('change', applyTheme);
-      return () => media.removeEventListener('change', applyTheme);
-    }
-  }, [preferences.theme]);
-
-  const allCategories = useMemo(() => [...categories, MY_COMMANDS_CATEGORY], []);
-  const taskCounts = useMemo(
-    () => ({
-      ...Object.fromEntries(
-        categories.map((category) => [category.id, getTasksByCategory(category.id).length]),
-      ),
-      [MY_COMMANDS_CATEGORY_ID]: snippets.length,
-    }),
-    [snippets.length],
-  );
-  const managerCounts = useMemo(() => {
-    const counts: Record<string, number> = { all: tasks.length };
-    for (const manager of managers) {
-      counts[manager.id] = tasks.filter((task) =>
-        task.variants.some((variant) => variant.manager === manager.id),
-      ).length;
-    }
-    return counts;
-  }, []);
-  const results = useMemo(
+  const result = useMemo(
     () =>
-      searchAll(query, {
-        managers: selectedManagers,
-        category: selectedCategory ?? undefined,
-        categories: allCategories,
+      selectTasks({
+        filters: {
+          view,
+          query,
+          managers: selectedManagers,
+          category: selectedCategory,
+          verifiedOnly: preferences.verifiedOnly,
+        },
+        managers,
+        categories,
+        tasks,
         snippets,
+        favorites,
+        preferredManagers: preferences.preferredManagers,
       }),
-    [query, selectedManagers, selectedCategory, allCategories, snippets],
+    [view, query, selectedManagers, selectedCategory, preferences, snippets, favorites],
   );
-  const favoriteTasks = useMemo(
-    () =>
-      preferences.favoriteTasks.flatMap((id) => {
-        const task = tasks.find((candidate) => candidate.id === id);
-        return task ? [task] : [];
-      }),
-    [preferences.favoriteTasks],
-  );
-  const favoriteCommands = useMemo<FavoriteCommandEntry[]>(
-    () =>
-      preferences.favoriteCommands.flatMap((key) => {
-        const parsed = parseCommandFavoriteKey(key);
-        if (!parsed) return [];
 
-        const task = tasks.find((candidate) => candidate.id === parsed.taskId);
-        const variant = task?.variants.find((candidate) => candidate.manager === parsed.managerId);
-        if (!task || !variant) return [];
-
-        return [{ key, task, variant, manager: getManager(parsed.managerId) }];
-      }),
-    [preferences.favoriteCommands],
+  const favoriteEntries = useMemo(
+    () => resolveFavorites(favorites, tasks, managers),
+    [favorites],
   );
-  const showFavorites =
-    query.trim().length === 0 &&
-    selectedCategory === null &&
-    (favoriteTasks.length > 0 || favoriteCommands.length > 0);
-  const activeCategory = allCategories.find((category) => category.id === selectedCategory);
+  const favoriteCount = countValidFavorites(favorites, tasks, managers);
+  const hasFilters =
+    query.trim().length > 0 ||
+    selectedManagers.length > 0 ||
+    selectedCategory !== null ||
+    preferences.verifiedOnly;
+  const activeCategory = categories.find((category) => category.id === selectedCategory);
+  const title =
+    view === 'favorites'
+      ? 'Favorites'
+      : view === 'mine'
+        ? 'My commands'
+        : (activeCategory?.name ?? 'Commands');
 
   const toggleManager = useCallback((id: string) => {
-    setSelectedManagers((current) => toggleInList(current, id));
+    setSelectedManagers((current) =>
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
+    );
   }, []);
   const clearManagers = useCallback(() => setSelectedManagers([]), []);
-  const selectCategory = useCallback(
-    (id: string | null) => {
-      setSelectedCategory(id);
-      setActiveNav('browse');
-    },
-    [],
-  );
+  const selectCategory = useCallback((id: string | null) => setSelectedCategory(id), []);
   const navigate = useCallback(
     (item: RailItem) => {
-      setActiveNav(item);
-      if (item === 'browse') {
-        setSelectedCategory(null);
-      } else if (item === 'my-commands') {
-        setSelectedCategory(MY_COMMANDS_CATEGORY_ID);
-      } else if (item === 'favorites') {
-        setSearchInput('');
-        setSelectedCategory(null);
-        document.getElementById('favorites-panel')?.scrollIntoView?.({ block: 'nearest' });
-      } else {
+      if (item === 'settings') {
         setSettingsOpen(true);
+        return;
       }
+      navigateView(item === 'my-commands' ? 'mine' : item);
     },
-    [setSearchInput],
+    [navigateView],
   );
+  const goToBrowseWithClear = useCallback(() => {
+    navigateView('browse');
+    setSearchInput('');
+    setSelectedManagers([]);
+    setSelectedCategory(null);
+  }, [navigateView, setSearchInput]);
   const toggleTaskFavorite = useCallback(
     (id: string) => {
-      setPreferences((current) => ({
-        ...current,
-        favoriteTasks: toggleInList(current.favoriteTasks, id),
-      }));
+      setFavorites((current) => toggleFavorite(current, taskFavoriteKey(id)));
     },
-    [setPreferences],
+    [setFavorites],
   );
   const toggleCommandFavorite = useCallback(
-    (key: string) => {
-      setPreferences((current) => ({
-        ...current,
-        favoriteCommands: toggleInList(current.favoriteCommands, key),
-      }));
-    },
-    [setPreferences],
+    (key: string) => setFavorites((current) => toggleFavorite(current, key)),
+    [setFavorites],
   );
   const togglePreferredManager = useCallback(
     (id: string) => {
       setPreferences((current) => ({
         ...current,
-        preferredManagers: toggleInList(current.preferredManagers, id),
+        preferredManagers: current.preferredManagers.includes(id)
+          ? current.preferredManagers.filter((item) => item !== id)
+          : [...current.preferredManagers, id],
       }));
     },
     [setPreferences],
   );
-  const setTheme = useCallback(
-    (theme: Theme) => {
-      setPreferences((current) => ({ ...current, theme }));
-    },
+  const setViewMode = useCallback(
+    (mode: ResultView) => setPreferences((current) => ({ ...current, view: mode })),
     [setPreferences],
   );
-  const setHideUnverified = useCallback(
-    (hideUnverified: boolean) => {
-      setPreferences((current) => ({ ...current, hideUnverified }));
-    },
+  const setVerifiedOnly = useCallback(
+    (verifiedOnly: boolean) => setPreferences((current) => ({ ...current, verifiedOnly })),
     [setPreferences],
   );
   const saveSnippet = useCallback(
@@ -234,65 +191,67 @@ export default function App() {
     },
     [snippets, setSnippets],
   );
-  const startNewSnippet = useCallback(() => {
-    setSelectedCategory(MY_COMMANDS_CATEGORY_ID);
-    setEditor({ mode: 'new' });
-  }, []);
+  const startNewSnippet = useCallback(() => setEditor({ mode: 'new' }), []);
   const handleImport = useCallback(
-    (data: { preferences: Preferences; snippets: Snippet[] }) => {
+    (data: UserData) => {
       setPreferences(data.preferences);
+      setFavorites(data.favorites);
       setSnippets(data.snippets);
       setEditor(null);
     },
-    [setPreferences, setSnippets],
+    [setPreferences, setFavorites, setSnippets],
   );
   const clearFilters = useCallback(() => {
     setSearchInput('');
     setSelectedManagers([]);
     setSelectedCategory(null);
-  }, [setSearchInput]);
+    setVerifiedOnly(false);
+  }, [setSearchInput, setVerifiedOnly]);
 
-  const renderTaskCard = (task: Task) => (
-    <TaskCard
-      key={task.id}
-      task={task}
-      managers={managers}
-      preferredManagers={preferences.preferredManagers}
-      isFavorite={preferences.favoriteTasks.includes(task.id)}
-      onToggleFavorite={toggleTaskFavorite}
-      favoriteCommands={preferences.favoriteCommands}
-      onToggleCommandFavorite={toggleCommandFavorite}
-      hideUnverified={preferences.hideUnverified}
-    />
-  );
-  const renderResult = (result: SearchResult) => {
-    if (result.kind === 'task') {
-      return view === 'cards' ? (
-        renderTaskCard(result.task)
-      ) : (
-        <TaskListRow
-          key={result.task.id}
-          task={result.task}
-          managers={managers}
-          preferredManagers={preferences.preferredManagers}
+  const renderResult = (item: TaskView) => {
+    const snippet = item.snippet;
+    if (item.kind === 'snippet' && snippet) {
+      return (
+        <SnippetCard
+          key={item.id}
+          snippet={snippet}
+          onEdit={() => setEditor({ mode: 'edit', snippet })}
+          onDelete={() => deleteSnippet(snippet.id)}
         />
       );
     }
 
-    return (
-      <SnippetCard
-        key={result.snippet.id}
-        snippet={result.snippet}
-        onEdit={() => setEditor({ mode: 'edit', snippet: result.snippet })}
-        onDelete={() => deleteSnippet(result.snippet.id)}
+    const task = item.task;
+    if (!task) return null;
+
+    return preferences.view === 'cards' ? (
+      <TaskCard
+        key={item.id}
+        task={task}
+        managers={managers}
+        preferredManagers={preferences.preferredManagers}
+        variants={item.variants}
+        isFavorite={favorites.includes(taskFavoriteKey(task.id))}
+        onToggleFavorite={toggleTaskFavorite}
+        favoriteCommands={favorites}
+        onToggleCommandFavorite={toggleCommandFavorite}
+      />
+    ) : (
+      <TaskListRow
+        key={item.id}
+        task={task}
+        managers={managers}
+        preferredManagers={preferences.preferredManagers}
+        variants={item.variants}
       />
     );
   };
 
   return (
     <AppShell
-      categories={allCategories}
-      taskCounts={taskCounts}
+      categories={categories}
+      counts={result.categoryCounts}
+      allCount={result.allCategoriesCount}
       selectedCategory={selectedCategory}
       onSelectCategory={selectCategory}
       managers={managers}
@@ -300,28 +259,32 @@ export default function App() {
       onToggleManager={toggleManager}
       preferredManagers={preferences.preferredManagers}
       onTogglePreferred={togglePreferredManager}
-      activeNav={activeNav}
+      activeNav={view === 'mine' ? 'my-commands' : view}
       onNavigate={navigate}
-      theme={preferences.theme}
-      onThemeChange={setTheme}
-      title={activeCategory?.name ?? 'Commands'}
+      onLogoClick={goToBrowseWithClear}
+      title={title}
       search={<SearchBar value={searchInput} onValueChange={setSearchInput} />}
       actions={
         <>
           <button
             type="button"
-            onClick={() => navigate('favorites')}
-            className="hidden h-12 items-center gap-2 rounded-full bg-ink px-5 text-chip font-semibold text-on-solid transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink panel:inline-flex"
+            data-testid="favorites-pill"
+            onClick={() => navigateView(view === 'favorites' ? 'browse' : 'favorites')}
+            aria-pressed={view === 'favorites'}
+            className={`hidden h-12 items-center gap-2 rounded-full px-5 text-chip font-semibold transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink panel:inline-flex ${
+              view === 'favorites' ? 'bg-accent-soft text-ink' : 'bg-ink text-on-solid'
+            }`}
           >
             Favorites
             <Badge tone="count" decorative>
-              {preferences.favoriteTasks.length + preferences.favoriteCommands.length}
+              {favoriteCount}
             </Badge>
           </button>
           <SettingsMenu open={settingsOpen} onToggle={() => setSettingsOpen((open) => !open)}>
             <div className="space-y-4">
               <button
                 type="button"
+                data-testid="add-open"
                 onClick={startNewSnippet}
                 aria-label="Add command"
                 className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-ink px-4 text-chip font-semibold text-on-solid transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
@@ -329,18 +292,16 @@ export default function App() {
                 <Plus size={16} strokeWidth={1.75} aria-hidden="true" />
                 Add command
               </button>
-              <label className="flex items-center gap-2 text-body text-ink-2">
-                <input
-                  type="checkbox"
-                  checked={preferences.hideUnverified}
-                  onChange={(event) => setHideUnverified(event.target.checked)}
-                  className="h-4 w-4 rounded border-line accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-                />
-                Hide unverified
-              </label>
+              <Switch
+                checked={preferences.verifiedOnly}
+                onChange={setVerifiedOnly}
+                label="Verified only"
+                testId="verified-switch"
+              />
               <div className="border-t border-line pt-3">
                 <BackupPanel
                   preferences={preferences}
+                  favorites={favorites}
                   snippets={snippets}
                   onImport={handleImport}
                 />
@@ -354,9 +315,10 @@ export default function App() {
       }
       aside={
         <FavoritesPanel
-          entries={favoriteCommands}
-          favoriteTasks={favoriteTasks}
-          onToggle={toggleCommandFavorite}
+          entries={favoriteEntries}
+          results={result.tasks}
+          managers={managers}
+          onToggle={(key) => setFavorites((current) => toggleFavorite(current, key))}
         />
       }
     >
@@ -380,42 +342,64 @@ export default function App() {
       <div className="mb-5 flex flex-col gap-3 rounded-panel bg-panel p-3 panel:p-4 wide:flex-row wide:items-center wide:justify-between">
         <FilterChips
           managers={managers}
-          counts={managerCounts}
+          counts={result.managerCounts}
+          allCount={result.allManagersCount}
           selected={selectedManagers}
           onToggle={toggleManager}
           onClear={clearManagers}
         />
         <div className="flex shrink-0 items-center gap-2">
           <SpeedInfo />
-          <SegmentedControl value={view} onChange={setView} />
+          <SegmentedControl value={preferences.view} onChange={setViewMode} />
         </div>
       </div>
 
-      {showFavorites && (
-        <section aria-labelledby="starred-tasks-heading" className="mb-6">
-          <h2 id="starred-tasks-heading" className="mb-3 text-card-title font-semibold text-ink">
-            Starred tasks
-          </h2>
-          <div className="grid gap-4 panel:grid-cols-2">{favoriteTasks.map(renderTaskCard)}</div>
-        </section>
-      )}
-
-      <p className="mb-3 text-body text-ink-2">
-        {results.length} {results.length === 1 ? 'result' : 'results'}
+      <p className="mb-3 flex items-center gap-3 text-body text-ink-2">
+        <span>
+          {result.total} {result.total === 1 ? 'result' : 'results'}
+        </span>
+        {hasFilters && (
+          <button
+            type="button"
+            data-testid="clear-filters"
+            onClick={clearFilters}
+            className="rounded-full text-body font-medium text-ink underline decoration-line underline-offset-4 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            Clear filters
+          </button>
+        )}
       </p>
-      {results.length === 0 ? (
-        <EmptyState
-          onClear={clearFilters}
-          title={selectedCategory === MY_COMMANDS_CATEGORY_ID ? 'No commands yet' : undefined}
-          message={
-            selectedCategory === MY_COMMANDS_CATEGORY_ID
-              ? 'Use Add command to create your first snippet.'
-              : undefined
-          }
-        />
+
+      {result.total === 0 ? (
+        preferences.verifiedOnly && view !== 'mine' ? (
+          <div className="flex flex-col items-center rounded-card border border-line bg-card px-6 py-14 text-center shadow-card">
+            <h2 className="text-card-title font-semibold text-ink">No verified commands yet</h2>
+            <p className="mt-2 max-w-sm text-body text-ink-2">
+              Built-in commands are still being verified.
+            </p>
+            <button
+              type="button"
+              onClick={() => setVerifiedOnly(false)}
+              className="mt-5 inline-flex h-11 items-center rounded-full bg-ink px-5 text-chip font-semibold text-on-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              Show all commands
+            </button>
+          </div>
+        ) : view === 'favorites' ? (
+          <div className="rounded-card border border-line bg-card px-6 py-14 text-center shadow-card">
+            <h2 className="text-card-title font-semibold text-ink">Nothing starred yet</h2>
+            <p className="mt-2 text-body text-ink-2">
+              Tap the star on any task or command.
+            </p>
+          </div>
+        ) : (
+          <EmptyState onClear={clearFilters} />
+        )
       ) : (
-        <div className={`grid gap-4 ${view === 'cards' ? 'panel:grid-cols-2' : ''}`}>
-          {results.map(renderResult)}
+        <div
+          className={`grid gap-4 ${preferences.view === 'cards' ? 'panel:grid-cols-2' : ''}`}
+        >
+          {result.tasks.map(renderResult)}
         </div>
       )}
     </AppShell>

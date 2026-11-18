@@ -1,13 +1,13 @@
 import { Menu, X } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import type { Category, Manager } from '../data/types';
-import type { Theme } from '../lib/preferences';
 import { CategorySidebar } from './CategorySidebar';
 import { IconRail, type RailItem } from './IconRail';
 
 interface AppShellProps {
   categories: Category[];
-  taskCounts: Record<string, number>;
+  counts: Record<string, number>;
+  allCount: number;
   selectedCategory: string | null;
   onSelectCategory: (id: string | null) => void;
   managers: Manager[];
@@ -17,8 +17,7 @@ interface AppShellProps {
   onTogglePreferred: (id: string) => void;
   activeNav: RailItem;
   onNavigate: (item: RailItem) => void;
-  theme: Theme;
-  onThemeChange: (theme: Theme) => void;
+  onLogoClick: () => void;
   title: string;
   search: ReactNode;
   actions: ReactNode;
@@ -28,7 +27,8 @@ interface AppShellProps {
 
 export function AppShell({
   categories,
-  taskCounts,
+  counts,
+  allCount,
   selectedCategory,
   onSelectCategory,
   managers,
@@ -38,8 +38,7 @@ export function AppShell({
   onTogglePreferred,
   activeNav,
   onNavigate,
-  theme,
-  onThemeChange,
+  onLogoClick,
   title,
   search,
   actions,
@@ -62,7 +61,8 @@ export function AppShell({
   const sidebar = (
     <CategorySidebar
       categories={categories}
-      taskCounts={taskCounts}
+      counts={counts}
+      allCount={allCount}
       selectedCategory={selectedCategory}
       onSelect={onSelectCategory}
       managers={managers}
@@ -77,12 +77,7 @@ export function AppShell({
     <div className="min-h-screen bg-bg font-sans text-ink">
       <div className="mx-auto flex w-full max-w-[1800px] gap-4 p-4 panel:gap-5 panel:p-6">
         <div className="hidden panel:block">
-          <IconRail
-            active={activeNav}
-            onNavigate={onNavigate}
-            theme={theme}
-            onThemeChange={onThemeChange}
-          />
+          <IconRail active={activeNav} onNavigate={onNavigate} onLogoClick={onLogoClick} />
         </div>
 
         <aside className="sticky top-6 hidden h-[calc(100vh-3rem)] w-[260px] shrink-0 overflow-y-auto rounded-panel bg-panel p-5 wide:block">

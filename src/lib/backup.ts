@@ -1,13 +1,15 @@
 import { z } from 'zod';
+import { favoriteKeySchema } from './favorites';
 import { preferencesSchema, type Preferences } from './preferences';
 import { snippetSchema, type Snippet } from './snippets';
 
-export const BACKUP_VERSION = 1;
+export const BACKUP_VERSION = 2;
 
 export const backupSchema = z
   .object({
     version: z.literal(BACKUP_VERSION),
     preferences: preferencesSchema,
+    favorites: z.array(favoriteKeySchema),
     snippets: z.array(snippetSchema),
   })
   .strict();
@@ -15,13 +17,19 @@ export type BackupData = z.infer<typeof backupSchema>;
 
 export interface UserData {
   preferences: Preferences;
+  favorites: string[];
   snippets: Snippet[];
 }
 
-export function createBackup(preferences: Preferences, snippets: Snippet[]): BackupData {
+export function createBackup(
+  preferences: Preferences,
+  favorites: string[],
+  snippets: Snippet[],
+): BackupData {
   return {
     version: BACKUP_VERSION,
     preferences,
+    favorites,
     snippets,
   };
 }
@@ -59,10 +67,7 @@ function uniqueStrings(values: string[]): string[] {
   return [...new Set(values)];
 }
 
-/**
- * Merge is additive: current settings and conflicting snippets are kept, while
- * missing favorites, pins and snippets are added.
- */
+/** Additive merge: current settings and snippets are kept; missing data is added. */
 export function mergeUserData(current: UserData, incoming: UserData): UserData {
   const snippets = [...current.snippets];
   const knownIds = new Set(snippets.map((snippet) => snippet.id));
@@ -74,21 +79,8 @@ export function mergeUserData(current: UserData, incoming: UserData): UserData {
   }
 
   return {
-    preferences: {
-      ...current.preferences,
-      favoriteTasks: uniqueStrings([
-        ...current.preferences.favoriteTasks,
-        ...incoming.preferences.favoriteTasks,
-      ]),
-      favoriteCommands: uniqueStrings([
-        ...current.preferences.favoriteCommands,
-        ...incoming.preferences.favoriteCommands,
-      ]),
-      preferredManagers: uniqueStrings([
-        ...current.preferences.preferredManagers,
-        ...incoming.preferences.preferredManagers,
-      ]),
-    },
+    preferences: current.preferences,
+    favorites: uniqueStrings([...current.favorites, ...incoming.favorites]),
     snippets,
   };
 }
@@ -96,6 +88,7 @@ export function mergeUserData(current: UserData, incoming: UserData): UserData {
 export function mergeBackup(current: UserData, backup: BackupData): UserData {
   return mergeUserData(current, {
     preferences: backup.preferences,
+    favorites: backup.favorites,
     snippets: backup.snippets,
   });
 }
@@ -103,6 +96,7 @@ export function mergeBackup(current: UserData, backup: BackupData): UserData {
 export function backupToUserData(backup: BackupData): UserData {
   return {
     preferences: backup.preferences,
+    favorites: backup.favorites,
     snippets: backup.snippets,
   };
 }

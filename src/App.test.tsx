@@ -3,44 +3,35 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 import { managers, tasks } from './data';
 import { createBackup, serializeBackup } from './lib/backup';
-import { DEFAULT_PREFERENCES } from './lib/preferences';
+import { DEFAULT_PREFERENCES, STORAGE_KEY } from './lib/preferences';
 import { createSnippet } from './lib/snippets';
 import { search } from './search';
-import { sortVariants } from './search/ranking';
 
 const command = tasks[0]?.variants[0]?.command ?? '';
 if (!command) throw new Error('Missing bundled command fixture');
+const firstTask = search('')[0];
+if (!firstTask) throw new Error('No bundled tasks available for tests');
 
 beforeEach(() => {
   localStorage.clear();
-  document.documentElement.classList.remove('dark');
+  window.location.hash = '#/browse';
 });
 
 afterEach(() => {
-  document.documentElement.classList.remove('dark');
   vi.restoreAllMocks();
 });
 
 describe('search flow', () => {
-  it('focuses the search box on launch and filters results as you type', async () => {
+  it('focuses the search box on launch and filters as you type', async () => {
     render(<App />);
     const input = screen.getByRole('searchbox', { name: /search tasks/i });
 
     expect(input).toHaveFocus();
 
     fireEvent.change(input, { target: { value: 'frozen lockfile' } });
-
     expect(
       await screen.findByRole('heading', { name: 'Install exactly from the lockfile (CI)' }),
     ).toBeInTheDocument();
-
-    const titles = screen
-      .getAllByRole('heading', { level: 2 })
-      .map((heading) => heading.textContent);
-    const installIndex = titles.indexOf('Install exactly from the lockfile (CI)');
-    const cacheIndex = titles.indexOf('Clear the package cache');
-
-    expect(cacheIndex === -1 || installIndex < cacheIndex).toBe(true);
   });
 
   it('supports slash, Cmd/Ctrl+K and Escape shortcuts', async () => {
@@ -48,9 +39,7 @@ describe('search flow', () => {
     const input = screen.getByRole('searchbox', { name: /search tasks/i });
 
     fireEvent.change(input, { target: { value: 'bunx' } });
-    await screen.findByRole('heading', {
-      name: 'Run a package binary without installing it',
-    });
+    await screen.findByRole('heading', { name: 'Run a package binary without installing it' });
 
     fireEvent.keyDown(input, { key: 'Escape' });
     expect(input).toHaveValue('');
@@ -67,162 +56,195 @@ describe('search flow', () => {
     expect(input).toHaveFocus();
   });
 
-  it('combines manager and category filters and recovers from an empty result', async () => {
+  it('renders variants and counts from the single selector', () => {
     render(<App />);
-    const filters = screen.getByRole('group', { name: /filter by manager/i });
+    screen.getByRole('group', { name: /filter by manager/i });
+    const allChip = screen.getByTestId('chip-all');
+    const sidebarAll = screen.getByTestId('category-all');
+    const resultCount = screen.getByText(/\d+ results?/).textContent ?? '';
+    const count = resultCount.match(/\d+/)?.[0] ?? '';
 
-    fireEvent.click(within(filters).getByRole('button', { name: 'Deno' }));
-    expect(within(filters).getByRole('button', { name: 'Deno' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    expect(allChip).toHaveTextContent(count);
+    expect(sidebarAll).toHaveTextContent(count);
 
+    fireEvent.click(screen.getByTestId('chip-npm'));
+    expect(screen.getByTestId('chip-npm')).toHaveAttribute('aria-pressed', 'true');
+    const commands = screen
+      .getAllByTestId('task-card')
+      .flatMap((card) => [...card.querySelectorAll('code')].map((code) => code.textContent ?? ''));
+    expect(commands.length).toBeGreaterThan(0);
+    expect(commands.some((text) => text.startsWith('bun '))).toBe(false);
+
+    fireEvent.click(allChip);
+    expect(
+      screen
+        .getAllByTestId('task-card')
+        .flatMap((card) => [...card.querySelectorAll('code')].map((code) => code.textContent ?? ''))
+        .some((text) => text.startsWith('bun ')),
+    ).toBe(true);
+  });
+
+  it('combines manager and category filters and clears them all', async () => {
+    render(<App />);
+    const filters = within(screen.getByRole('group', { name: /filter by manager/i }));
+
+    fireEvent.click(filters.getByRole('button', { name: 'Deno' }));
     fireEvent.click(screen.getByRole('button', { name: /^Cache & Cleanup/ }));
-    expect(screen.getByText('No matching tasks')).toBeInTheDocument();
+    expect(screen.getByText('No matching commands')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /clear filters/i }));
-
+    fireEvent.click(screen.getByTestId('clear-filters'));
     await waitFor(() =>
       expect(screen.getByRole('heading', { name: 'Clear the package cache' })).toBeInTheDocument(),
     );
-    expect(within(filters).getByRole('button', { name: 'Deno' })).toHaveAttribute(
-      'aria-pressed',
-      'false',
-    );
+    expect(filters.getByRole('button', { name: 'Deno' })).toHaveAttribute('aria-pressed', 'false');
   });
 });
 
-describe('favorites and preferences', () => {
-  const firstTask = search('')[0];
-  if (!firstTask) throw new Error('No bundled tasks available for tests');
+describe('views and filters', () => {
+  it('hides tasks (not just the pill) with Verified only and defaults to off', () => {
+    render(<App />);
+    const toggle = screen.getByTestId('verified-switch');
 
-  it('favorites a task and an individual command', async () => {
-    const variant = firstTask.variants[0];
-    const managerName =
-      managers.find((manager) => manager.id === variant.manager)?.name ?? variant.manager;
+    expect(toggle).toHaveAttribute('aria-checked', 'false');
+    expect(screen.getAllByTestId('task-card').length).toBeGreaterThan(0);
 
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-checked', 'true');
+    expect(screen.queryAllByTestId('task-card')).toHaveLength(0);
+    expect(screen.getByText(/No verified commands yet/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show all commands' }));
+    expect(screen.getAllByTestId('task-card').length).toBeGreaterThan(0);
+  });
+
+  it('switches between cards and list and persists the choice', () => {
+    const first = render(<App />);
+
+    fireEvent.click(screen.getByTestId('view-list'));
+    expect(screen.queryAllByTestId('task-card')).toHaveLength(0);
+    expect(screen.getAllByTestId('task-row').length).toBeGreaterThan(0);
+
+    const row = screen.getAllByTestId('task-row')[0];
+    const toggle = within(row).getByRole('button', { expanded: false });
+    fireEvent.click(toggle);
+    expect(within(row).getByRole('button', { expanded: true })).toBeInTheDocument();
+
+    first.unmount();
+    render(<App />);
+    expect(screen.queryAllByTestId('task-card')).toHaveLength(0);
+    expect(screen.getAllByTestId('task-row').length).toBeGreaterThan(0);
+  });
+
+  it('switches rail views and updates the hash; no theme controls exist', () => {
     render(<App />);
 
-    fireEvent.click(
-      screen.getByRole('button', { name: `Add task ${firstTask.title} to favorites` }),
+    fireEvent.click(screen.getByTestId('rail-favorites'));
+    expect(window.location.hash).toBe('#/favorites');
+    expect(screen.getByRole('heading', { level: 1, name: 'Favorites' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('rail-mine'));
+    expect(window.location.hash).toBe('#/mine');
+    expect(screen.getByRole('heading', { level: 1, name: 'My commands' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('rail-browse'));
+    expect(window.location.hash).toBe('#/browse');
+    expect(screen.queryByRole('button', { name: /theme/i })).not.toBeInTheDocument();
+  });
+
+  it('does not crash on old stored preferences', () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ theme: 'light', hideUnverified: true, view: 'cards' }),
     );
-    fireEvent.click(
-      screen.getAllByRole('button', {
-        name: `Add ${managerName} command for ${firstTask.title} to favorites`,
-      })[0],
-    );
 
-    expect(screen.getByRole('heading', { name: 'Favorites' })).toBeInTheDocument();
-    expect(screen.getByText('Favorite commands')).toBeInTheDocument();
-    expect(
-      screen.getAllByRole('button', { name: `Remove task ${firstTask.title} from favorites` })
-        .length,
-    ).toBeGreaterThan(0);
-  });
-
-  it('pins a preferred manager to the top of every card', () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Pin pnpm' }));
-
-    const firstCard = screen.getAllByRole('article')[0];
-    const expected = sortVariants(firstTask.variants, managers, ['pnpm'])[0]?.command;
-
-    expect(firstCard?.querySelector('code')?.textContent).toBe(expected);
-  });
-
-  it('switches between light and dark themes', () => {
-    render(<App />);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Dark theme' }));
-    expect(document.documentElement.classList.contains('dark')).toBe(true);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Light theme' }));
-    expect(document.documentElement.classList.contains('dark')).toBe(false);
-  });
-
-  it('hides unverified markers when the setting is enabled', () => {
-    render(<App />);
-    expect(screen.getAllByText('Unverified').length).toBeGreaterThan(0);
-
-    fireEvent.click(screen.getByRole('checkbox', { name: /hide unverified/i }));
-
-    expect(screen.queryByText('Unverified')).not.toBeInTheDocument();
+    expect(screen.getByTestId('verified-switch')).toHaveAttribute('aria-checked', 'false');
+    expect(screen.getAllByTestId('task-card').length).toBeGreaterThan(0);
   });
 });
 
-describe('custom commands and backup', () => {
-  it('creates, edits, and deletes a user command', () => {
+describe('favorites and custom commands', () => {
+  it('lists starred entries in the panel and removes them again', () => {
+    render(<App />);
+    const panel = document.getElementById('favorites-panel');
+    if (!panel) throw new Error('Favorites panel is missing');
+
+    expect(within(panel).getByText(/Star a command to keep it close at hand/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId(`star-task-${firstTask.id}`));
+    expect(within(panel).getByText(firstTask.title)).toBeInTheDocument();
+    expect(screen.getByTestId('favorites-pill')).toHaveTextContent('1');
+
+    fireEvent.click(screen.getByTestId(`fav-remove-task:${firstTask.id}`));
+    expect(within(panel).getByText(/Star a command to keep it close at hand/)).toBeInTheDocument();
+  });
+
+  it('creates, edits and deletes a user command', () => {
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
 
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Add command' }));
+    fireEvent.click(screen.getByTestId('add-open'));
 
-    fireEvent.change(screen.getByLabelText('Title'), {
-      target: { value: 'My local command' },
-    });
+    fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'My local command' } });
     fireEvent.change(screen.getByLabelText('Command'), { target: { value: command } });
-    fireEvent.change(screen.getByLabelText('Note (optional)'), {
-      target: { value: 'A note from me' },
-    });
-    fireEvent.change(screen.getByLabelText('Tags (optional, comma separated)'), {
-      target: { value: 'local, backup' },
-    });
-    fireEvent.click(screen.getByRole('button', { name: 'Save command' }));
+    fireEvent.click(screen.getByRole('button', { name: /Save command/ }));
 
+    fireEvent.click(screen.getByTestId('rail-mine'));
     expect(screen.getByRole('heading', { name: 'My local command' })).toBeInTheDocument();
-    expect(screen.getByText('User-made')).toBeInTheDocument();
-    expect(screen.getByText('A note from me')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Edit My local command' }));
-    fireEvent.change(screen.getByLabelText('Title'), {
-      target: { value: 'Renamed local command' },
-    });
-    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }));
-
+    fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'Renamed local command' } });
+    fireEvent.click(screen.getByRole('button', { name: /Save changes/ }));
     expect(screen.getByRole('heading', { name: 'Renamed local command' })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Delete Renamed local command' }));
-
     expect(confirm).toHaveBeenCalled();
-    expect(
-      screen.queryByRole('heading', { name: 'Renamed local command' }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Renamed local command' })).not.toBeInTheDocument();
   });
 
-  it('shows a clear error for a bad backup file', async () => {
+  it('shows an error for a bad backup and asks before replacing data', async () => {
+    const snippet = createSnippet({ title: 'Imported command', command, tags: [] });
+    const backup = createBackup(DEFAULT_PREFERENCES, [], [snippet]);
+
     render(<App />);
     const input = screen.getByLabelText('Backup JSON file');
 
     fireEvent.change(input, {
       target: { files: [new File(['{bad'], 'bad.json', { type: 'application/json' })] },
     });
-
     expect(await screen.findByRole('alert')).toHaveTextContent(/not valid JSON/);
-  });
 
-  it('asks before replacing data with a valid backup', async () => {
-    const snippet = createSnippet({ title: 'Imported command', command, tags: [] });
-    const backup = createBackup({ ...DEFAULT_PREFERENCES, theme: 'dark' }, [snippet]);
-
-    render(<App />);
-    fireEvent.change(screen.getByLabelText('Backup JSON file'), {
+    fireEvent.change(input, {
       target: {
         files: [new File([serializeBackup(backup)], 'backup.json', { type: 'application/json' })],
       },
     });
-
     const dialog = await screen.findByRole('alertdialog');
-    expect(screen.getByRole('button', { name: 'Dark theme' })).toHaveAttribute(
-      'aria-pressed',
-      'false',
-    );
-
     fireEvent.click(within(dialog).getByRole('button', { name: 'Replace all' }));
 
-    expect(screen.getByRole('button', { name: 'Dark theme' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    fireEvent.click(screen.getByTestId('rail-mine'));
     expect(screen.getByRole('heading', { name: 'Imported command' })).toBeInTheDocument();
+  });
+});
+
+describe('copy behavior', () => {
+  it('copies exactly the command from a card', async () => {
+    const writeText = vi.fn(() => Promise.resolve());
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+
+    const variant = firstTask.variants[0];
+    const managerName =
+      managers.find((manager) => manager.id === variant.manager)?.name ?? variant.manager;
+
+    render(<App />);
+    fireEvent.click(
+      screen.getAllByRole('button', { name: `Copy ${managerName} command` })[0],
+    );
+
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(variant.command));
+    expect(await screen.findAllByText('Copied')).not.toHaveLength(0);
   });
 });

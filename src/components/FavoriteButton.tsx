@@ -4,14 +4,16 @@ interface FavoriteButtonProps {
   active: boolean;
   subject: string;
   onToggle: () => void;
+  testId?: string;
 }
 
-export function FavoriteButton({ active, subject, onToggle }: FavoriteButtonProps) {
+export function FavoriteButton({ active, subject, onToggle, testId }: FavoriteButtonProps) {
   const label = active ? `Remove ${subject} from favorites` : `Add ${subject} to favorites`;
 
   return (
     <button
       type="button"
+      data-testid={testId}
       aria-label={label}
       title={label}
       aria-pressed={active}

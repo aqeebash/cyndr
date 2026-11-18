@@ -1,44 +1,39 @@
 import { z } from 'zod';
 
+export type ResultView = 'cards' | 'list';
+
 export const STORAGE_KEY = 'cyndr:preferences:v1';
 
-export const themeSchema = z.enum(['system', 'light', 'dark']);
-export type Theme = z.infer<typeof themeSchema>;
-
-export const preferencesSchema = z
-  .object({
-    favoriteTasks: z.array(z.string()),
-    favoriteCommands: z.array(z.string()),
-    preferredManagers: z.array(z.string()),
-    theme: themeSchema,
-    hideUnverified: z.boolean(),
-  })
-  .strict();
+export const preferencesSchema = z.object({
+  view: z.enum(['cards', 'list']).default('cards'),
+  verifiedOnly: z.boolean().default(false),
+  preferredManagers: z.array(z.string()).default([]),
+});
 export type Preferences = z.infer<typeof preferencesSchema>;
 
 export const DEFAULT_PREFERENCES: Preferences = {
-  favoriteTasks: [],
-  favoriteCommands: [],
+  view: 'cards',
+  verifiedOnly: false,
   preferredManagers: [],
-  theme: 'system',
-  hideUnverified: false,
 };
 
+/** Requires the new shape; unknown keys such as old `theme` are ignored by the schema. */
 export function isPreferences(value: unknown): value is Preferences {
-  return preferencesSchema.safeParse(value).success;
+  if (!preferencesSchema.safeParse(value).success) return false;
+  if (typeof value !== 'object' || value === null) return false;
+  return ['view', 'verifiedOnly', 'preferredManagers'].every((key) => key in value);
 }
 
-export function commandFavoriteKey(taskId: string, managerId: string): string {
-  return `${taskId}:${managerId}`;
-}
+/** Reads old or partial stored preferences and normalizes them to the new shape. */
+export function readNormalizedPreferences(): Preferences {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return DEFAULT_PREFERENCES;
 
-export function parseCommandFavoriteKey(key: string): { taskId: string; managerId: string } | null {
-  const separator = key.indexOf(':');
-  if (separator <= 0 || separator === key.length - 1) return null;
-
-  return { taskId: key.slice(0, separator), managerId: key.slice(separator + 1) };
-}
-
-export function toggleInList(list: string[], value: string): string[] {
-  return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
+    const parsed: unknown = JSON.parse(raw);
+    const result = preferencesSchema.safeParse(parsed);
+    return result.success ? result.data : DEFAULT_PREFERENCES;
+  } catch {
+    return DEFAULT_PREFERENCES;
+  }
 }

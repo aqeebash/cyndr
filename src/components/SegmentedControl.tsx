@@ -17,6 +17,7 @@ export function SegmentedControl({ value, onChange }: SegmentedControlProps) {
         <button
           key={option.value}
           type="button"
+          data-testid={`view-${option.value}`}
           aria-pressed={value === option.value}
           onClick={() => onChange(option.value)}
           className={`rounded-full px-3 py-1.5 text-chip transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${

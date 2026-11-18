@@ -4,12 +4,20 @@ import { Badge } from './Badge';
 interface FilterChipsProps {
   managers: Manager[];
   counts: Record<string, number>;
+  allCount: number;
   selected: string[];
   onToggle: (id: string) => void;
   onClear: () => void;
 }
 
-export function FilterChips({ managers, counts, selected, onToggle, onClear }: FilterChipsProps) {
+export function FilterChips({
+  managers,
+  counts,
+  allCount,
+  selected,
+  onToggle,
+  onClear,
+}: FilterChipsProps) {
   const allActive = selected.length === 0;
 
   const appearance = (active: boolean): string =>
@@ -25,13 +33,14 @@ export function FilterChips({ managers, counts, selected, onToggle, onClear }: F
     >
       <button
         type="button"
+        data-testid="chip-all"
         aria-pressed={allActive}
         onClick={onClear}
         className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-chip font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${appearance(allActive)}`}
       >
         All
         <Badge tone="count" decorative>
-          {counts.all ?? 0}
+          {allCount}
         </Badge>
       </button>
 
@@ -42,6 +51,7 @@ export function FilterChips({ managers, counts, selected, onToggle, onClear }: F
           <button
             key={manager.id}
             type="button"
+            data-testid={`chip-${manager.id}`}
             aria-pressed={active}
             onClick={() => onToggle(manager.id)}
             className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-chip font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${appearance(active)}`}

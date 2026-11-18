@@ -8,14 +8,16 @@ import {
   parseBackup,
   type BackupData,
 } from '../lib/backup';
+import type { UserData } from '../lib/backup';
 import type { Preferences } from '../lib/preferences';
 import type { Snippet } from '../lib/snippets';
 import { ImportDialog } from './ImportDialog';
 
 interface BackupPanelProps {
   preferences: Preferences;
+  favorites: string[];
   snippets: Snippet[];
-  onImport: (data: { preferences: Preferences; snippets: Snippet[] }) => void;
+  onImport: (data: UserData) => void;
 }
 
 function errorMessage(error: unknown): string {
@@ -25,7 +27,7 @@ function errorMessage(error: unknown): string {
 const buttonClass =
   'inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-card px-3 text-chip font-medium text-ink-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink';
 
-export function BackupPanel({ preferences, snippets, onImport }: BackupPanelProps) {
+export function BackupPanel({ preferences, favorites, snippets, onImport }: BackupPanelProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState<BackupData | null>(null);
@@ -51,7 +53,7 @@ export function BackupPanel({ preferences, snippets, onImport }: BackupPanelProp
 
   function handleExport(): void {
     try {
-      downloadBackup(createBackup(preferences, snippets));
+      downloadBackup(createBackup(preferences, favorites, snippets));
       setError(null);
     } catch (cause) {
       setError(errorMessage(cause));
@@ -64,7 +66,7 @@ export function BackupPanel({ preferences, snippets, onImport }: BackupPanelProp
     onImport(
       mode === 'replace'
         ? backupToUserData(pending)
-        : mergeBackup({ preferences, snippets }, pending),
+        : mergeBackup({ preferences, favorites, snippets }, pending),
     );
     setPending(null);
   }
@@ -72,12 +74,13 @@ export function BackupPanel({ preferences, snippets, onImport }: BackupPanelProp
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" onClick={handleExport} aria-label="Export user data" className={buttonClass}>
+        <button type="button" data-testid="export" onClick={handleExport} aria-label="Export user data" className={buttonClass}>
           <Download size={15} strokeWidth={1.75} aria-hidden="true" />
           Export
         </button>
         <button
           type="button"
+          data-testid="import"
           onClick={() => inputRef.current?.click()}
           aria-label="Import user data"
           className={buttonClass}

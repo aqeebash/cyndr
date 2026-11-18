@@ -6,12 +6,14 @@ interface CopyButtonProps {
   command: string;
   label?: string;
   variant?: 'quiet' | 'solid';
+  testId?: string;
 }
 
 export function CopyButton({
   command,
   label = 'Copy command',
   variant = 'quiet',
+  testId,
 }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -39,6 +41,7 @@ export function CopyButton({
   return (
     <button
       type="button"
+      data-testid={testId}
       onClick={handleCopy}
       aria-label={copied ? 'Copied' : label}
       className={`inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 text-chip font-medium panel:h-9 ${appearance} transition duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${copied ? 'scale-95 opacity-90' : ''}`}

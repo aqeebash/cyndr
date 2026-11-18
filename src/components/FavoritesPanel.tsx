@@ -1,17 +1,28 @@
 import { Star } from 'lucide-react';
-import type { Task } from '../data/types';
-import type { FavoriteCommandEntry } from './FavoriteCommands';
+import type { Manager } from '../data/types';
+import type { FavoriteEntry } from '../lib/favorites';
+import type { TaskView } from '../lib/selectTasks';
+import { sortVariants } from '../search/ranking';
 import { CopyButton } from './CopyButton';
 import { FavoriteButton } from './FavoriteButton';
 import { ManagerMonogram } from './ManagerMonogram';
 
 interface FavoritesPanelProps {
-  entries: FavoriteCommandEntry[];
-  favoriteTasks: Task[];
+  entries: FavoriteEntry[];
+  results: TaskView[];
+  managers: Manager[];
   onToggle: (key: string) => void;
 }
 
-export function FavoritesPanel({ entries, favoriteTasks, onToggle }: FavoritesPanelProps) {
+export function FavoritesPanel({
+  entries,
+  results,
+  managers,
+  onToggle,
+}: FavoritesPanelProps) {
+  const taskCount = entries.filter((entry) => entry.kind === 'task').length;
+  const commandCount = entries.length - taskCount;
+
   return (
     <div
       id="favorites-panel"
@@ -23,13 +34,10 @@ export function FavoritesPanel({ entries, favoriteTasks, onToggle }: FavoritesPa
         <h2 id="favorites-panel-heading" className="text-card-title font-semibold text-ink">
           Favorites
         </h2>
+        <span className="rounded-full bg-card px-2 py-0.5 text-count text-ink-2">
+          {entries.length}
+        </span>
       </div>
-
-      {favoriteTasks.length > 0 && (
-        <p className="mt-3 text-body text-ink-2">
-          {favoriteTasks.length} starred {favoriteTasks.length === 1 ? 'task' : 'tasks'}
-        </p>
-      )}
 
       {entries.length === 0 ? (
         <p className="mt-4 text-body leading-relaxed text-ink-2">
@@ -37,29 +45,50 @@ export function FavoritesPanel({ entries, favoriteTasks, onToggle }: FavoritesPa
         </p>
       ) : (
         <>
-          <h3 className="mt-5 text-section-label font-semibold text-ink-2">Favorite commands</h3>
-          <ul className="mt-2 space-y-2">
+          <p className="mt-3 text-body text-ink-2">
+            {taskCount} {taskCount === 1 ? 'task' : 'tasks'} · {commandCount}{' '}
+            {commandCount === 1 ? 'command' : 'commands'}
+          </p>
+          <ul className="mt-3 space-y-2">
             {entries.map((entry) => {
-              const name = entry.manager?.name ?? entry.variant.manager;
+              const view =
+                entry.kind === 'task'
+                  ? results.find((candidate) => candidate.id === entry.task.id)
+                  : undefined;
+              const variant =
+                entry.kind === 'command'
+                  ? entry.variant
+                  : (view?.variants[0] ??
+                    sortVariants(entry.task.variants, managers)[0]);
+              const manager = managers.find((candidate) => candidate.id === variant?.manager);
+              const name = manager?.name ?? variant?.manager ?? '';
+
+              if (!variant) return null;
 
               return (
                 <li key={entry.key} className="rounded-row border border-line bg-card p-3">
-                  <p className="truncate text-count text-ink-2">{entry.task.title}</p>
+                  <p className="text-section-label text-ink-2">{entry.task.title}</p>
                   <div className="mt-2 flex items-center gap-2">
-                    <ManagerMonogram manager={entry.manager} managerId={entry.variant.manager} />
-                    <code className="min-w-0 flex-1 truncate font-mono text-command text-ink">
-                      {entry.variant.command}
+                    <ManagerMonogram manager={manager} managerId={variant.manager} />
+                    <code className="min-w-0 flex-1 break-words font-mono text-command text-ink">
+                      {variant.command}
                     </code>
                   </div>
                   <div className="mt-2 flex items-center gap-2">
                     <CopyButton
-                      command={entry.variant.command}
+                      command={variant.command}
                       label={`Copy ${name} command`}
+                      testId={`fav-copy-${entry.kind}-${entry.key}`}
                     />
                     <FavoriteButton
                       active
-                      subject={`${name} command for ${entry.task.title}`}
+                      subject={
+                        entry.kind === 'task'
+                          ? `task ${entry.task.title}`
+                          : `${name} command for ${entry.task.title}`
+                      }
                       onToggle={() => onToggle(entry.key)}
+                      testId={`fav-remove-${entry.key}`}
                     />
                   </div>
                 </li>

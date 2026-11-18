@@ -21,13 +21,10 @@ function snippet(id: string, title: string): Snippet {
 
 describe('backup validation', () => {
   it('round-trips all user data with a version field', () => {
-    const preferences = {
-      ...DEFAULT_PREFERENCES,
-      favoriteTasks: ['install-frozen'],
-      theme: 'dark' as const,
-    };
+    const preferences = { ...DEFAULT_PREFERENCES, view: 'list' as const, verifiedOnly: true };
+    const favorites = ['task:install-frozen', 'cmd:install-frozen:npm'];
     const snippets = [snippet('a', 'My first command')];
-    const backup = createBackup(preferences, snippets);
+    const backup = createBackup(preferences, favorites, snippets);
 
     expect(backup.version).toBe(BACKUP_VERSION);
     expect(parseBackup(serializeBackup(backup))).toEqual(backup);
@@ -38,63 +35,49 @@ describe('backup validation', () => {
   });
 
   it('rejects an unsupported version', () => {
-    const backup = { ...createBackup(DEFAULT_PREFERENCES, []), version: 2 };
+    const backup = { ...createBackup(DEFAULT_PREFERENCES, [], []), version: 3 };
 
     expect(() => parseBackup(JSON.stringify(backup))).toThrow(/Unsupported backup version/);
   });
 
-  it('rejects invalid preferences and snippets', () => {
-    const badPreferences = {
-      ...createBackup(DEFAULT_PREFERENCES, []),
-      preferences: { ...DEFAULT_PREFERENCES, theme: 'neon' },
-    };
-    expect(() => parseBackup(JSON.stringify(badPreferences))).toThrow(/preferences.theme/);
+  it('rejects invalid preferences, favorites and snippets', () => {
+    const badPreferences = createBackup(DEFAULT_PREFERENCES, [], []);
+    badPreferences.preferences = { ...DEFAULT_PREFERENCES, view: 'grid' as never };
+    expect(() => parseBackup(JSON.stringify(badPreferences))).toThrow(/preferences.view/);
 
-    const badSnippet = createBackup(DEFAULT_PREFERENCES, [snippet('a', 'My command')]);
+    const badFavorite = createBackup(DEFAULT_PREFERENCES, ['invalid-key'], []);
+    expect(() => parseBackup(JSON.stringify(badFavorite))).toThrow(/favorites.0/);
+
+    const badSnippet = createBackup(DEFAULT_PREFERENCES, [], [snippet('a', 'My command')]);
     badSnippet.snippets[0].command = '';
     expect(() => parseBackup(JSON.stringify(badSnippet))).toThrow(/snippets.0.command/);
   });
 
   it('rejects unknown top-level fields', () => {
-    const backup = { ...createBackup(DEFAULT_PREFERENCES, []), extra: true };
+    const backup = { ...createBackup(DEFAULT_PREFERENCES, [], []), extra: true };
 
     expect(() => parseBackup(JSON.stringify(backup))).toThrow(/Invalid backup file/);
   });
 });
 
 describe('mergeBackup', () => {
-  it('adds missing data without overwriting current settings or snippets', () => {
+  it('adds missing favorites and snippets without overwriting current data', () => {
     const localSnippet = snippet('a', 'Local command');
     const current = {
-      preferences: {
-        ...DEFAULT_PREFERENCES,
-        favoriteTasks: ['install-frozen'],
-        favoriteCommands: ['install-frozen:npm'],
-        preferredManagers: ['npm'],
-        theme: 'light' as const,
-        hideUnverified: true,
-      },
+      preferences: { ...DEFAULT_PREFERENCES, preferredManagers: ['npm'] },
+      favorites: ['task:install-frozen'],
       snippets: [localSnippet],
     };
     const incoming = createBackup(
-      {
-        ...DEFAULT_PREFERENCES,
-        favoriteTasks: ['install-frozen', 'cache-clear'],
-        favoriteCommands: ['install-frozen:npm', 'cache-clear:pnpm'],
-        preferredManagers: ['pnpm'],
-        theme: 'dark',
-        hideUnverified: false,
-      },
+      { ...DEFAULT_PREFERENCES, view: 'list', verifiedOnly: true, preferredManagers: ['pnpm'] },
+      ['task:install-frozen', 'cmd:install-frozen:npm'],
       [{ ...localSnippet, title: 'Imported command' }, snippet('b', 'New command')],
     );
 
     const merged = mergeBackup(current, incoming);
 
-    expect(merged.preferences.favoriteTasks).toEqual(['install-frozen', 'cache-clear']);
-    expect(merged.preferences.favoriteCommands).toEqual(['install-frozen:npm', 'cache-clear:pnpm']);
-    expect(merged.preferences.preferredManagers).toEqual(['npm', 'pnpm']);
-    expect(merged.preferences.theme).toBe('light');
-    expect(merged.preferences.hideUnverified).toBe(true);
+    expect(merged.favorites).toEqual(['task:install-frozen', 'cmd:install-frozen:npm']);
+    expect(merged.preferences).toEqual(current.preferences);
     expect(merged.snippets).toEqual([localSnippet, snippet('b', 'New command')]);
   });
 });

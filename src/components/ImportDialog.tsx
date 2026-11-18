@@ -38,8 +38,7 @@ export function ImportDialog({ pending, onCancel, onConfirm }: ImportDialogProps
           Import backup
         </h2>
         <p id={`${dialogId}-description`} className="mt-2 text-body text-ink-2">
-          This file contains {pending.preferences.favoriteTasks.length} favorite tasks,{' '}
-          {pending.preferences.favoriteCommands.length} favorite commands, and {pending.snippets.length}{' '}
+          This file contains {pending.favorites.length} favorites and {pending.snippets.length}{' '}
           user commands. Choose how to continue.
         </p>
         <p className="mt-3 text-count text-ink-2">

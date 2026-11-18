@@ -1,6 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import type { Manager, Task } from '../data/types';
+import type { Manager, Task, Variant } from '../data/types';
 import { sortVariants } from '../search/ranking';
 import { CopyButton } from './CopyButton';
 import { VariantRow } from './VariantRow';
@@ -9,15 +9,21 @@ interface TaskListRowProps {
   task: Task;
   managers: Manager[];
   preferredManagers?: string[];
+  variants?: Variant[];
 }
 
 const NO_PREFERRED_MANAGERS: string[] = [];
 
-export function TaskListRow({ task, managers, preferredManagers = NO_PREFERRED_MANAGERS }: TaskListRowProps) {
+export function TaskListRow({
+  task,
+  managers,
+  preferredManagers = NO_PREFERRED_MANAGERS,
+  variants: selectedVariants,
+}: TaskListRowProps) {
   const [expanded, setExpanded] = useState(false);
   const variants = useMemo(
-    () => sortVariants(task.variants, managers, preferredManagers),
-    [task.variants, managers, preferredManagers],
+    () => selectedVariants ?? sortVariants(task.variants, managers, preferredManagers),
+    [selectedVariants, task.variants, managers, preferredManagers],
   );
   const managerById = useMemo(
     () => new Map(managers.map((manager) => [manager.id, manager])),
@@ -27,10 +33,11 @@ export function TaskListRow({ task, managers, preferredManagers = NO_PREFERRED_M
   const fastestManager = fastest ? managerById.get(fastest.manager) : undefined;
 
   return (
-    <article className="rounded-card border border-line bg-card shadow-card">
+    <article data-testid="task-row" className="rounded-card border border-line bg-card shadow-card">
       <div className="flex items-center gap-3 p-4">
         <button
           type="button"
+          data-testid={`row-toggle-${task.id}`}
           aria-expanded={expanded}
           onClick={() => setExpanded((current) => !current)}
           className="flex min-w-0 flex-1 items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"

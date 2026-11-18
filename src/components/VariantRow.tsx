@@ -13,6 +13,7 @@ interface VariantRowProps {
   isFavorite?: boolean;
   onToggleFavorite?: (key: string) => void;
   favoriteSubject?: string;
+  copyTestId?: string;
 }
 
 export function VariantRow({
@@ -23,6 +24,7 @@ export function VariantRow({
   isFavorite = false,
   onToggleFavorite,
   favoriteSubject,
+  copyTestId,
 }: VariantRowProps) {
   const managerName = manager?.name ?? variant.manager;
   const speedRank = variant.speedRank ?? manager?.speedRank ?? 9;
@@ -71,12 +73,14 @@ export function VariantRow({
           command={variant.command}
           label={`Copy ${managerName} command`}
           variant={isFastest ? 'solid' : 'quiet'}
+          testId={copyTestId}
         />
         {favoriteKey && onToggleFavorite && (
           <FavoriteButton
             active={isFavorite}
             subject={favoriteSubject ?? `${managerName} command`}
             onToggle={() => onToggleFavorite(favoriteKey)}
+            testId={favoriteKey ? `star-cmd-${favoriteKey.replace(':', '-')}` : undefined}
           />
         )}
         {!isFastest && (

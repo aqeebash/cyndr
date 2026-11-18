@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { categories } from '../data';
-import type { Manager, Task } from '../data/types';
+import type { Manager, Task, Variant } from '../data/types';
 import { categoryIconElement } from '../lib/categoryIcons';
-import { commandFavoriteKey } from '../lib/preferences';
+import { commandFavoriteKey } from '../lib/favorites';
 import { sortVariants } from '../search/ranking';
 import { Badge } from './Badge';
 import { FavoriteButton } from './FavoriteButton';
@@ -17,6 +17,8 @@ interface TaskCardProps {
   favoriteCommands?: string[];
   onToggleCommandFavorite?: (key: string) => void;
   hideUnverified?: boolean;
+  /** Pre-filtered, already sorted variants from selectTasks. */
+  variants?: Variant[];
 }
 
 const NO_PREFERRED_MANAGERS: string[] = [];
@@ -31,18 +33,19 @@ export function TaskCard({
   favoriteCommands = NO_FAVORITES,
   onToggleCommandFavorite,
   hideUnverified = false,
+  variants: selectedVariants,
 }: TaskCardProps) {
   const managerById = useMemo(
     () => new Map(managers.map((manager) => [manager.id, manager])),
     [managers],
   );
   const variants = useMemo(
-    () => sortVariants(task.variants, managers, preferredManagers),
-    [task.variants, managers, preferredManagers],
+    () => selectedVariants ?? sortVariants(task.variants, managers, preferredManagers),
+    [selectedVariants, task.variants, managers, preferredManagers],
   );
   const category = categories.find((candidate) => candidate.id === task.category);
   return (
-    <article className="rounded-card border border-line bg-card p-5 shadow-card transition-colors duration-150 hover:border-ink-3">
+    <article data-testid="task-card" className="rounded-card border border-line bg-card p-5 shadow-card transition-colors duration-150 hover:border-ink-3">
       <div className="flex items-start justify-between gap-3">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-panel px-2.5 py-1 text-count font-medium text-ink-2">
           {categoryIconElement(category?.icon ?? '', 14)}
@@ -55,6 +58,7 @@ export function TaskCard({
               active={isFavorite}
               subject={`task ${task.title}`}
               onToggle={() => onToggleFavorite(task.id)}
+              testId={`star-task-${task.id}`}
             />
           )}
         </div>
@@ -79,6 +83,7 @@ export function TaskCard({
               isFavorite={favoriteCommands.includes(key)}
               onToggleFavorite={onToggleCommandFavorite}
               favoriteSubject={`${manager?.name ?? variant.manager} command for ${task.title}`}
+              copyTestId={`copy-${task.id}-${variant.manager}`}
             />
           );
         })}
