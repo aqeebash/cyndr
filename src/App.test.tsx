@@ -178,6 +178,7 @@ describe('views and filters', () => {
     expect(screen.queryByRole('button', { name: /theme/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /settings/i })).not.toBeInTheDocument();
     expect(screen.queryByText('Settings')).not.toBeInTheDocument();
+    expect(document.documentElement).not.toHaveAttribute('data-theme');
   });
 
   it('orders the right panel cards and closes the speed popover with focus restored', async () => {

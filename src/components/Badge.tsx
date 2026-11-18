@@ -14,7 +14,7 @@ const tones: Record<BadgeTone, string> = {
   neutral: 'bg-panel text-ink-2',
   accent: 'bg-accent-soft text-accent-ink',
   warn: 'bg-warn-soft text-warn',
-  dashed: 'border border-dashed border-ink-3 text-ink-2',
+  dashed: 'border border-dashed border-ink-2 text-ink-2',
   count: 'bg-card/80 text-current',
 };
 

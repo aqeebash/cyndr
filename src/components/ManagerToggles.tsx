@@ -42,7 +42,7 @@ export function ManagerToggles({
                 <span className="min-w-0 flex-1 truncate">{manager.name}</span>
                 <span
                   aria-hidden="true"
-                  className={`h-2 w-2 shrink-0 rounded-full ${active ? 'bg-accent' : 'bg-ink-3'}`}
+                  className={`h-2 w-2 shrink-0 rounded-full ${active ? 'bg-accent' : 'bg-ink-2'}`}
                 />
               </button>
               <button
@@ -52,7 +52,7 @@ export function ManagerToggles({
                 title={`${pinned ? 'Unpin' : 'Pin'} ${manager.name}`}
                 onClick={() => onTogglePreferred(manager.id)}
                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
-                  pinned ? 'bg-accent-soft text-accent-ink' : 'text-ink-3 hover:bg-card hover:text-ink'
+                  pinned ? 'bg-accent-soft text-accent-ink' : 'text-ink-2 hover:bg-card hover:text-ink'
                 }`}
               >
                 <Pin size={14} strokeWidth={1.75} fill={pinned ? 'currentColor' : 'none'} aria-hidden="true" />

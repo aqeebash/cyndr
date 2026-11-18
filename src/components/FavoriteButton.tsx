@@ -19,7 +19,7 @@ export function FavoriteButton({ active, subject, onToggle, testId }: FavoriteBu
       aria-pressed={active}
       onClick={onToggle}
       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
-        active ? 'text-accent-ink hover:bg-accent-soft' : 'text-ink-3 hover:bg-card hover:text-ink'
+        active ? 'text-accent-ink hover:bg-accent-soft' : 'text-ink-2 hover:bg-card hover:text-ink'
       }`}
     >
       <Star size={18} strokeWidth={1.75} aria-hidden="true" fill={active ? 'currentColor' : 'none'} />
