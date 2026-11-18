@@ -1,0 +1,92 @@
+import MiniSearch from 'minisearch';
+import { categories, tasks as bundledTasks } from '../data';
+import type { Category, Task } from '../data/types';
+
+export interface SearchDocument {
+  id: string;
+  title: string;
+  description: string;
+  tags: string;
+  aliases: string;
+  commands: string;
+}
+
+export interface SearchOptions {
+  /** Keep only tasks that have a variant for at least one of these manager ids. */
+  managers?: string[];
+  /** Keep only tasks in this category. */
+  category?: string;
+  /** Injectable so callers and tests can search datasets other than the bundled one. */
+  tasks?: Task[];
+  categories?: Category[];
+  index?: MiniSearch<SearchDocument>;
+}
+
+const SEARCH_FIELDS = ['title', 'description', 'tags', 'aliases', 'commands'] as const;
+
+const BOOSTS = {
+  title: 5,
+  aliases: 4,
+  tags: 2,
+  description: 1,
+  commands: 1,
+} as const;
+
+export function toSearchDocument(task: Task): SearchDocument {
+  return {
+    id: task.id,
+    title: task.title,
+    description: task.description,
+    tags: task.tags.join(' '),
+    aliases: task.aliases.join(' '),
+    commands: task.variants.map((variant) => variant.command).join(' '),
+  };
+}
+
+export function buildIndex(tasks: Task[]): MiniSearch<SearchDocument> {
+  const index = new MiniSearch<SearchDocument>({
+    idField: 'id',
+    fields: [...SEARCH_FIELDS],
+    searchOptions: { boost: { ...BOOSTS }, prefix: true, fuzzy: 0.2 },
+  });
+
+  index.addAll(tasks.map(toSearchDocument));
+
+  return index;
+}
+
+function inCategoryOrder(tasks: Task[], allCategories: Category[]): Task[] {
+  const order = new Map(allCategories.map((category) => [category.id, category.order]));
+  const last = Number.MAX_SAFE_INTEGER;
+
+  return [...tasks].sort(
+    (left, right) => (order.get(left.category) ?? last) - (order.get(right.category) ?? last),
+  );
+}
+
+const bundledIndex = buildIndex(bundledTasks);
+
+export function search(query: string, options: SearchOptions = {}): Task[] {
+  const sourceTasks = options.tasks ?? bundledTasks;
+  const sourceCategories = options.categories ?? categories;
+  const managerIds = options.managers ? new Set(options.managers) : undefined;
+
+  const candidates = sourceTasks.filter(
+    (task) =>
+      (!options.category || task.category === options.category) &&
+      (!managerIds || task.variants.some((variant) => managerIds.has(variant.manager))),
+  );
+
+  if (query.trim().length === 0) {
+    return inCategoryOrder(candidates, sourceCategories);
+  }
+
+  const index = options.index ?? (options.tasks ? buildIndex(sourceTasks) : bundledIndex);
+  const ranks = new Map(
+    index.search(query.trim()).map((result, rank) => [String(result.id), rank]),
+  );
+
+  return candidates
+    .filter((task) => ranks.has(task.id))
+    .sort((left, right) => (ranks.get(left.id) ?? 0) - (ranks.get(right.id) ?? 0));
+}
