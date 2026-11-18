@@ -24,7 +24,7 @@ JavaScript/TypeScript developers who touch more than one package manager, or are
 - Each result is a **task card**: title, one-line description, then one row per variant.
 - Each variant row: manager badge, the command in monospace, a copy button, the note, and badges for `minVersion` / `caveat` when present.
 - Variants are sorted by typical speed, fastest first (see "Speed ordering").
-- A manager filter lets the user show only the managers they care about, and pin a preferred manager to the top.
+- A manager filter lets the user show only the managers they care about.
 - A **Verified only** filter (default off) hides all built-in tasks while their commands are unverified. User commands are always included.
 
 ### Browse

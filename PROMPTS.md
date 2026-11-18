@@ -87,7 +87,6 @@ Read AGENTS.md and PRD.md first.
 
 Add local-only persistence (localStorage, wrapped in try/catch, with a typed hook):
 - Favorite a task or an individual command (star button). Favorites section shown when the search box is empty.
-- Preferred managers: pin to top within each card.
 - A real **Verified only** filter (default off) that hides built-in tasks while they are unverified; user commands are always included.
 
 Include tests for the storage hook (including when localStorage throws). Commit with "feat: favorites and preferences".

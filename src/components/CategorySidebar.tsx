@@ -1,6 +1,5 @@
-import type { Category, Manager } from '../data/types';
+import type { Category } from '../data/types';
 import { categoryIconElement } from '../lib/categoryIcons';
-import { ManagerToggles } from './ManagerToggles';
 
 interface CategorySidebarProps {
   categories: Category[];
@@ -8,11 +7,6 @@ interface CategorySidebarProps {
   allCount: number;
   selectedCategory: string | null;
   onSelect: (id: string | null) => void;
-  managers: Manager[];
-  selectedManagers: string[];
-  onToggleManager: (id: string) => void;
-  preferredManagers: string[];
-  onTogglePreferred: (id: string) => void;
 }
 
 export function CategorySidebar({
@@ -21,11 +15,6 @@ export function CategorySidebar({
   allCount,
   selectedCategory,
   onSelect,
-  managers,
-  selectedManagers,
-  onToggleManager,
-  preferredManagers,
-  onTogglePreferred,
 }: CategorySidebarProps) {
   const rowClass = (active: boolean): string =>
     `flex w-full items-center gap-2 rounded-full px-3 py-2 text-left text-body transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
@@ -71,14 +60,6 @@ export function CategorySidebar({
           );
         })}
       </nav>
-
-      <ManagerToggles
-        managers={managers}
-        selected={selectedManagers}
-        onToggle={onToggleManager}
-        preferred={preferredManagers}
-        onTogglePreferred={onTogglePreferred}
-      />
     </div>
   );
 }

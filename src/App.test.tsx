@@ -125,6 +125,14 @@ describe('search flow', () => {
 });
 
 describe('views and filters', () => {
+  it('does not render the Your managers section', () => {
+    render(<App />);
+
+    expect(screen.queryByRole('heading', { name: 'Your managers' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Pin / })).not.toBeInTheDocument();
+    expect(screen.getByTestId('chip-all')).toBeInTheDocument();
+  });
+
   it('hides tasks (not just the pill) with Verified only and defaults to off', () => {
     render(<App />);
     const toggle = screen.getByTestId('verified-switch');

@@ -1,6 +1,6 @@
 import { Menu, Star } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
-import type { Category, Manager } from '../data/types';
+import type { Category } from '../data/types';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { CategorySidebar } from './CategorySidebar';
 import { Drawer } from './Drawer';
@@ -12,11 +12,6 @@ interface AppShellProps {
   allCount: number;
   selectedCategory: string | null;
   onSelectCategory: (id: string | null) => void;
-  managers: Manager[];
-  selectedManagers: string[];
-  onToggleManager: (id: string) => void;
-  preferredManagers: string[];
-  onTogglePreferred: (id: string) => void;
   activeNav: RailItem;
   onNavigate: (item: RailItem) => void;
   onLogoClick: () => void;
@@ -38,11 +33,6 @@ export function AppShell({
   allCount,
   selectedCategory,
   onSelectCategory,
-  managers,
-  selectedManagers,
-  onToggleManager,
-  preferredManagers,
-  onTogglePreferred,
   activeNav,
   onNavigate,
   onLogoClick,
@@ -69,11 +59,6 @@ export function AppShell({
       allCount={allCount}
       selectedCategory={selectedCategory}
       onSelect={onSelectCategory}
-      managers={managers}
-      selectedManagers={selectedManagers}
-      onToggleManager={onToggleManager}
-      preferredManagers={preferredManagers}
-      onTogglePreferred={onTogglePreferred}
     />
   );
 

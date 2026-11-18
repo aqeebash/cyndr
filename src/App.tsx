@@ -134,17 +134,6 @@ export default function App() {
     [setFavorites],
   );
   const openPanel = useCallback(() => setPanelOpenRequest((current) => current + 1), []);
-  const togglePreferredManager = useCallback(
-    (id: string) => {
-      setPreferences((current) => ({
-        ...current,
-        preferredManagers: current.preferredManagers.includes(id)
-          ? current.preferredManagers.filter((item) => item !== id)
-          : [...current.preferredManagers, id],
-      }));
-    },
-    [setPreferences],
-  );
   const setViewMode = useCallback(
     (mode: ResultView) => setPreferences((current) => ({ ...current, view: mode })),
     [setPreferences],
@@ -298,11 +287,6 @@ export default function App() {
         allCount={result.allCategoriesCount}
         selectedCategory={selectedCategory}
         onSelectCategory={selectCategory}
-        managers={managers}
-        selectedManagers={selectedManagers}
-        onToggleManager={toggleManager}
-        preferredManagers={preferences.preferredManagers}
-        onTogglePreferred={togglePreferredManager}
         activeNav={view === 'mine' ? 'my-commands' : view}
         onNavigate={navigate}
         onLogoClick={goToBrowseWithClear}
