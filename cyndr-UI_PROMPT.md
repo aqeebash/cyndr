@@ -1,5 +1,7 @@
 # UI_PROMPT.md — visual design pass for Cyndr
 
+Superseded where FIX_PROMPT.md differs (dark only, layout, right panel).
+
 A standalone prompt for opencode (Big Pickle). It is separate from `PROMPTS.md` and does not change anything in the starter kit.
 
 **When to run it:** right after Step 4 (UI shell) of `PROMPTS.md`, or after Step 1 if you want the look from the start. It replaces the Inter / JetBrains Mono font choice mentioned in Step 1 with Montserrat / Share Tech Mono.

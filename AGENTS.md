@@ -54,13 +54,15 @@ src-tauri/             # added in the desktop step
 4. **Speed ordering is "typical", not measured.** Sort variants by `variant.speedRank ?? manager.speedRank` ascending (lower = typically faster). Always show a small "typical speed" label and the disclaimer from `PRD.md`. Never present it as a benchmark result.
 5. **Respect versions.** Yarn Classic (`yarn1`) and modern Yarn (`yarn`, v2+) are different managers. Show `minVersion` and `caveat` when present.
 6. **TypeScript strict, no `any`.** Prefer small, typed, pure functions for search and sorting so they are easy to test.
-7. **Accessibility.** Everything keyboard-reachable, visible focus rings, `aria-label`s on icon buttons, sufficient contrast in light and dark themes.
+7. **Accessibility.** Everything keyboard-reachable, visible focus rings, `aria-label`s on icon buttons, sufficient contrast in the dark theme.
 8. **Copy behavior.** Use `navigator.clipboard.writeText` with a textarea fallback. Copy exactly the `command` string, nothing extra.
 9. **No scope creep.** Do only what the current step asks. Do not refactor unrelated files.
+10. **Dark theme only.** Do not add theme switching.
+11. **All counts come from `selectTasks`; never compute counts in components.**
 
 ## Working agreement
 
-- Work in small steps. After each step: run `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm validate:data` (once they exist). Fix failures before reporting done.
+- Work in small steps. After each step: run `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm validate:data`, and `pnpm check:contrast` (once they exist). Fix failures before reporting done.
 - Commit after each step with a conventional message (`feat:`, `fix:`, `chore:`, `data:`).
 - At the end of each step, summarize in 3–5 lines: what changed, what to check, what is next.
 - If the plan in `PROMPTS.md` and the code disagree, stop and ask.

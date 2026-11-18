@@ -12,6 +12,28 @@ if (!command) throw new Error('Missing bundled command fixture');
 const firstTask = search('')[0];
 if (!firstTask) throw new Error('No bundled tasks available for tests');
 
+let restoreMatchMedia: (() => void) | null = null;
+
+function mockNarrowViewport(): void {
+  const original = window.matchMedia;
+  Object.defineProperty(window, 'matchMedia', {
+    configurable: true,
+    value: (query: string): MediaQueryList => ({
+      matches: query === '(max-width: 1099px)',
+      media: query,
+      onchange: null,
+      addListener: () => undefined,
+      removeListener: () => undefined,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+      dispatchEvent: () => true,
+    }),
+  });
+  restoreMatchMedia = () => {
+    Object.defineProperty(window, 'matchMedia', { configurable: true, value: original });
+  };
+}
+
 beforeEach(() => {
   localStorage.clear();
   window.location.hash = '#/browse';
@@ -19,6 +41,8 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.restoreAllMocks();
+  restoreMatchMedia?.();
+  restoreMatchMedia = null;
 });
 
 describe('search flow', () => {
@@ -285,6 +309,28 @@ describe('favorites and custom commands', () => {
 
     expect(await screen.findByRole('status')).toHaveTextContent('Command added');
     expect(screen.getByRole('heading', { name: 'My local command' })).toBeInTheDocument();
+  });
+
+  it('reopens the drawer for Add command after either close path', () => {
+    mockNarrowViewport();
+    render(<App />);
+    const toggle = screen.getByTestId('panel-toggle');
+
+    fireEvent.click(toggle);
+    expect(screen.getByRole('dialog', { name: 'Favorites panel' })).toBeInTheDocument();
+
+    fireEvent.click(toggle);
+    expect(screen.queryByRole('dialog', { name: 'Favorites panel' })).not.toBeInTheDocument();
+
+    fireEvent.click(toggle);
+    fireEvent.click(screen.getByTestId('drawer-close'));
+    expect(screen.queryByRole('dialog', { name: 'Favorites panel' })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('rail-mine'));
+    fireEvent.click(within(screen.getByRole('main')).getByRole('button', { name: 'Add command' }));
+
+    const dialog = screen.getByRole('dialog', { name: 'Favorites panel' });
+    expect(within(dialog).getByLabelText('Title')).toHaveFocus();
   });
 
   it('creates, edits and deletes a user command', () => {

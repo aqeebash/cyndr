@@ -27,6 +27,7 @@ interface AppShellProps {
   viewSwitcher?: ReactNode;
   panelCount?: number;
   panelOpenRequest?: number;
+  onOpenPanel: () => void;
   aside?: ReactNode;
   children: ReactNode;
 }
@@ -52,15 +53,14 @@ export function AppShell({
   viewSwitcher,
   panelCount = 0,
   panelOpenRequest = 0,
+  onOpenPanel,
   aside,
   children,
 }: AppShellProps) {
   const [categoriesOpen, setCategoriesOpen] = useState(false);
-  const [localPanelRequest, setLocalPanelRequest] = useState(0);
   const [dismissedPanelRequest, setDismissedPanelRequest] = useState(0);
   const isNarrow = useMediaQuery('(max-width: 1099px)');
-  const currentPanelRequest = Math.max(panelOpenRequest, localPanelRequest);
-  const panelOpen = isNarrow && currentPanelRequest > dismissedPanelRequest;
+  const panelOpen = isNarrow && panelOpenRequest > dismissedPanelRequest;
 
   const sidebar = (
     <CategorySidebar
@@ -138,7 +138,7 @@ export function AppShell({
                 <button
                   type="button"
                   data-testid="panel-toggle"
-                  onClick={() => setLocalPanelRequest((current) => current + 1)}
+                  onClick={panelOpen ? () => setDismissedPanelRequest(panelOpenRequest) : onOpenPanel}
                   aria-label="Open favorites panel"
                   className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line bg-card text-ink-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink wide:hidden"
                 >
@@ -159,8 +159,8 @@ export function AppShell({
         </div>
       </main>
 
-      {aside && (
-        <aside className="hidden w-[288px] shrink-0 overflow-y-auto border-l border-line bg-panel p-4 wide:block">
+      {!isNarrow && aside && (
+        <aside className="w-[288px] shrink-0 overflow-y-auto border-l border-line bg-panel p-4">
           {aside}
         </aside>
       )}
@@ -179,7 +179,7 @@ export function AppShell({
       <div className="wide:hidden">
         <Drawer
           open={panelOpen}
-          onClose={() => setDismissedPanelRequest(currentPanelRequest)}
+          onClose={() => setDismissedPanelRequest(panelOpenRequest)}
           side="right"
           label="Favorites panel"
         >

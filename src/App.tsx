@@ -133,6 +133,7 @@ export default function App() {
     (key: string) => setFavorites((current) => toggleFavorite(current, key)),
     [setFavorites],
   );
+  const openPanel = useCallback(() => setPanelOpenRequest((current) => current + 1), []);
   const togglePreferredManager = useCallback(
     (id: string) => {
       setPreferences((current) => ({
@@ -311,6 +312,7 @@ export default function App() {
         viewSwitcher={<ViewSwitcher active={view} onNavigate={navigateView} />}
         panelCount={favoriteCount}
         panelOpenRequest={panelOpenRequest}
+        onOpenPanel={openPanel}
         actions={
           <button
             type="button"

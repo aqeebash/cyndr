@@ -18,24 +18,31 @@ JavaScript/TypeScript developers who touch more than one package manager, or are
 - One search box, focused on launch. Shortcuts: `/` and `Cmd/Ctrl+K` focus it, `Esc` clears it.
 - Fuzzy and prefix matching over: task title, description, tags, aliases, and command text.
 - Examples that must return good results: `frozen lockfile`, `ci install`, `clear cache`, `run one workspace`, `bunx`, `dlx`, `uninstall`.
-- Empty search shows categories and the user's favorites.
+- Empty search shows all tasks, categories, and the user's snippets. Favorites stay available in the Favorites view and the right panel.
 
 ### Results
 - Each result is a **task card**: title, one-line description, then one row per variant.
 - Each variant row: manager badge, the command in monospace, a copy button, the note, and badges for `minVersion` / `caveat` when present.
 - Variants are sorted by typical speed, fastest first (see "Speed ordering").
 - A manager filter lets the user show only the managers they care about, and pin a preferred manager to the top.
+- A **Verified only** filter (default off) hides all built-in tasks while their commands are unverified. User commands are always included.
 
 ### Browse
 - Sidebar of categories with task counts. Selecting one lists its tasks.
+- Cards (default) or a compact list view; the choice persists.
 
-### Favorites and preferences
+### Favorites and My commands
+- **Favorites view:** starred tasks and starred individual commands, with empty states for each.
+- **My commands view:** the user's own snippets, each with Edit and Delete.
 - Favorite a task or a single command. Favorites persist locally.
-- Remember preferred managers and theme (system / light / dark).
+- The right panel shows a Favorites card above an Add command card; both render in the same order in the drawer layout.
 
-### Custom commands
+### Custom commands and backup
 - User can add their own snippets (title, command, note, optional tags), stored locally.
-- Export and import all user data as one JSON file.
+- Export and import all user data as one JSON file from the Add command card.
+
+### Appearance
+- Dark theme only.
 
 ### Offline / install
 - Fully functional offline after the first load (PWA, precached assets).
@@ -81,7 +88,7 @@ Defined in `data/schema/task.schema.json`.
 Wrong commands are the fastest way to lose trust, so correctness beats coverage:
 
 - Every task has `verified: false` until checked against the manager's official docs (see the last step in `PROMPTS.md`).
-- The UI shows a subtle "unverified" marker for unverified entries until the data pass is done, and it can be hidden in settings.
+- The UI shows a subtle "Unverified" marker for unverified entries until the data pass is done. The Verified only filter hides those built-in tasks without hiding user commands.
 - `pnpm validate:data` must pass before any build.
 
 ## Success criteria for v1

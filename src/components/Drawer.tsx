@@ -11,12 +11,13 @@ interface DrawerProps {
 
 export function Drawer({ open, onClose, side, label, children }: DrawerProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
 
     const previous = document.activeElement;
-    closeRef.current?.focus();
+    if (!dialogRef.current?.contains(document.activeElement)) closeRef.current?.focus();
 
     function handleKeyDown(event: KeyboardEvent): void {
       if (event.key === 'Escape') onClose();
@@ -41,6 +42,7 @@ export function Drawer({ open, onClose, side, label, children }: DrawerProps) {
         className="absolute inset-0 h-full w-full bg-ink/50"
       />
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={label}

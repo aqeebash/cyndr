@@ -75,7 +75,7 @@ Build the main UI using the search and data modules (do not hardcode any command
 - Manager filter chips above results (multi-select).
 - A small "Ordered by typical speed" info popover containing the disclaimer text from PRD.md.
 - Empty state when nothing matches.
-- Light and dark themes following the system setting.
+- Dark theme only.
 
 Keep components small, typed, and accessible (keyboard, focus rings, aria labels). Add component tests for TaskCard copy behavior and the search flow. Commit with "feat: main UI".
 ```
@@ -88,8 +88,7 @@ Read AGENTS.md and PRD.md first.
 Add local-only persistence (localStorage, wrapped in try/catch, with a typed hook):
 - Favorite a task or an individual command (star button). Favorites section shown when the search box is empty.
 - Preferred managers: pin to top within each card.
-- Theme toggle: system / light / dark.
-- Setting to hide the "unverified" markers.
+- A real **Verified only** filter (default off) that hides built-in tasks while they are unverified; user commands are always included.
 
 Include tests for the storage hook (including when localStorage throws). Commit with "feat: favorites and preferences".
 ```
@@ -99,7 +98,7 @@ Include tests for the storage hook (including when localStorage throws). Commit 
 ```
 Read AGENTS.md and PRD.md first.
 
-Add user snippets stored locally: create, edit, delete. Fields: title, command, note (optional), tags (optional). They appear in search results and in a "My commands" category, clearly marked as user-made.
+Add user snippets stored locally: create, edit, delete. Fields: title, command, note (optional), tags (optional). They appear in search results and in the "My commands" view, clearly marked as "Yours".
 
 Add Export and Import for ALL user data (favorites, preferences, snippets) as a single JSON file with a version field. Validate imports with Zod and show a clear error for bad files. Never overwrite data without confirmation.
 
@@ -129,7 +128,7 @@ Do a polish pass without adding features:
 - Keyboard: arrow keys move between results, Enter copies the focused command, Tab order is sensible.
 - Accessibility: run an a11y check (eslint-plugin-jsx-a11y plus manual review), fix issues.
 - Performance: search stays instant with 1000+ tasks (add a quick benchmark test by duplicating tasks in memory).
-- Visual: consistent spacing, readable monospace blocks, long commands wrap or scroll cleanly, good contrast in both themes.
+- Visual: consistent spacing, readable monospace blocks, long commands wrap or scroll cleanly, good contrast in the dark theme.
 - Add a small About dialog: version, data last-updated date, the speed disclaimer, and a "no warranty — verify before running" line.
 
 Commit with "chore: polish".

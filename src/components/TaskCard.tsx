@@ -16,7 +16,6 @@ interface TaskCardProps {
   onToggleFavorite?: (id: string) => void;
   favoriteCommands?: string[];
   onToggleCommandFavorite?: (key: string) => void;
-  hideUnverified?: boolean;
   /** Pre-filtered, already sorted variants from selectTasks. */
   variants?: Variant[];
 }
@@ -32,7 +31,6 @@ export function TaskCard({
   onToggleFavorite,
   favoriteCommands = NO_FAVORITES,
   onToggleCommandFavorite,
-  hideUnverified = false,
   variants: selectedVariants,
 }: TaskCardProps) {
   const managerById = useMemo(
@@ -56,7 +54,7 @@ export function TaskCard({
           {category?.name ?? task.category}
         </span>
         <div className="flex shrink-0 items-center gap-2">
-          {!task.verified && !hideUnverified && <Badge tone="dashed">Unverified</Badge>}
+          {!task.verified && <Badge tone="dashed">Unverified</Badge>}
           {onToggleFavorite && (
             <FavoriteButton
               active={isFavorite}
