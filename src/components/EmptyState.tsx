@@ -2,18 +2,20 @@ import { SearchX } from 'lucide-react';
 
 interface EmptyStateProps {
   onClear: () => void;
+  title?: string;
+  message?: string;
 }
 
-export function EmptyState({ onClear }: EmptyStateProps) {
+export function EmptyState({
+  onClear,
+  title = 'No matching tasks',
+  message = 'Try another search term or clear your filters.',
+}: EmptyStateProps) {
   return (
     <div className="rounded-xl border border-dashed border-slate-300 p-10 text-center dark:border-slate-700">
       <SearchX size={28} aria-hidden="true" className="mx-auto text-slate-400" />
-      <h2 className="mt-3 text-base font-semibold text-slate-800 dark:text-slate-100">
-        No matching tasks
-      </h2>
-      <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-        Try another search term or clear your filters.
-      </p>
+      <h2 className="mt-3 text-base font-semibold text-slate-800 dark:text-slate-100">{title}</h2>
+      <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{message}</p>
       <button
         type="button"
         onClick={onClear}

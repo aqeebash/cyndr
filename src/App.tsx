@@ -1,10 +1,13 @@
-import { Menu } from 'lucide-react';
+import { Menu, Plus } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { BackupPanel } from './components/BackupPanel';
 import { EmptyState } from './components/EmptyState';
 import { FavoriteCommands, type FavoriteCommandEntry } from './components/FavoriteCommands';
 import { ManagerFilter } from './components/ManagerFilter';
 import { SearchBar } from './components/SearchBar';
 import { Sidebar } from './components/Sidebar';
+import { SnippetCard } from './components/SnippetCard';
+import { SnippetEditor } from './components/SnippetEditor';
 import { SpeedInfo } from './components/SpeedInfo';
 import { TaskCard } from './components/TaskCard';
 import { ThemeToggle } from './components/ThemeToggle';
@@ -21,7 +24,19 @@ import {
   type Preferences,
   type Theme,
 } from './lib/preferences';
-import { search } from './search';
+import {
+  createSnippet,
+  isSnippetList,
+  MY_COMMANDS_CATEGORY,
+  MY_COMMANDS_CATEGORY_ID,
+  SNIPPETS_STORAGE_KEY,
+  updateSnippet,
+  type Snippet,
+  type SnippetInput,
+} from './lib/snippets';
+import { searchAll, type SearchResult } from './search';
+
+type EditorState = { mode: 'new' } | { mode: 'edit'; snippet: Snippet } | null;
 
 export default function App() {
   const [preferences, setPreferences] = useLocalStorage<Preferences>(
@@ -29,11 +44,17 @@ export default function App() {
     DEFAULT_PREFERENCES,
     isPreferences,
   );
+  const [snippets, setSnippets] = useLocalStorage<Snippet[]>(
+    SNIPPETS_STORAGE_KEY,
+    [],
+    isSnippetList,
+  );
   const [searchInput, setSearchInput] = useState('');
   const query = useDebouncedValue(searchInput, 100);
   const [selectedManagers, setSelectedManagers] = useState<string[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [editor, setEditor] = useState<EditorState>(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -56,16 +77,25 @@ export default function App() {
     }
   }, [preferences.theme]);
 
+  const allCategories = useMemo(() => [...categories, MY_COMMANDS_CATEGORY], []);
   const taskCounts = useMemo(
-    () =>
-      Object.fromEntries(
+    () => ({
+      ...Object.fromEntries(
         categories.map((category) => [category.id, getTasksByCategory(category.id).length]),
       ),
-    [],
+      [MY_COMMANDS_CATEGORY_ID]: snippets.length,
+    }),
+    [snippets.length],
   );
   const results = useMemo(
-    () => search(query, { managers: selectedManagers, category: selectedCategory ?? undefined }),
-    [query, selectedManagers, selectedCategory],
+    () =>
+      searchAll(query, {
+        managers: selectedManagers,
+        category: selectedCategory ?? undefined,
+        categories: allCategories,
+        snippets,
+      }),
+    [query, selectedManagers, selectedCategory, allCategories, snippets],
   );
   const favoriteTasks = useMemo(
     () =>
@@ -90,7 +120,9 @@ export default function App() {
     [preferences.favoriteCommands],
   );
   const showFavorites =
-    query.trim().length === 0 && (favoriteTasks.length > 0 || favoriteCommands.length > 0);
+    query.trim().length === 0 &&
+    selectedCategory === null &&
+    (favoriteTasks.length > 0 || favoriteCommands.length > 0);
 
   const toggleManager = useCallback((id: string) => {
     setSelectedManagers((current) => toggleInList(current, id));
@@ -134,6 +166,43 @@ export default function App() {
     },
     [setPreferences],
   );
+  const saveSnippet = useCallback(
+    (input: SnippetInput) => {
+      if (editor?.mode === 'edit') {
+        const id = editor.snippet.id;
+        setSnippets((current) =>
+          current.map((snippet) => (snippet.id === id ? updateSnippet(snippet, input) : snippet)),
+        );
+      } else {
+        setSnippets((current) => [createSnippet(input), ...current]);
+      }
+
+      setEditor(null);
+    },
+    [editor, setSnippets],
+  );
+  const deleteSnippet = useCallback(
+    (id: string) => {
+      const snippet = snippets.find((candidate) => candidate.id === id);
+      if (!snippet) return;
+      if (!window.confirm(`Delete "${snippet.title}"? This cannot be undone.`)) return;
+
+      setSnippets((current) => current.filter((candidate) => candidate.id !== id));
+    },
+    [snippets, setSnippets],
+  );
+  const startNewSnippet = useCallback(() => {
+    setSelectedCategory(MY_COMMANDS_CATEGORY_ID);
+    setEditor({ mode: 'new' });
+  }, []);
+  const handleImport = useCallback(
+    (data: { preferences: Preferences; snippets: Snippet[] }) => {
+      setPreferences(data.preferences);
+      setSnippets(data.snippets);
+      setEditor(null);
+    },
+    [setPreferences, setSnippets],
+  );
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
   const clearFilters = useCallback(() => {
     setSearchInput('');
@@ -154,12 +223,24 @@ export default function App() {
       hideUnverified={preferences.hideUnverified}
     />
   );
+  const renderResult = (result: SearchResult) => {
+    if (result.kind === 'task') return renderTaskCard(result.task);
+
+    return (
+      <SnippetCard
+        key={result.snippet.id}
+        snippet={result.snippet}
+        onEdit={() => setEditor({ mode: 'edit', snippet: result.snippet })}
+        onDelete={() => deleteSnippet(result.snippet.id)}
+      />
+    );
+  };
 
   return (
     <div className="min-h-screen bg-white font-sans text-slate-900 dark:bg-slate-950 dark:text-slate-50">
       <div className="flex min-h-screen">
         <Sidebar
-          categories={categories}
+          categories={allCategories}
           taskCounts={taskCounts}
           selectedCategory={selectedCategory}
           onSelect={setSelectedCategory}
@@ -180,7 +261,22 @@ export default function App() {
               </button>
               <h1 className="text-lg font-semibold tracking-tight">Cyndr</h1>
               <SpeedInfo />
-              <div className="ml-auto flex items-center gap-3">
+
+              <div className="ml-auto flex flex-wrap items-center gap-3">
+                <BackupPanel
+                  preferences={preferences}
+                  snippets={snippets}
+                  onImport={handleImport}
+                />
+                <button
+                  type="button"
+                  onClick={startNewSnippet}
+                  aria-label="Add command"
+                  className="inline-flex items-center gap-1 rounded-md bg-sky-600 px-2 py-1 text-xs font-medium text-white hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+                >
+                  <Plus size={13} aria-hidden="true" />
+                  Add command
+                </button>
                 <ThemeToggle value={preferences.theme} onChange={setTheme} />
                 <label className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
                   <input
@@ -205,6 +301,26 @@ export default function App() {
           </header>
 
           <section className="px-4 py-5">
+            {editor && (
+              <section
+                aria-labelledby="snippet-editor-heading"
+                className="mb-6 rounded-xl border border-violet-200 bg-violet-50/40 p-4 dark:border-violet-900 dark:bg-violet-950/30"
+              >
+                <h2
+                  id="snippet-editor-heading"
+                  className="text-sm font-semibold text-slate-800 dark:text-slate-100"
+                >
+                  {editor.mode === 'edit' ? 'Edit command' : 'Add command'}
+                </h2>
+                <SnippetEditor
+                  key={editor.mode === 'edit' ? editor.snippet.id : 'new'}
+                  snippet={editor.mode === 'edit' ? editor.snippet : undefined}
+                  onSave={saveSnippet}
+                  onCancel={() => setEditor(null)}
+                />
+              </section>
+            )}
+
             {showFavorites && (
               <section aria-labelledby="favorites-heading" className="mb-8">
                 <h2
@@ -219,12 +335,20 @@ export default function App() {
             )}
 
             <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">
-              {results.length} {results.length === 1 ? 'task' : 'tasks'}
+              {results.length} {results.length === 1 ? 'result' : 'results'}
             </p>
             {results.length === 0 ? (
-              <EmptyState onClear={clearFilters} />
+              <EmptyState
+                onClear={clearFilters}
+                title={selectedCategory === MY_COMMANDS_CATEGORY_ID ? 'No commands yet' : undefined}
+                message={
+                  selectedCategory === MY_COMMANDS_CATEGORY_ID
+                    ? 'Use Add command to create your first snippet.'
+                    : undefined
+                }
+              />
             ) : (
-              <div className="grid gap-4">{results.map(renderTaskCard)}</div>
+              <div className="grid gap-4">{results.map(renderResult)}</div>
             )}
           </section>
         </main>

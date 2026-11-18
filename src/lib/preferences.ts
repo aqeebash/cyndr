@@ -5,13 +5,15 @@ export const STORAGE_KEY = 'cyndr:preferences:v1';
 export const themeSchema = z.enum(['system', 'light', 'dark']);
 export type Theme = z.infer<typeof themeSchema>;
 
-export const preferencesSchema = z.object({
-  favoriteTasks: z.array(z.string()),
-  favoriteCommands: z.array(z.string()),
-  preferredManagers: z.array(z.string()),
-  theme: themeSchema,
-  hideUnverified: z.boolean(),
-});
+export const preferencesSchema = z
+  .object({
+    favoriteTasks: z.array(z.string()),
+    favoriteCommands: z.array(z.string()),
+    preferredManagers: z.array(z.string()),
+    theme: themeSchema,
+    hideUnverified: z.boolean(),
+  })
+  .strict();
 export type Preferences = z.infer<typeof preferencesSchema>;
 
 export const DEFAULT_PREFERENCES: Preferences = {

@@ -1,9 +1,15 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
-import { managers } from './data';
+import { managers, tasks } from './data';
+import { createBackup, serializeBackup } from './lib/backup';
+import { DEFAULT_PREFERENCES } from './lib/preferences';
+import { createSnippet } from './lib/snippets';
 import { search } from './search';
 import { sortVariants } from './search/ranking';
+
+const command = tasks[0]?.variants[0]?.command ?? '';
+if (!command) throw new Error('Missing bundled command fixture');
 
 beforeEach(() => {
   localStorage.clear();
@@ -12,6 +18,7 @@ beforeEach(() => {
 
 afterEach(() => {
   document.documentElement.classList.remove('dark');
+  vi.restoreAllMocks();
 });
 
 describe('search flow', () => {
@@ -140,5 +147,82 @@ describe('favorites and preferences', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: /hide unverified/i }));
 
     expect(screen.queryByText('Unverified')).not.toBeInTheDocument();
+  });
+});
+
+describe('custom commands and backup', () => {
+  it('creates, edits, and deletes a user command', () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Add command' }));
+
+    fireEvent.change(screen.getByLabelText('Title'), {
+      target: { value: 'My local command' },
+    });
+    fireEvent.change(screen.getByLabelText('Command'), { target: { value: command } });
+    fireEvent.change(screen.getByLabelText('Note (optional)'), {
+      target: { value: 'A note from me' },
+    });
+    fireEvent.change(screen.getByLabelText('Tags (optional, comma separated)'), {
+      target: { value: 'local, backup' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Save command' }));
+
+    expect(screen.getByRole('heading', { name: 'My local command' })).toBeInTheDocument();
+    expect(screen.getByText('User-made')).toBeInTheDocument();
+    expect(screen.getByText('A note from me')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Edit My local command' }));
+    fireEvent.change(screen.getByLabelText('Title'), {
+      target: { value: 'Renamed local command' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }));
+
+    expect(screen.getByRole('heading', { name: 'Renamed local command' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Delete Renamed local command' }));
+
+    expect(confirm).toHaveBeenCalled();
+    expect(
+      screen.queryByRole('heading', { name: 'Renamed local command' }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('shows a clear error for a bad backup file', async () => {
+    render(<App />);
+    const input = screen.getByLabelText('Backup JSON file');
+
+    fireEvent.change(input, {
+      target: { files: [new File(['{bad'], 'bad.json', { type: 'application/json' })] },
+    });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/not valid JSON/);
+  });
+
+  it('asks before replacing data with a valid backup', async () => {
+    const snippet = createSnippet({ title: 'Imported command', command, tags: [] });
+    const backup = createBackup({ ...DEFAULT_PREFERENCES, theme: 'dark' }, [snippet]);
+
+    render(<App />);
+    fireEvent.change(screen.getByLabelText('Backup JSON file'), {
+      target: {
+        files: [new File([serializeBackup(backup)], 'backup.json', { type: 'application/json' })],
+      },
+    });
+
+    const dialog = await screen.findByRole('alertdialog');
+    expect(screen.getByRole('button', { name: 'Dark theme' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Replace all' }));
+
+    expect(screen.getByRole('button', { name: 'Dark theme' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByRole('heading', { name: 'Imported command' })).toBeInTheDocument();
   });
 });

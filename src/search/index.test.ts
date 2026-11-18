@@ -1,6 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { categories, tasks } from '../data';
-import { buildIndex, search, toSearchDocument } from './index';
+import { MY_COMMANDS_CATEGORY_ID, type Snippet } from '../lib/snippets';
+import { buildIndex, search, searchAll, toSearchDocument } from './index';
+
+const command = tasks[0]?.variants[0]?.command ?? '';
+if (!command) throw new Error('Missing bundled command fixture');
+
+const snippet: Snippet = {
+  id: 'snippet-1',
+  title: 'My local task',
+  command,
+  note: 'A local note',
+  tags: ['local'],
+  createdAt: '2026-01-01T00:00:00.000Z',
+  updatedAt: '2026-01-01T00:00:00.000Z',
+};
 
 const topIds = (query: string): string[] =>
   search(query)
@@ -66,5 +80,31 @@ describe('search', () => {
 
     const index = buildIndex([task]);
     expect(index.search('frozen').map((result) => result.id)).toContain('install-frozen');
+  });
+});
+
+describe('searchAll', () => {
+  it('includes user snippets in search results', () => {
+    const results = searchAll('local task', { snippets: [snippet] });
+
+    expect(results).toContainEqual({ kind: 'snippet', snippet });
+  });
+
+  it('lists snippets in the My commands category for an empty query', () => {
+    const results = searchAll('', {
+      snippets: [snippet],
+      category: MY_COMMANDS_CATEGORY_ID,
+    });
+
+    expect(results).toEqual([{ kind: 'snippet', snippet }]);
+  });
+
+  it('excludes snippets when a manager filter is active', () => {
+    const results = searchAll('local task', {
+      snippets: [snippet],
+      managers: ['npm'],
+    });
+
+    expect(results.some((result) => result.kind === 'snippet')).toBe(false);
   });
 });
