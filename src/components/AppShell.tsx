@@ -1,6 +1,7 @@
 import { Menu, Star } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import type { Category, Manager } from '../data/types';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { CategorySidebar } from './CategorySidebar';
 import { Drawer } from './Drawer';
 import { IconRail, type RailItem } from './IconRail';
@@ -25,6 +26,7 @@ interface AppShellProps {
   filters: ReactNode;
   viewSwitcher?: ReactNode;
   panelCount?: number;
+  panelOpenRequest?: number;
   aside?: ReactNode;
   children: ReactNode;
 }
@@ -49,11 +51,16 @@ export function AppShell({
   filters,
   viewSwitcher,
   panelCount = 0,
+  panelOpenRequest = 0,
   aside,
   children,
 }: AppShellProps) {
   const [categoriesOpen, setCategoriesOpen] = useState(false);
-  const [panelOpen, setPanelOpen] = useState(false);
+  const [localPanelRequest, setLocalPanelRequest] = useState(0);
+  const [dismissedPanelRequest, setDismissedPanelRequest] = useState(0);
+  const isNarrow = useMediaQuery('(max-width: 1099px)');
+  const currentPanelRequest = Math.max(panelOpenRequest, localPanelRequest);
+  const panelOpen = isNarrow && currentPanelRequest > dismissedPanelRequest;
 
   const sidebar = (
     <CategorySidebar
@@ -131,7 +138,7 @@ export function AppShell({
                 <button
                   type="button"
                   data-testid="panel-toggle"
-                  onClick={() => setPanelOpen(true)}
+                  onClick={() => setLocalPanelRequest((current) => current + 1)}
                   aria-label="Open favorites panel"
                   className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line bg-card text-ink-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink wide:hidden"
                 >
@@ -172,7 +179,7 @@ export function AppShell({
       <div className="wide:hidden">
         <Drawer
           open={panelOpen}
-          onClose={() => setPanelOpen(false)}
+          onClose={() => setDismissedPanelRequest(currentPanelRequest)}
           side="right"
           label="Favorites panel"
         >

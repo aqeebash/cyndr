@@ -1,21 +1,15 @@
-import { Plus } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { AppShell } from './components/AppShell';
 import { Badge } from './components/Badge';
-import { BackupPanel } from './components/BackupPanel';
 import { EmptyState } from './components/EmptyState';
-import { FavoritesPanel } from './components/FavoritesPanel';
 import { FilterChips } from './components/FilterChips';
 import type { RailItem } from './components/IconRail';
-import { PwaControls } from './components/PwaControls';
+import { Notice } from './components/Notice';
+import { PopoverProvider } from './components/Popover';
+import { RightPanel } from './components/RightPanel';
 import { SearchBar } from './components/SearchBar';
-import {
-  SegmentedControl,
-  type ResultView,
-} from './components/SegmentedControl';
-import { SettingsMenu } from './components/SettingsMenu';
+import { SegmentedControl, type ResultView } from './components/SegmentedControl';
 import { SnippetCard } from './components/SnippetCard';
-import { SnippetEditor } from './components/SnippetEditor';
 import { SpeedInfo } from './components/SpeedInfo';
 import { Switch } from './components/Switch';
 import { TaskCard } from './components/TaskCard';
@@ -26,8 +20,8 @@ import { useDebouncedValue } from './hooks/useDebouncedValue';
 import { useHashView } from './hooks/useHashView';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import type { UserData } from './lib/backup';
+import type { EditorState } from './lib/editor';
 import {
-  countValidFavorites,
   FAVORITES_STORAGE_KEY,
   isFavoriteList,
   migrateLegacyFavorites,
@@ -51,8 +45,6 @@ import {
   type SnippetInput,
 } from './lib/snippets';
 
-type EditorState = { mode: 'new' } | { mode: 'edit'; snippet: Snippet } | null;
-
 export default function App() {
   const [preferences, setPreferences] = useLocalStorage<Preferences>(
     STORAGE_KEY,
@@ -75,7 +67,9 @@ export default function App() {
   const [selectedManagers, setSelectedManagers] = useState<string[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [editor, setEditor] = useState<EditorState>(null);
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [addOpenRequest, setAddOpenRequest] = useState(0);
+  const [panelOpenRequest, setPanelOpenRequest] = useState(0);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const result = useMemo(
     () =>
@@ -97,11 +91,8 @@ export default function App() {
     [view, query, selectedManagers, selectedCategory, preferences, snippets, favorites],
   );
 
-  const favoriteEntries = useMemo(
-    () => resolveFavorites(favorites, tasks, managers),
-    [favorites],
-  );
-  const favoriteCount = countValidFavorites(favorites, tasks, managers);
+  const favoriteEntries = useMemo(() => resolveFavorites(favorites, tasks), [favorites]);
+  const favoriteCount = favoriteEntries.length;
   const hasFilters =
     query.trim().length > 0 ||
     selectedManagers.length > 0 ||
@@ -123,13 +114,7 @@ export default function App() {
   const clearManagers = useCallback(() => setSelectedManagers([]), []);
   const selectCategory = useCallback((id: string | null) => setSelectedCategory(id), []);
   const navigate = useCallback(
-    (item: RailItem) => {
-      if (item === 'settings') {
-        setSettingsOpen(true);
-        return;
-      }
-      navigateView(item === 'my-commands' ? 'mine' : item);
-    },
+    (item: RailItem) => navigateView(item === 'my-commands' ? 'mine' : item),
     [navigateView],
   );
   const goToBrowseWithClear = useCallback(() => {
@@ -167,9 +152,21 @@ export default function App() {
     (verifiedOnly: boolean) => setPreferences((current) => ({ ...current, verifiedOnly })),
     [setPreferences],
   );
+  const openAddCommand = useCallback(() => {
+    setEditor({ mode: 'new' });
+    setAddOpenRequest((current) => current + 1);
+    setPanelOpenRequest((current) => current + 1);
+  }, []);
+  const editSnippet = useCallback((snippet: Parameters<typeof updateSnippet>[0]) => {
+    setEditor({ mode: 'edit', snippet });
+    setAddOpenRequest((current) => current + 1);
+    setPanelOpenRequest((current) => current + 1);
+  }, []);
+  const cancelEditor = useCallback(() => setEditor(null), []);
   const saveSnippet = useCallback(
     (input: SnippetInput) => {
-      if (editor?.mode === 'edit') {
+      const wasEditing = editor?.mode === 'edit';
+      if (wasEditing) {
         const id = editor.snippet.id;
         setSnippets((current) =>
           current.map((snippet) => (snippet.id === id ? updateSnippet(snippet, input) : snippet)),
@@ -179,6 +176,7 @@ export default function App() {
       }
 
       setEditor(null);
+      setNotice(wasEditing ? 'Command updated' : 'Command added');
     },
     [editor, setSnippets],
   );
@@ -189,19 +187,22 @@ export default function App() {
       if (!window.confirm(`Delete "${snippet.title}"? This cannot be undone.`)) return;
 
       setSnippets((current) => current.filter((candidate) => candidate.id !== id));
+      if (editor?.mode === 'edit' && editor.snippet.id === id) setEditor(null);
+      setNotice('Command deleted');
     },
-    [snippets, setSnippets],
+    [editor, snippets, setSnippets],
   );
-  const startNewSnippet = useCallback(() => setEditor({ mode: 'new' }), []);
   const handleImport = useCallback(
     (data: UserData) => {
       setPreferences(data.preferences);
       setFavorites(data.favorites);
       setSnippets(data.snippets);
       setEditor(null);
+      setNotice('Backup imported');
     },
     [setPreferences, setFavorites, setSnippets],
   );
+  const dismissNotice = useCallback(() => setNotice(null), []);
   const clearFilters = useCallback(() => {
     setSearchInput('');
     setSelectedManagers([]);
@@ -216,7 +217,7 @@ export default function App() {
         <SnippetCard
           key={item.id}
           snippet={snippet}
-          onEdit={() => setEditor({ mode: 'edit', snippet })}
+          onEdit={() => editSnippet(snippet)}
           onDelete={() => deleteSnippet(snippet.id)}
         />
       );
@@ -289,27 +290,28 @@ export default function App() {
   );
 
   return (
-    <AppShell
-      categories={categories}
-      counts={result.categoryCounts}
-      allCount={result.allCategoriesCount}
-      selectedCategory={selectedCategory}
-      onSelectCategory={selectCategory}
-      managers={managers}
-      selectedManagers={selectedManagers}
-      onToggleManager={toggleManager}
-      preferredManagers={preferences.preferredManagers}
-      onTogglePreferred={togglePreferredManager}
-      activeNav={view === 'mine' ? 'my-commands' : view}
-      onNavigate={navigate}
-      onLogoClick={goToBrowseWithClear}
-      title={title}
-      search={<SearchBar value={searchInput} onValueChange={setSearchInput} />}
-      filters={filterBar}
-      viewSwitcher={<ViewSwitcher active={view} onNavigate={navigateView} />}
-      panelCount={favoriteCount}
-      actions={
-        <>
+    <PopoverProvider>
+      <AppShell
+        categories={categories}
+        counts={result.categoryCounts}
+        allCount={result.allCategoriesCount}
+        selectedCategory={selectedCategory}
+        onSelectCategory={selectCategory}
+        managers={managers}
+        selectedManagers={selectedManagers}
+        onToggleManager={toggleManager}
+        preferredManagers={preferences.preferredManagers}
+        onTogglePreferred={togglePreferredManager}
+        activeNav={view === 'mine' ? 'my-commands' : view}
+        onNavigate={navigate}
+        onLogoClick={goToBrowseWithClear}
+        title={title}
+        search={<SearchBar value={searchInput} onValueChange={setSearchInput} />}
+        filters={filterBar}
+        viewSwitcher={<ViewSwitcher active={view} onNavigate={navigateView} />}
+        panelCount={favoriteCount}
+        panelOpenRequest={panelOpenRequest}
+        actions={
           <button
             type="button"
             data-testid="favorites-pill"
@@ -324,89 +326,70 @@ export default function App() {
               {favoriteCount}
             </Badge>
           </button>
-          <SettingsMenu open={settingsOpen} onToggle={() => setSettingsOpen((open) => !open)}>
-            <div className="space-y-4">
+        }
+        aside={
+          <RightPanel
+            entries={favoriteEntries}
+            results={result.tasks}
+            managers={managers}
+            onToggleFavorite={toggleCommandFavorite}
+            editor={editor}
+            openRequest={addOpenRequest}
+            onOpenEditor={openAddCommand}
+            onCancelEditor={cancelEditor}
+            onSaveEditor={saveSnippet}
+            onDeleteSnippet={deleteSnippet}
+            preferences={preferences}
+            favoriteKeys={favorites}
+            snippets={snippets}
+            onImport={handleImport}
+          />
+        }
+      >
+        {result.total === 0 ? (
+          view === 'favorites' && favoriteCount === 0 ? (
+            <div className="rounded-card border border-line bg-card px-6 py-14 text-center shadow-card">
+              <h2 className="text-card-title font-semibold text-ink">Nothing starred yet</h2>
+              <p className="mt-2 text-body text-ink-2">Tap the star on any task or command.</p>
+            </div>
+          ) : view === 'mine' && snippets.length === 0 ? (
+            <div className="flex flex-col items-center rounded-card border border-line bg-card px-6 py-14 text-center shadow-card">
+              <h2 className="text-card-title font-semibold text-ink">No commands yet</h2>
+              <p className="mt-2 text-body text-ink-2">
+                Add your own command to keep it on this device.
+              </p>
               <button
                 type="button"
-                data-testid="add-open"
-                onClick={startNewSnippet}
-                aria-label="Add command"
-                className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-ink px-4 text-chip font-semibold text-on-solid transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                onClick={openAddCommand}
+                className="mt-5 inline-flex h-11 items-center rounded-full bg-ink px-5 text-chip font-semibold text-on-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
-                <Plus size={16} strokeWidth={1.75} aria-hidden="true" />
                 Add command
               </button>
-              <div className="border-t border-line pt-3">
-                <BackupPanel
-                  preferences={preferences}
-                  favorites={favorites}
-                  snippets={snippets}
-                  onImport={handleImport}
-                />
-              </div>
-              <div className="border-t border-line pt-3">
-                <PwaControls />
-              </div>
             </div>
-          </SettingsMenu>
-        </>
-      }
-      aside={
-        <FavoritesPanel
-          entries={favoriteEntries}
-          results={result.tasks}
-          managers={managers}
-          onToggle={(key) => setFavorites((current) => toggleFavorite(current, key))}
-        />
-      }
-    >
-      {editor && (
-        <section
-          aria-labelledby="snippet-editor-heading"
-          className="mb-5 rounded-card border border-line bg-card p-5 shadow-card"
-        >
-          <h2 id="snippet-editor-heading" className="text-card-title font-semibold text-ink">
-            {editor.mode === 'edit' ? 'Edit command' : 'Add command'}
-          </h2>
-          <SnippetEditor
-            key={editor.mode === 'edit' ? editor.snippet.id : 'new'}
-            snippet={editor.mode === 'edit' ? editor.snippet : undefined}
-            onSave={saveSnippet}
-            onCancel={() => setEditor(null)}
-          />
-        </section>
-      )}
-
-      {result.total === 0 ? (
-        preferences.verifiedOnly && view !== 'mine' ? (
-          <div className="flex flex-col items-center rounded-card border border-line bg-card px-6 py-14 text-center shadow-card">
-            <h2 className="text-card-title font-semibold text-ink">No verified commands yet</h2>
-            <p className="mt-2 max-w-sm text-body text-ink-2">
-              Built-in commands are still being verified.
-            </p>
-            <button
-              type="button"
-              onClick={() => setVerifiedOnly(false)}
-              className="mt-5 inline-flex h-11 items-center rounded-full bg-ink px-5 text-chip font-semibold text-on-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-            >
-              Show all commands
-            </button>
-          </div>
-        ) : view === 'favorites' ? (
-          <div className="rounded-card border border-line bg-card px-6 py-14 text-center shadow-card">
-            <h2 className="text-card-title font-semibold text-ink">Nothing starred yet</h2>
-            <p className="mt-2 text-body text-ink-2">
-              Tap the star on any task or command.
-            </p>
-          </div>
+          ) : preferences.verifiedOnly && view !== 'mine' ? (
+            <div className="flex flex-col items-center rounded-card border border-line bg-card px-6 py-14 text-center shadow-card">
+              <h2 className="text-card-title font-semibold text-ink">No verified commands yet</h2>
+              <p className="mt-2 max-w-sm text-body text-ink-2">
+                Built-in commands are still being verified.
+              </p>
+              <button
+                type="button"
+                onClick={() => setVerifiedOnly(false)}
+                className="mt-5 inline-flex h-11 items-center rounded-full bg-ink px-5 text-chip font-semibold text-on-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                Show all commands
+              </button>
+            </div>
+          ) : (
+            <EmptyState onClear={clearFilters} />
+          )
         ) : (
-          <EmptyState onClear={clearFilters} />
-        )
-      ) : (
-        <div className="task-grid" data-view={preferences.view}>
-          {result.tasks.map(renderResult)}
-        </div>
-      )}
-    </AppShell>
+          <div className="task-grid" data-view={preferences.view}>
+            {result.tasks.map(renderResult)}
+          </div>
+        )}
+      </AppShell>
+      {notice && <Notice message={notice} onDismiss={dismissNotice} />}
+    </PopoverProvider>
   );
 }

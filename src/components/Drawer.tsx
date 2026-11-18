@@ -35,6 +35,7 @@ export function Drawer({ open, onClose, side, label, children }: DrawerProps) {
     <div className="fixed inset-0 z-40">
       <button
         type="button"
+        data-testid="drawer-scrim"
         aria-label={`Close ${label}`}
         onClick={onClose}
         className="absolute inset-0 h-full w-full bg-ink/50"
@@ -52,6 +53,7 @@ export function Drawer({ open, onClose, side, label, children }: DrawerProps) {
           <button
             ref={closeRef}
             type="button"
+            data-testid="drawer-close"
             aria-label={`Close ${label}`}
             onClick={onClose}
             className="flex h-11 w-11 items-center justify-center rounded-full text-ink-2 transition-colors duration-150 hover:bg-card hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"

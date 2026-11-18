@@ -25,7 +25,7 @@ function errorMessage(error: unknown): string {
 }
 
 const buttonClass =
-  'inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-card px-3 text-chip font-medium text-ink-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink';
+  'inline-flex h-10 items-center gap-1.5 rounded-full border border-line bg-card px-3 text-chip font-medium text-ink-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink';
 
 export function BackupPanel({ preferences, favorites, snippets, onImport }: BackupPanelProps) {
   const inputRef = useRef<HTMLInputElement>(null);

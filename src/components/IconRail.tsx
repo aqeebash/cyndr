@@ -1,6 +1,6 @@
-import { Compass, Settings, SquareTerminal, Star, type LucideIcon } from 'lucide-react';
+import { Compass, SquareTerminal, Star, type LucideIcon } from 'lucide-react';
 
-export type RailItem = 'browse' | 'favorites' | 'my-commands' | 'settings';
+export type RailItem = 'browse' | 'favorites' | 'my-commands';
 
 interface IconRailProps {
   active: RailItem;
@@ -12,7 +12,6 @@ const items: Array<{ id: RailItem; label: string; Icon: LucideIcon }> = [
   { id: 'browse', label: 'Browse', Icon: Compass },
   { id: 'favorites', label: 'Favorites', Icon: Star },
   { id: 'my-commands', label: 'My commands', Icon: SquareTerminal },
-  { id: 'settings', label: 'Settings', Icon: Settings },
 ];
 
 export function IconRail({ active, onNavigate, onLogoClick }: IconRailProps) {

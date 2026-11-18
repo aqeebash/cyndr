@@ -19,16 +19,30 @@ export function SnippetCard({ snippet, onEdit, onDelete }: SnippetCardProps) {
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-card-title font-semibold text-ink">{snippet.title}</h2>
-            <Badge tone="accent">User-made</Badge>
+            <Badge tone="accent">Yours</Badge>
           </div>
           <p className="mt-1 text-body text-ink-2">{MY_COMMANDS_CATEGORY.name}</p>
         </div>
         <div className="flex items-center gap-2">
-          <button type="button" aria-label={`Edit ${snippet.title}`} title={`Edit ${snippet.title}`} onClick={onEdit} className={actionClass}>
+          <button
+            type="button"
+            data-testid={`snippet-edit-${snippet.id}`}
+            aria-label={`Edit ${snippet.title}`}
+            title={`Edit ${snippet.title}`}
+            onClick={onEdit}
+            className={actionClass}
+          >
             <Pencil size={15} strokeWidth={1.75} aria-hidden="true" />
             Edit
           </button>
-          <button type="button" aria-label={`Delete ${snippet.title}`} title={`Delete ${snippet.title}`} onClick={onDelete} className={actionClass}>
+          <button
+            type="button"
+            data-testid={`snippet-delete-${snippet.id}`}
+            aria-label={`Delete ${snippet.title}`}
+            title={`Delete ${snippet.title}`}
+            onClick={onDelete}
+            className={actionClass}
+          >
             <Trash2 size={15} strokeWidth={1.75} aria-hidden="true" />
             Delete
           </button>

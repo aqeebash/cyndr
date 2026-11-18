@@ -156,20 +156,45 @@ describe('views and filters', () => {
     ).toBeGreaterThan(0);
   });
 
-  it('switches rail views and updates the hash; no theme controls exist', () => {
+  it('switches rail views and updates the hash; no settings or theme controls exist', () => {
     render(<App />);
+
+    expect(screen.getByTestId('rail-browse')).toHaveAttribute('aria-current', 'page');
 
     fireEvent.click(screen.getByTestId('rail-favorites'));
     expect(window.location.hash).toBe('#/favorites');
     expect(screen.getByRole('heading', { level: 1, name: 'Favorites' })).toBeInTheDocument();
+    expect(screen.getByText(/Nothing starred yet/)).toBeInTheDocument();
+    expect(screen.getByTestId('rail-favorites')).toHaveAttribute('aria-current', 'page');
 
     fireEvent.click(screen.getByTestId('rail-mine'));
     expect(window.location.hash).toBe('#/mine');
     expect(screen.getByRole('heading', { level: 1, name: 'My commands' })).toBeInTheDocument();
+    expect(screen.getByText(/No commands yet/)).toBeInTheDocument();
+    expect(screen.getByTestId('rail-mine')).toHaveAttribute('aria-current', 'page');
 
     fireEvent.click(screen.getByTestId('rail-browse'));
     expect(window.location.hash).toBe('#/browse');
     expect(screen.queryByRole('button', { name: /theme/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /settings/i })).not.toBeInTheDocument();
+    expect(screen.queryByText('Settings')).not.toBeInTheDocument();
+  });
+
+  it('orders the right panel cards and closes the speed popover with focus restored', async () => {
+    render(<App />);
+
+    const favoritesCard = document.getElementById('favorites-panel');
+    const addCard = document.getElementById('add-command-card');
+    if (!favoritesCard || !addCard) throw new Error('Right panel cards are missing');
+    expect(favoritesCard.compareDocumentPosition(addCard) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    const info = screen.getByTestId('speed-info');
+    fireEvent.click(info);
+    expect(screen.getByRole('dialog')).toHaveTextContent(/Real performance varies/i);
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() => expect(info).toHaveFocus());
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('does not crash on old stored preferences', () => {
@@ -200,6 +225,67 @@ describe('favorites and custom commands', () => {
     expect(within(panel).getByText(/Star a command to keep it close at hand/)).toBeInTheDocument();
   });
 
+  it('lists starred commands with working copy and unstar buttons', async () => {
+    const writeText = vi.fn(() => Promise.resolve());
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+
+    const variant = firstTask.variants[0];
+    if (!variant) throw new Error('Missing command fixture');
+    const key = `cmd:${firstTask.id}:${variant.manager}`;
+
+    render(<App />);
+    fireEvent.click(screen.getByTestId(`star-cmd-${firstTask.id}-${variant.manager}`));
+    const panel = document.getElementById('favorites-panel');
+    if (!panel) throw new Error('Favorites panel is missing');
+
+    expect(within(panel).getByText(variant.command)).toBeInTheDocument();
+    fireEvent.click(within(panel).getByTestId(`fav-copy-command-${key}`));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(variant.command));
+
+    fireEvent.click(within(panel).getByTestId(`fav-remove-${key}`));
+    expect(within(panel).getByText(/Star a command to keep it close at hand/)).toBeInTheDocument();
+  });
+
+  it('shows only starred entries in the Favorites view', () => {
+    const variant = firstTask.variants[0];
+    if (!variant) throw new Error('Missing command fixture');
+
+    render(<App />);
+    fireEvent.click(screen.getByTestId(`star-cmd-${firstTask.id}-${variant.manager}`));
+    fireEvent.click(screen.getByTestId('rail-favorites'));
+
+    expect(screen.getAllByTestId('task-card')).toHaveLength(1);
+    const commands = [...(screen.getByTestId('task-card').querySelectorAll('code') ?? [])].map(
+      (code) => code.textContent,
+    );
+    expect(commands).toEqual([variant.command]);
+  });
+
+  it('expands Add command from the empty My commands view and announces saves', async () => {
+    render(<App />);
+    fireEvent.click(screen.getByTestId('rail-mine'));
+
+    const main = screen.getByRole('main');
+    fireEvent.click(within(main).getByRole('button', { name: 'Add command' }));
+
+    const title = screen.getByLabelText('Title');
+    expect(title).toHaveFocus();
+
+    fireEvent.click(screen.getByTestId('add-save'));
+    expect(screen.getByText('Title is required.')).toBeInTheDocument();
+    expect(screen.getByText('Command is required.')).toBeInTheDocument();
+
+    fireEvent.change(title, { target: { value: 'My local command' } });
+    fireEvent.change(screen.getByLabelText('Command'), { target: { value: command } });
+    fireEvent.click(screen.getByTestId('add-save'));
+
+    expect(await screen.findByRole('status')).toHaveTextContent('Command added');
+    expect(screen.getByRole('heading', { name: 'My local command' })).toBeInTheDocument();
+  });
+
   it('creates, edits and deletes a user command', () => {
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
 
@@ -215,7 +301,7 @@ describe('favorites and custom commands', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Edit My local command' }));
     fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'Renamed local command' } });
-    fireEvent.click(screen.getByRole('button', { name: /Save changes/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Update' }));
     expect(screen.getByRole('heading', { name: 'Renamed local command' })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Delete Renamed local command' }));

@@ -27,7 +27,7 @@ export function FavoritesPanel({
     <div
       id="favorites-panel"
       aria-labelledby="favorites-panel-heading"
-      className="sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto rounded-panel bg-panel p-5"
+      className="rounded-card border border-line bg-card p-4"
     >
       <div className="flex items-center gap-2">
         <Star size={18} strokeWidth={1.75} aria-hidden="true" className="text-accent-ink" />
@@ -49,7 +49,7 @@ export function FavoritesPanel({
             {taskCount} {taskCount === 1 ? 'task' : 'tasks'} · {commandCount}{' '}
             {commandCount === 1 ? 'command' : 'commands'}
           </p>
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-3 max-h-[45vh] min-h-0 space-y-2 overflow-y-auto pr-1">
             {entries.map((entry) => {
               const view =
                 entry.kind === 'task'
