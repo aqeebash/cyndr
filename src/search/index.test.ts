@@ -50,6 +50,10 @@ describe('search', () => {
     ).toBe(true);
   });
 
+  it('treats an empty manager filter as no filter', () => {
+    expect(search('', { managers: [] })).toHaveLength(tasks.length);
+  });
+
   it('indexes title, tags, aliases and command text', () => {
     const task = tasks.find((candidate) => candidate.id === 'install-frozen');
     expect(task).toBeDefined();

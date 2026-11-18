@@ -69,7 +69,8 @@ const bundledIndex = buildIndex(bundledTasks);
 export function search(query: string, options: SearchOptions = {}): Task[] {
   const sourceTasks = options.tasks ?? bundledTasks;
   const sourceCategories = options.categories ?? categories;
-  const managerIds = options.managers ? new Set(options.managers) : undefined;
+  const managerIds =
+    options.managers && options.managers.length > 0 ? new Set(options.managers) : undefined;
 
   const candidates = sourceTasks.filter(
     (task) =>
