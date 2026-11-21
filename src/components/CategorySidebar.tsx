@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { Category } from '../data/types';
 import { categoryIconElement } from '../lib/categoryIcons';
 
@@ -7,6 +8,7 @@ interface CategorySidebarProps {
   allCount: number;
   selectedCategory: string | null;
   onSelect: (id: string | null) => void;
+  header?: ReactNode;
 }
 
 export function CategorySidebar({
@@ -15,6 +17,7 @@ export function CategorySidebar({
   allCount,
   selectedCategory,
   onSelect,
+  header,
 }: CategorySidebarProps) {
   const rowClass = (active: boolean): string =>
     `flex w-full items-center gap-2 rounded-full px-3 py-2 text-left text-body transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
@@ -25,6 +28,7 @@ export function CategorySidebar({
 
   return (
     <div className="flex h-full flex-col">
+      {header}
       <h2 className="mb-4 text-xl font-bold tracking-tight text-ink">Categories</h2>
       <nav aria-label="Categories" className="space-y-1">
         <button
@@ -51,7 +55,7 @@ export function CategorySidebar({
               title={category.name}
               className={rowClass(active)}
             >
-              {categoryIconElement(category.icon)}
+              {categoryIconElement(category.icon, 18)}
               <span className="min-w-0 flex-1 truncate">{category.name}</span>
               <span className="text-count tabular-nums text-ink-2">
                 {counts[category.id] ?? 0}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Category, Manager, Task } from './types';
+import type { Category, Manager, Pack, Task } from './types';
 import {
   findDuplicateTaskIds,
   findEmptyCommands,
@@ -15,6 +15,7 @@ const manager: Manager = {
   runner: null,
   speedRank: 2,
   website: 'https://pnpm.io',
+  packs: ['js'],
 };
 
 const category: Category = {
@@ -23,7 +24,12 @@ const category: Category = {
   description: 'Install dependencies',
   icon: 'download',
   order: 1,
+  pack: 'js',
 };
+
+const packs: Pack[] = [
+  { id: 'js', name: 'JavaScript', description: '', ordering: 'speed', default: true },
+];
 
 function makeTask(id: string, overrides: Partial<Task> = {}): Task {
   return {
@@ -41,7 +47,7 @@ function makeTask(id: string, overrides: Partial<Task> = {}): Task {
 
 describe('cross-file data validation', () => {
   it('accepts a consistent dataset', () => {
-    expect(validateDataset([manager], [category], [makeTask('one')])).toEqual([]);
+    expect(validateDataset([manager], [category], [makeTask('one')], packs)).toEqual([]);
   });
 
   it('rejects duplicate task ids', () => {
@@ -90,6 +96,6 @@ describe('cross-file data validation', () => {
       variants: [{ manager: 'missing', command: '   ' }],
     });
 
-    expect(validateDataset([manager], [category], [broken, makeTask('one')])).toHaveLength(4);
+    expect(validateDataset([manager], [category], [broken, makeTask('one')], packs)).toHaveLength(4);
   });
 });

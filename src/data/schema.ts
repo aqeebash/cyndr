@@ -1,16 +1,28 @@
 import { z } from 'zod';
-import type { Category, Manager, Task, Variant } from './types';
+import type { Category, Manager, Pack, Task, Variant } from './types';
 
 const kebabId = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be a kebab-case id');
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'must be YYYY-MM-DD');
+
+export const packSchema = z
+  .object({
+    id: kebabId,
+    name: z.string().min(1),
+    description: z.string().min(1),
+    ordering: z.enum(['speed', 'listed']),
+    default: z.boolean().optional(),
+  })
+  .strict() satisfies z.ZodType<Pack>;
 
 export const managerSchema = z
   .object({
     id: kebabId,
     name: z.string().min(1),
-    kind: z.enum(['package-manager', 'runtime', 'version-manager']),
+    kind: z.string().min(1),
     runner: z.string().min(1).nullable(),
     speedRank: z.number(),
     website: z.url(),
+    packs: z.array(kebabId),
   })
   .strict() satisfies z.ZodType<Manager>;
 
@@ -21,6 +33,7 @@ export const categorySchema = z
     description: z.string().min(1),
     icon: z.string().min(1),
     order: z.number(),
+    pack: kebabId,
   })
   .strict() satisfies z.ZodType<Category>;
 
@@ -44,10 +57,12 @@ export const taskSchema = z
     tags: z.array(z.string()),
     aliases: z.array(z.string()),
     verified: z.boolean(),
+    verifiedOn: isoDate.optional(),
     variants: z.array(variantSchema).min(1),
   })
   .strict() satisfies z.ZodType<Task>;
 
+export const packsSchema = z.array(packSchema);
 export const managersSchema = z.array(managerSchema);
 export const categoriesSchema = z.array(categorySchema);
 export const tasksSchema = z.array(taskSchema);

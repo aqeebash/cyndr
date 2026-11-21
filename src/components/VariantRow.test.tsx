@@ -30,7 +30,7 @@ describe('VariantRow', () => {
     expect(screen.getByText(manager.name)).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Typical speed: fast' })).toBeInTheDocument();
     expect(screen.getByText('Fastest')).toBeInTheDocument();
-    expect(screen.getByText('v1.2+')).toBeInTheDocument();
+    expect(screen.getByText('Requires ≥ 1.2')).toBeInTheDocument();
     expect(screen.getByText('Only works in newer projects.')).toBeInTheDocument();
     expect(screen.getByTestId(`copy-task-1-${manager.id}`)).toBeInTheDocument();
     expect(screen.getByTestId(`star-cmd-task-1-${manager.id}`)).toBeInTheDocument();

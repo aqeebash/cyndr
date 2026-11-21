@@ -1,15 +1,186 @@
 [
-  { "id": "install", "name": "Install & Setup", "description": "Install dependencies, CI installs, global installs", "icon": "download", "order": 1 },
-  { "id": "add-remove", "name": "Add & Remove", "description": "Add, remove and pin packages", "icon": "package-plus", "order": 2 },
-  { "id": "update", "name": "Update & Outdated", "description": "Check for and apply updates", "icon": "refresh-cw", "order": 3 },
-  { "id": "scripts", "name": "Run Scripts", "description": "Run package.json scripts and tests", "icon": "play", "order": 4 },
-  { "id": "exec", "name": "Run Binaries (npx / dlx)", "description": "Run package binaries once or from local installs", "icon": "terminal", "order": 5 },
-  { "id": "init", "name": "Init & Create", "description": "Start new projects and scaffolds", "icon": "sparkles", "order": 6 },
-  { "id": "cache", "name": "Cache & Cleanup", "description": "Find, clear and rebuild caches and installs", "icon": "trash-2", "order": 7 },
-  { "id": "audit", "name": "Security & Audit", "description": "Vulnerability checks and fixes", "icon": "shield-check", "order": 8 },
-  { "id": "inspect", "name": "Inspect & Info", "description": "List, explain and look up packages", "icon": "search", "order": 9 },
-  { "id": "workspaces", "name": "Workspaces & Monorepos", "description": "Run and add things across workspaces", "icon": "layers", "order": 10 },
-  { "id": "publish", "name": "Publish & Registry", "description": "Login, pack, version and publish", "icon": "upload", "order": 11 },
-  { "id": "link", "name": "Link & Local Dev", "description": "Develop packages against local copies", "icon": "link", "order": 12 },
-  { "id": "config", "name": "Config & Versions", "description": "Tool versions, self-update and Corepack", "icon": "settings", "order": 13 }
+  {
+    "id": "install",
+    "name": "Install & Setup",
+    "description": "Install dependencies, CI installs, global installs",
+    "icon": "download",
+    "order": 1,
+    "pack": "js"
+  },
+  {
+    "id": "add-remove",
+    "name": "Add & Remove",
+    "description": "Add, remove and pin packages",
+    "icon": "package-plus",
+    "order": 2,
+    "pack": "js"
+  },
+  {
+    "id": "update",
+    "name": "Update & Outdated",
+    "description": "Check for and apply updates",
+    "icon": "refresh-cw",
+    "order": 3,
+    "pack": "js"
+  },
+  {
+    "id": "scripts",
+    "name": "Run Scripts",
+    "description": "Run package.json scripts and tests",
+    "icon": "play",
+    "order": 4,
+    "pack": "js"
+  },
+  {
+    "id": "exec",
+    "name": "Run Binaries (npx / dlx)",
+    "description": "Run package binaries once or from local installs",
+    "icon": "terminal",
+    "order": 5,
+    "pack": "js"
+  },
+  {
+    "id": "init",
+    "name": "Init & Create",
+    "description": "Start new projects and scaffolds",
+    "icon": "sparkles",
+    "order": 6,
+    "pack": "js"
+  },
+  {
+    "id": "cache",
+    "name": "Cache & Cleanup",
+    "description": "Find, clear and rebuild caches and installs",
+    "icon": "trash-2",
+    "order": 7,
+    "pack": "js"
+  },
+  {
+    "id": "audit",
+    "name": "Security & Audit",
+    "description": "Vulnerability checks and fixes",
+    "icon": "shield-check",
+    "order": 8,
+    "pack": "js"
+  },
+  {
+    "id": "inspect",
+    "name": "Inspect & Info",
+    "description": "List, explain and look up packages",
+    "icon": "search",
+    "order": 9,
+    "pack": "js"
+  },
+  {
+    "id": "workspaces",
+    "name": "Workspaces & Monorepos",
+    "description": "Run and add things across workspaces",
+    "icon": "layers",
+    "order": 10,
+    "pack": "js"
+  },
+  {
+    "id": "publish",
+    "name": "Publish & Registry",
+    "description": "Login, pack, version and publish",
+    "icon": "upload",
+    "order": 11,
+    "pack": "js"
+  },
+  {
+    "id": "link",
+    "name": "Link & Local Dev",
+    "description": "Develop packages against local copies",
+    "icon": "link",
+    "order": 12,
+    "pack": "js"
+  },
+  {
+    "id": "config",
+    "name": "Config & Versions",
+    "description": "Tool versions, self-update and Corepack",
+    "icon": "settings",
+    "order": 13,
+    "pack": "js"
+  },
+  {
+    "id": "supply-chain",
+    "name": "Supply chain & security",
+    "description": "Install-script approval, release-age limits, trusted publishing, SBOMs.",
+    "icon": "shield-check",
+    "order": 14,
+    "pack": "js"
+  },
+  {
+    "id": "advanced",
+    "name": "Advanced",
+    "description": "Patching, deploying, cleaning and diagnosing dependencies.",
+    "icon": "wrench",
+    "order": 15,
+    "pack": "js"
+  },
+  {
+    "id": "node",
+    "name": "Node.js versions",
+    "description": "Install and switch Node.js versions, plus useful Node flags.",
+    "icon": "hexagon",
+    "order": 16,
+    "pack": "node"
+  },
+  {
+    "id": "nextjs-create",
+    "name": "Next.js: create-next-app",
+    "description": "Scaffold a Next.js app and its options.",
+    "icon": "sparkles",
+    "order": 17,
+    "pack": "nextjs"
+  },
+  {
+    "id": "nextjs-cli",
+    "name": "Next.js: CLI",
+    "description": "dev, build, start, info, typegen, upgrade, analyze.",
+    "icon": "terminal",
+    "order": 18,
+    "pack": "nextjs"
+  },
+  {
+    "id": "llama-install",
+    "name": "llama.cpp: install",
+    "description": "Install prebuilt llama.cpp.",
+    "icon": "download",
+    "order": 19,
+    "pack": "llama"
+  },
+  {
+    "id": "llama-build",
+    "name": "llama.cpp: build",
+    "description": "Compile from source with CMake and backend options.",
+    "icon": "hammer",
+    "order": 20,
+    "pack": "llama"
+  },
+  {
+    "id": "llama-run",
+    "name": "llama.cpp: run",
+    "description": "llama-cli and llama-completion flags.",
+    "icon": "play",
+    "order": 21,
+    "pack": "llama"
+  },
+  {
+    "id": "llama-server",
+    "name": "llama.cpp: server",
+    "description": "llama-server flags and endpoints.",
+    "icon": "server",
+    "order": 22,
+    "pack": "llama"
+  },
+  {
+    "id": "llama-quantize",
+    "name": "llama.cpp: convert & quantize",
+    "description": "GGUF conversion and quantization.",
+    "icon": "scale",
+    "order": 23,
+    "pack": "llama"
+  }
 ]

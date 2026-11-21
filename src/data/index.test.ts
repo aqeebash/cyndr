@@ -1,13 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { categories, getManager, getTasksByCategory, managers, tasks } from './index';
+import { categories, getManager, getPack, getTasksByCategory, managers, packs, tasks } from './index';
 import { validateDataset } from './validation';
 
 describe('bundled data loader', () => {
   it('loads validated data from all JSON files', () => {
+    expect(packs.length).toBeGreaterThan(0);
     expect(managers.length).toBeGreaterThan(0);
     expect(categories.length).toBeGreaterThan(0);
     expect(tasks.length).toBeGreaterThan(0);
-    expect(validateDataset(managers, categories, tasks)).toEqual([]);
+    expect(validateDataset(managers, categories, tasks, packs)).toEqual([]);
+  });
+
+  it('looks up packs by id', () => {
+    expect(getPack('js')?.default).toBe(true);
+    expect(getPack('missing')).toBeUndefined();
   });
 
   it('looks up managers by id', () => {

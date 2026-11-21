@@ -1,0 +1,27 @@
+[
+  {
+    "id": "js",
+    "name": "JavaScript package managers",
+    "description": "npm, pnpm, Yarn, Bun, Deno, Corepack.",
+    "ordering": "speed",
+    "default": true
+  },
+  {
+    "id": "node",
+    "name": "Node.js versions",
+    "description": "fnm, Volta, nvm and Node flags.",
+    "ordering": "listed"
+  },
+  {
+    "id": "nextjs",
+    "name": "Next.js",
+    "description": "create-next-app and the next CLI.",
+    "ordering": "speed"
+  },
+  {
+    "id": "llama",
+    "name": "llama.cpp",
+    "description": "Install, build, run, serve and quantize.",
+    "ordering": "listed"
+  }
+]

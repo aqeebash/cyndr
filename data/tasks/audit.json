@@ -15,7 +15,8 @@
       "npm audit",
       "check vulnerabilities"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -36,8 +37,7 @@
       },
       {
         "manager": "bun",
-        "command": "bun audit",
-        "minVersion": "1.2.15"
+        "command": "bun audit"
       }
     ]
   },
@@ -57,7 +57,8 @@
       "fix vulnerabilities",
       "patch vulnerabilities"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -67,7 +68,11 @@
       {
         "manager": "pnpm",
         "command": "pnpm audit --fix",
-        "note": "Adds overrides to package.json to force patched versions."
+        "note": "pnpm 12 writes the fix as overrides in pnpm-workspace.yaml."
+      },
+      {
+        "manager": "bun",
+        "command": "bun audit fix"
       }
     ]
   },
@@ -86,7 +91,8 @@
       "audit prod only",
       "ignore dev dependencies"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -103,6 +109,10 @@
       {
         "manager": "yarn",
         "command": "yarn npm audit --environment production"
+      },
+      {
+        "manager": "bun",
+        "command": "bun audit --prod"
       }
     ]
   },
@@ -121,7 +131,8 @@
       "verify signatures",
       "provenance check"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",

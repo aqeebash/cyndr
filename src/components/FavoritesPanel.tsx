@@ -3,6 +3,7 @@ import type { Manager } from '../data/types';
 import type { FavoriteEntry } from '../lib/favorites';
 import type { TaskView } from '../lib/selectTasks';
 import { sortVariants } from '../search/ranking';
+import { CommandText } from './CommandText';
 import { CopyButton } from './CopyButton';
 import { FavoriteButton } from './FavoriteButton';
 import { ManagerMonogram } from './ManagerMonogram';
@@ -71,7 +72,7 @@ export function FavoritesPanel({
                   <div className="mt-2 flex items-center gap-2">
                     <ManagerMonogram manager={manager} managerId={variant.manager} />
                     <code className="min-w-0 flex-1 break-words font-mono text-command text-ink">
-                      {variant.command}
+                      <CommandText text={variant.command} />
                     </code>
                   </div>
                   <div className="mt-2 flex items-center gap-2">

@@ -1,0 +1,440 @@
+[
+  {
+    "id": "node-install-lts",
+    "category": "node",
+    "title": "Install the latest LTS Node.js",
+    "description": "Download the newest long-term-support Node.js.",
+    "tags": [
+      "node",
+      "lts",
+      "install"
+    ],
+    "aliases": [
+      "install node lts",
+      "latest lts"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "fnm",
+        "command": "fnm install --lts"
+      },
+      {
+        "manager": "volta",
+        "command": "volta install node",
+        "note": "With no version, installs the latest LTS as your default."
+      },
+      {
+        "manager": "nvm",
+        "command": "nvm install --lts"
+      }
+    ]
+  },
+  {
+    "id": "node-install-version",
+    "category": "node",
+    "title": "Install a specific Node.js version",
+    "description": "Download one particular Node.js release.",
+    "tags": [
+      "node",
+      "install",
+      "version"
+    ],
+    "aliases": [
+      "install node 22",
+      "install node version"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "fnm",
+        "command": "fnm install <version>"
+      },
+      {
+        "manager": "volta",
+        "command": "volta install node@<version>",
+        "note": "Also sets it as your default."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm runtime set node <version> -g",
+        "note": "Installs and activates it globally."
+      },
+      {
+        "manager": "nvm",
+        "command": "nvm install <version>"
+      }
+    ]
+  },
+  {
+    "id": "node-use-version",
+    "category": "node",
+    "title": "Switch the active Node.js version",
+    "description": "Use another installed Node.js in the current shell.",
+    "tags": [
+      "node",
+      "switch",
+      "use"
+    ],
+    "aliases": [
+      "change node version",
+      "use node 22"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "fnm",
+        "command": "fnm use <version>",
+        "note": "Add --install-if-missing to download it on demand."
+      },
+      {
+        "manager": "nvm",
+        "command": "nvm use <version>"
+      }
+    ]
+  },
+  {
+    "id": "node-default-version",
+    "category": "node",
+    "title": "Set the default Node.js version",
+    "description": "Choose the version new shells start with.",
+    "tags": [
+      "node",
+      "default"
+    ],
+    "aliases": [
+      "default node version"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "fnm",
+        "command": "fnm default <version>"
+      },
+      {
+        "manager": "volta",
+        "command": "volta install node@<version>",
+        "note": "Applies everywhere outside projects with a pinned version."
+      },
+      {
+        "manager": "nvm",
+        "command": "nvm alias default <version>"
+      }
+    ]
+  },
+  {
+    "id": "node-pin-project",
+    "category": "node",
+    "title": "Pin a Node.js version for a project",
+    "description": "Record the version in the project so the tool switches automatically.",
+    "tags": [
+      "node",
+      "pin",
+      "project",
+      "volta"
+    ],
+    "aliases": [
+      "pin node",
+      "project node version"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "volta",
+        "command": "volta pin node@<version>",
+        "note": "Writes the version to package.json."
+      },
+      {
+        "manager": "fnm",
+        "command": "echo <version> > .node-version",
+        "note": "fnm reads .node-version and .nvmrc. Use `fnm env --use-on-cd` to switch automatically."
+      }
+    ]
+  },
+  {
+    "id": "node-list-installed",
+    "category": "node",
+    "title": "List installed Node.js versions",
+    "description": "See which versions are on this machine.",
+    "tags": [
+      "node",
+      "list",
+      "installed"
+    ],
+    "aliases": [
+      "installed node versions"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "fnm",
+        "command": "fnm list"
+      },
+      {
+        "manager": "volta",
+        "command": "volta list"
+      },
+      {
+        "manager": "nvm",
+        "command": "nvm ls"
+      }
+    ]
+  },
+  {
+    "id": "node-list-remote",
+    "category": "node",
+    "title": "List available Node.js versions",
+    "description": "See which versions you can install.",
+    "tags": [
+      "node",
+      "list",
+      "remote",
+      "available"
+    ],
+    "aliases": [
+      "available node versions"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "fnm",
+        "command": "fnm list-remote"
+      },
+      {
+        "manager": "nvm",
+        "command": "nvm ls-remote"
+      }
+    ]
+  },
+  {
+    "id": "node-uninstall-version",
+    "category": "node",
+    "title": "Uninstall a Node.js version",
+    "description": "Remove an installed version.",
+    "tags": [
+      "node",
+      "uninstall",
+      "remove"
+    ],
+    "aliases": [
+      "remove node version"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "fnm",
+        "command": "fnm uninstall <version>"
+      },
+      {
+        "manager": "nvm",
+        "command": "nvm uninstall <version>"
+      }
+    ]
+  },
+  {
+    "id": "node-current-version",
+    "category": "node",
+    "title": "Show the current Node.js version",
+    "description": "Print the version that is active right now.",
+    "tags": [
+      "node",
+      "current",
+      "version"
+    ],
+    "aliases": [
+      "which node version"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "fnm",
+        "command": "fnm current"
+      },
+      {
+        "manager": "nvm",
+        "command": "nvm current"
+      },
+      {
+        "manager": "node",
+        "command": "node --version"
+      }
+    ]
+  },
+  {
+    "id": "node-shell-setup",
+    "category": "node",
+    "title": "Enable automatic version switching",
+    "description": "Hook the version manager into your shell.",
+    "tags": [
+      "node",
+      "shell",
+      "setup",
+      "zsh"
+    ],
+    "aliases": [
+      "use-on-cd",
+      "auto switch node"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "fnm",
+        "command": "eval \"$(fnm env --use-on-cd --shell zsh)\"",
+        "note": "Put this in ~/.zshrc. Use --shell bash for bash. fnm reads .node-version and .nvmrc."
+      },
+      {
+        "manager": "volta",
+        "command": "volta setup",
+        "note": "Enables Volta for the current user and shell."
+      }
+    ]
+  },
+  {
+    "id": "node-install-manager",
+    "category": "node",
+    "title": "Install a Node version manager",
+    "description": "Install fnm or Volta.",
+    "tags": [
+      "node",
+      "install",
+      "manager"
+    ],
+    "aliases": [
+      "install fnm",
+      "install volta"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "fnm",
+        "command": "brew install fnm",
+        "note": "Windows: winget install Schniz.fnm. Also: scoop, choco, cargo."
+      },
+      {
+        "manager": "volta",
+        "command": "curl https://get.volta.sh | bash",
+        "note": "Windows: winget install Volta.Volta."
+      }
+    ]
+  },
+  {
+    "id": "node-env-file",
+    "category": "node",
+    "title": "Load a .env file when running Node",
+    "description": "Use Node's built-in env file support instead of dotenv.",
+    "tags": [
+      "node",
+      "env",
+      "dotenv"
+    ],
+    "aliases": [
+      "node dotenv",
+      "node --env-file"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "node",
+        "command": "node --env-file=.env index.js",
+        "note": "Repeat the flag for more files; later files win. `--env-file-if-exists` ignores a missing file."
+      }
+    ]
+  },
+  {
+    "id": "node-heap-size",
+    "category": "node",
+    "title": "Raise Node's memory limit",
+    "description": "Give the V8 heap more room for large builds.",
+    "tags": [
+      "node",
+      "memory",
+      "heap",
+      "oom"
+    ],
+    "aliases": [
+      "out of memory",
+      "max old space"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "node",
+        "command": "node --max-old-space-size=4096 <file>",
+        "note": "Value is in MiB. For npm scripts: NODE_OPTIONS=--max-old-space-size=4096 npm run <script>."
+      }
+    ]
+  },
+  {
+    "id": "node-watch",
+    "category": "node",
+    "title": "Restart a Node script on file changes",
+    "description": "Built-in watch mode.",
+    "tags": [
+      "node",
+      "watch",
+      "reload"
+    ],
+    "aliases": [
+      "node watch",
+      "nodemon alternative"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "node",
+        "command": "node --watch <file>"
+      },
+      {
+        "manager": "bun",
+        "command": "bun --watch <file>"
+      },
+      {
+        "manager": "deno",
+        "command": "deno run --watch <file>"
+      }
+    ]
+  },
+  {
+    "id": "node-run-script",
+    "category": "node",
+    "title": "Run a package.json script without npm",
+    "description": "Node can run scripts directly.",
+    "tags": [
+      "node",
+      "run",
+      "script"
+    ],
+    "aliases": [
+      "node --run"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "node",
+        "command": "node --run <script>"
+      }
+    ]
+  },
+  {
+    "id": "node-test",
+    "category": "node",
+    "title": "Run Node's built-in test runner",
+    "description": "Run test files with node:test.",
+    "tags": [
+      "node",
+      "test",
+      "runner"
+    ],
+    "aliases": [
+      "node --test"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "node",
+        "command": "node --test"
+      }
+    ]
+  }
+]

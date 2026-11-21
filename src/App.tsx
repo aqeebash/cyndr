@@ -5,6 +5,7 @@ import { EmptyState } from './components/EmptyState';
 import { FilterChips } from './components/FilterChips';
 import type { RailItem } from './components/IconRail';
 import { Notice } from './components/Notice';
+import { PackSwitcher } from './components/PackSwitcher';
 import { PopoverProvider } from './components/Popover';
 import { RightPanel } from './components/RightPanel';
 import { SearchBar } from './components/SearchBar';
@@ -14,8 +15,9 @@ import { SpeedInfo } from './components/SpeedInfo';
 import { Switch } from './components/Switch';
 import { TaskCard } from './components/TaskCard';
 import { TaskListRow } from './components/TaskListRow';
+import { VerifiedFilter } from './components/VerifiedFilter';
 import { ViewSwitcher } from './components/ViewSwitcher';
-import { categories, managers, tasks } from './data';
+import { categories, managers, packs, tasks } from './data';
 import { useDebouncedValue } from './hooks/useDebouncedValue';
 import { useHashView } from './hooks/useHashView';
 import { useLocalStorage } from './hooks/useLocalStorage';
@@ -34,7 +36,9 @@ import {
   readNormalizedPreferences,
   STORAGE_KEY,
   type Preferences,
+  type VerifiedFilter as VerifiedFilterValue,
 } from './lib/preferences';
+import { categoriesInPack, resolvePackId } from './lib/packs';
 import { selectTasks, type TaskView } from './lib/selectTasks';
 import {
   createSnippet,
@@ -71,6 +75,12 @@ export default function App() {
   const [panelOpenRequest, setPanelOpenRequest] = useState(0);
   const [notice, setNotice] = useState<string | null>(null);
 
+  const packIdPreference = preferences.packId;
+  const activePackId = resolvePackId(packs, packIdPreference);
+  const activeOrdering = packs.find((pack) => pack.id === activePackId)?.ordering;
+  const visibleCategories = categoriesInPack(categories, activePackId);
+  const { verifiedFilter, searchAllPacks, preferredManagers } = preferences;
+
   const result = useMemo(
     () =>
       selectTasks({
@@ -79,16 +89,30 @@ export default function App() {
           query,
           managers: selectedManagers,
           category: selectedCategory,
-          verifiedOnly: preferences.verifiedOnly,
+          verifiedFilter,
+          packId: resolvePackId(packs, packIdPreference),
+          searchAllPacks,
         },
         managers,
         categories,
+        packs,
         tasks,
         snippets,
         favorites,
-        preferredManagers: preferences.preferredManagers,
+        preferredManagers,
       }),
-    [view, query, selectedManagers, selectedCategory, preferences, snippets, favorites],
+    [
+      view,
+      query,
+      selectedManagers,
+      selectedCategory,
+      verifiedFilter,
+      searchAllPacks,
+      preferredManagers,
+      packIdPreference,
+      snippets,
+      favorites,
+    ],
   );
 
   const favoriteEntries = useMemo(() => resolveFavorites(favorites, tasks), [favorites]);
@@ -97,8 +121,9 @@ export default function App() {
     query.trim().length > 0 ||
     selectedManagers.length > 0 ||
     selectedCategory !== null ||
-    preferences.verifiedOnly;
-  const activeCategory = categories.find((category) => category.id === selectedCategory);
+    preferences.verifiedFilter !== 'all' ||
+    preferences.searchAllPacks;
+  const activeCategory = visibleCategories.find((category) => category.id === selectedCategory);
   const title =
     view === 'favorites'
       ? 'Favorites'
@@ -138,8 +163,22 @@ export default function App() {
     (mode: ResultView) => setPreferences((current) => ({ ...current, view: mode })),
     [setPreferences],
   );
-  const setVerifiedOnly = useCallback(
-    (verifiedOnly: boolean) => setPreferences((current) => ({ ...current, verifiedOnly })),
+  const setVerificationFilter = useCallback(
+    (verifiedFilter: VerifiedFilterValue) =>
+      setPreferences((current) => ({ ...current, verifiedFilter })),
+    [setPreferences],
+  );
+  const selectPack = useCallback(
+    (packId: string) => {
+      setPreferences((current) => ({ ...current, packId }));
+      setSelectedManagers([]);
+      setSelectedCategory(null);
+    },
+    [setPreferences],
+  );
+  const toggleSearchAllPacks = useCallback(
+    (searchAllPacks: boolean) =>
+      setPreferences((current) => ({ ...current, searchAllPacks })),
     [setPreferences],
   );
   const openAddCommand = useCallback(() => {
@@ -197,8 +236,12 @@ export default function App() {
     setSearchInput('');
     setSelectedManagers([]);
     setSelectedCategory(null);
-    setVerifiedOnly(false);
-  }, [setSearchInput, setVerifiedOnly]);
+    setPreferences((current) => ({
+      ...current,
+      verifiedFilter: 'all',
+      searchAllPacks: false,
+    }));
+  }, [setSearchInput, setPreferences]);
 
   const renderResult = (item: TaskView) => {
     const snippet = item.snippet;
@@ -222,6 +265,7 @@ export default function App() {
         task={task}
         managers={managers}
         preferredManagers={preferences.preferredManagers}
+        ordering={item.ordering}
         variants={item.variants}
         isFavorite={favorites.includes(taskFavoriteKey(task.id))}
         onToggleFavorite={toggleTaskFavorite}
@@ -234,6 +278,7 @@ export default function App() {
         task={task}
         managers={managers}
         preferredManagers={preferences.preferredManagers}
+        ordering={item.ordering}
         variants={item.variants}
         isFavorite={favorites.includes(taskFavoriteKey(task.id))}
         onToggleFavorite={toggleTaskFavorite}
@@ -244,7 +289,7 @@ export default function App() {
   const filterBar = (
     <div className="flex flex-col gap-2">
       <FilterChips
-        managers={managers}
+        managers={result.availableManagers}
         counts={result.managerCounts}
         allCount={result.allManagersCount}
         selected={selectedManagers}
@@ -252,11 +297,9 @@ export default function App() {
         onClear={clearManagers}
       />
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <Switch
-          checked={preferences.verifiedOnly}
-          onChange={setVerifiedOnly}
-          label="Verified only"
-          testId="verified-switch"
+        <VerifiedFilter
+          value={preferences.verifiedFilter}
+          onChange={setVerificationFilter}
         />
         <span className="text-body tabular-nums text-ink-2">
           {result.total} {result.total === 1 ? 'result' : 'results'}
@@ -272,17 +315,30 @@ export default function App() {
           </button>
         )}
         <div className="ml-auto flex flex-wrap items-center gap-2">
-          <SpeedInfo />
+          <SpeedInfo ordering={activeOrdering} />
           <SegmentedControl value={preferences.view} onChange={setViewMode} />
         </div>
       </div>
     </div>
   );
 
+  const sidebarTop = (
+    <div className="mb-5 border-b border-line pb-4">
+      <PackSwitcher packs={packs} activePackId={activePackId} onSelect={selectPack} />
+      <Switch
+        checked={preferences.searchAllPacks}
+        onChange={toggleSearchAllPacks}
+        label="Search all packs"
+        testId="search-all-packs"
+      />
+    </div>
+  );
+
   return (
     <PopoverProvider>
       <AppShell
-        categories={categories}
+        categories={visibleCategories}
+        sidebarTop={sidebarTop}
         counts={result.categoryCounts}
         allCount={result.allCategoriesCount}
         selectedCategory={selectedCategory}
@@ -352,7 +408,7 @@ export default function App() {
                 Add command
               </button>
             </div>
-          ) : preferences.verifiedOnly && view !== 'mine' ? (
+          ) : preferences.verifiedFilter === 'verified' && view !== 'mine' ? (
             <div className="flex flex-col items-center rounded-card border border-line bg-card px-6 py-14 text-center shadow-card">
               <h2 className="text-card-title font-semibold text-ink">No verified commands yet</h2>
               <p className="mt-2 max-w-sm text-body text-ink-2">
@@ -360,7 +416,7 @@ export default function App() {
               </p>
               <button
                 type="button"
-                onClick={() => setVerifiedOnly(false)}
+                onClick={() => setVerificationFilter('all')}
                 className="mt-5 inline-flex h-11 items-center rounded-full bg-ink px-5 text-chip font-semibold text-on-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 Show all commands

@@ -16,7 +16,8 @@
       "cache path",
       "cache dir"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -61,7 +62,8 @@
       "delete cache",
       "free disk space"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -82,7 +84,7 @@
       {
         "manager": "yarn",
         "command": "yarn cache clean",
-        "note": "Add --all to also clear the global cache."
+        "note": "Clears the local cache. Add --mirror for the global cache or --all for both."
       },
       {
         "manager": "bun",
@@ -106,7 +108,8 @@
       "check cache",
       "verify store"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -138,7 +141,8 @@
       "delete node_modules",
       "nuke node_modules"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",

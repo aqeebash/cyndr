@@ -16,7 +16,8 @@
       "get dependencies",
       "install deps"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -41,7 +42,7 @@
       {
         "manager": "bun",
         "command": "bun install",
-        "note": "Alias: bun i. Writes bun.lock (text) on Bun 1.2+; older versions wrote the binary bun.lockb."
+        "note": "Alias: bun i. Writes a text bun.lock on current Bun versions."
       },
       {
         "manager": "deno",
@@ -71,7 +72,8 @@
       "immutable install",
       "npm ci"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -96,12 +98,13 @@
       {
         "manager": "bun",
         "command": "bun install --frozen-lockfile",
-        "note": "`bun ci` is a shortcut for the same thing."
+        "note": "`bun ci` does the same thing."
       },
       {
         "manager": "deno",
-        "command": "deno install --frozen",
-        "note": "Errors if the lockfile would change."
+        "command": "deno ci",
+        "note": "Clean, frozen-lockfile install meant for CI.",
+        "caveat": "Newer Deno releases only. `deno install --frozen` is not in the current docs."
       }
     ]
   },
@@ -122,7 +125,8 @@
       "omit dev",
       "prod only"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -141,9 +145,9 @@
       },
       {
         "manager": "yarn",
-        "command": "yarn workspaces focus --production",
-        "note": "No plain flag in Yarn 2+. This focuses on the current workspace.",
-        "caveat": "May need the workspace-tools plugin on Yarn 2/3."
+        "command": "yarn workspaces focus --all --production",
+        "note": "Yarn 2+ has no plain --production flag. With --all, this matches the old `yarn install --production`.",
+        "caveat": "On older Yarn 2/3 this needs the workspace-tools plugin."
       },
       {
         "manager": "bun",
@@ -168,7 +172,8 @@
       "prefer offline",
       "no internet"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -187,8 +192,8 @@
       },
       {
         "manager": "yarn",
-        "command": "YARN_ENABLE_NETWORK=0 yarn install",
-        "note": "Uses the enableNetwork setting (shown here as an env var). Fails if anything is missing from the cache."
+        "command": "YARN_ENABLE_OFFLINE_MODE=1 yarn install",
+        "note": "Sets the enableOfflineMode setting for one run: Yarn reads its local caches instead of the network. `YARN_ENABLE_NETWORK=0` is the stricter variant that errors on any network use."
       }
     ]
   },
@@ -208,17 +213,18 @@
       "ignore scripts",
       "skip build scripts"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
         "command": "npm install --ignore-scripts",
-        "note": "Also skips scripts of your own project."
+        "note": "npm 12 also blocks dependency install scripts by default unless approved (see `npm approve-scripts`)."
       },
       {
         "manager": "pnpm",
         "command": "pnpm install --ignore-scripts",
-        "note": "Recent pnpm versions already block dependency build scripts unless you allow them."
+        "note": "pnpm already blocks dependency build scripts until you approve them (see `pnpm approve-builds`)."
       },
       {
         "manager": "yarn1",
@@ -227,7 +233,7 @@
       {
         "manager": "yarn",
         "command": "yarn install --mode=skip-build",
-        "note": "Skips the build step (including lifecycle scripts)."
+        "note": "Skips the build step (dependency build scripts)."
       },
       {
         "manager": "bun",
@@ -252,7 +258,8 @@
       "install globally",
       "install cli tool"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -262,7 +269,7 @@
       {
         "manager": "pnpm",
         "command": "pnpm add -g <pkg>",
-        "note": "Needs PNPM_HOME set up (run `pnpm setup` once)."
+        "note": "Run `pnpm setup` once if pnpm says its global bin directory is not on your PATH."
       },
       {
         "manager": "yarn1",
@@ -302,7 +309,8 @@
       "only lockfile",
       "regenerate lockfile"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",

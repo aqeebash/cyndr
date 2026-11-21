@@ -1,0 +1,50 @@
+[
+  {
+    "id": "llama-install-unix",
+    "category": "llama-install",
+    "title": "Install llama.cpp (macOS / Linux)",
+    "description": "Official install script from the llama.cpp quick start.",
+    "tags": [
+      "llama.cpp",
+      "install",
+      "macos",
+      "linux"
+    ],
+    "aliases": [
+      "install llama",
+      "get llama.cpp"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama",
+        "command": "curl -LsSf https://llama.app/install.sh | sh",
+        "note": "Pipes a remote script to your shell. Read it first if you prefer."
+      }
+    ]
+  },
+  {
+    "id": "llama-install-windows",
+    "category": "llama-install",
+    "title": "Install llama.cpp (Windows)",
+    "description": "Official PowerShell install one-liner.",
+    "tags": [
+      "llama.cpp",
+      "install",
+      "windows"
+    ],
+    "aliases": [
+      "install llama windows"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama",
+        "command": "irm https://llama.app/install.ps1 | iex",
+        "note": "Runs a remote script in PowerShell."
+      }
+    ]
+  }
+]

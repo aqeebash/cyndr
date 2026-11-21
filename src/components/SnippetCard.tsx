@@ -1,6 +1,7 @@
 import { Pencil, Trash2 } from 'lucide-react';
 import { MY_COMMANDS_CATEGORY, type Snippet } from '../lib/snippets';
 import { Badge } from './Badge';
+import { CommandText } from './CommandText';
 import { CopyButton } from './CopyButton';
 
 interface SnippetCardProps {
@@ -51,7 +52,7 @@ export function SnippetCard({ snippet, onEdit, onDelete }: SnippetCardProps) {
 
       <div className="mt-4 flex items-start gap-2">
         <code className="min-w-0 flex-1 overflow-x-auto whitespace-pre-wrap break-words rounded-row bg-panel px-3 py-2 font-mono text-command text-ink">
-          {snippet.command}
+          <CommandText text={snippet.command} />
         </code>
         <CopyButton command={snippet.command} label={`Copy ${snippet.title} command`} />
       </div>

@@ -10,6 +10,7 @@ export const MY_COMMANDS_CATEGORY: Category = {
   description: 'Commands you added yourself.',
   icon: 'terminal',
   order: 1000,
+  pack: 'js',
 };
 
 export const snippetSchema = z

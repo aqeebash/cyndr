@@ -1,6 +1,8 @@
-import type { Category, Manager, Task, Variant } from '../data/types';
+import type { Category, Manager, Pack, PackOrdering, Task, Variant } from '../data/types';
 import { search, searchSnippets } from '../search';
 import { sortVariants } from '../search/ranking';
+import { orderingForTask, packIdForTask } from './packs';
+import type { VerifiedFilter } from './preferences';
 import { parseFavoriteKey } from './favorites';
 import { MY_COMMANDS_CATEGORY, type Snippet } from './snippets';
 
@@ -13,7 +15,10 @@ export interface Filters {
   managers: string[];
   /** null means all categories. */
   category: string | null;
-  verifiedOnly: boolean;
+  verifiedFilter: VerifiedFilter;
+  /** Active pack id; ignored when searchAllPacks is true. */
+  packId: string;
+  searchAllPacks: boolean;
 }
 
 export interface TaskView {
@@ -23,7 +28,10 @@ export interface TaskView {
   description: string;
   category: string;
   verified: boolean;
-  /** Already filtered by managers and sorted by typical speed. */
+  verifiedOn?: string;
+  packId: string;
+  ordering: PackOrdering;
+  /** Already filtered by managers and sorted by the active pack's ordering. */
   variants: Variant[];
   task?: Task;
   snippet?: Snippet;
@@ -33,6 +41,7 @@ export interface SelectorInput {
   filters: Filters;
   managers: Manager[];
   categories: Category[];
+  packs: Pack[];
   tasks: Task[];
   snippets: Snippet[];
   favorites: string[];
@@ -42,13 +51,19 @@ export interface SelectorInput {
 export interface SelectorResult {
   tasks: TaskView[];
   total: number;
+  /** Managers that actually have variants in the visible tasks (for the filter chips). */
+  availableManagers: Manager[];
   managerCounts: Record<string, number>;
   allManagersCount: number;
   categoryCounts: Record<string, number>;
   allCategoriesCount: number;
 }
 
-function toTaskView(task: Task): TaskView {
+function toTaskView(
+  task: Task,
+  categories: Category[],
+  packs: Pack[],
+): TaskView {
   return {
     id: task.id,
     kind: 'task',
@@ -56,6 +71,9 @@ function toTaskView(task: Task): TaskView {
     description: task.description,
     category: task.category,
     verified: task.verified,
+    verifiedOn: task.verifiedOn,
+    packId: packIdForTask(task, categories),
+    ordering: orderingForTask(task, categories, packs),
     variants: [...task.variants],
     task,
   };
@@ -69,6 +87,8 @@ function toSnippetView(snippet: Snippet): TaskView {
     description: snippet.note ?? '',
     category: MY_COMMANDS_CATEGORY.id,
     verified: true,
+    packId: '',
+    ordering: 'speed',
     variants: [],
     snippet,
   };
@@ -81,7 +101,7 @@ function effectiveManagers(selected: string[], managers: Manager[]): string[] {
 
 /** 1. Scope by view. */
 function scopeViews(input: SelectorInput): TaskView[] {
-  const builtIns = input.tasks.map(toTaskView);
+  const builtIns = input.tasks.map((task) => toTaskView(task, input.categories, input.packs));
   const userViews = input.snippets.map(toSnippetView);
 
   if (input.filters.view === 'mine') return userViews;
@@ -100,7 +120,7 @@ function scopeViews(input: SelectorInput): TaskView[] {
 
     if (parsed.kind === 'task') {
       seen.add(key);
-      views.push(toTaskView(task));
+      views.push(toTaskView(task, input.categories, input.packs));
       continue;
     }
 
@@ -108,19 +128,29 @@ function scopeViews(input: SelectorInput): TaskView[] {
     if (!variant) continue;
 
     seen.add(key);
-    views.push({ ...toTaskView(task), id: key, variants: [variant] });
+    views.push({ ...toTaskView(task, input.categories, input.packs), id: key, variants: [variant] });
   }
 
   return views;
 }
 
-/** 2. Verified only. User snippets are always kept. */
-function applyVerified(views: TaskView[], verifiedOnly: boolean): TaskView[] {
-  if (!verifiedOnly) return views;
-  return views.filter((view) => view.kind === 'snippet' || view.verified);
+/** 2. Verified filter. User snippets are always kept. */
+function applyVerified(views: TaskView[], filter: VerifiedFilter): TaskView[] {
+  if (filter === 'all') return views;
+
+  return views.filter(
+    (view) =>
+      view.kind === 'snippet' || (filter === 'verified' ? view.verified : !view.verified),
+  );
 }
 
-/** 3. Category. */
+/** 3. Pack. Searching all packs skips this step; user snippets stay available. */
+function applyPack(views: TaskView[], packId: string, searchAllPacks: boolean): TaskView[] {
+  if (searchAllPacks || !packId) return views;
+  return views.filter((view) => view.kind === 'snippet' || view.packId === packId);
+}
+
+/** 4. Category. */
 function applyCategory(views: TaskView[], category: string | null): TaskView[] {
   if (!category) return views;
   return views.filter((view) => view.category === category);
@@ -144,7 +174,7 @@ function orderByCategory(views: TaskView[], categories: Category[]): TaskView[] 
     .map(({ view }) => view);
 }
 
-/** 4. Search (MiniSearch ranks); snippets keep their own relevance order. */
+/** 5. Search (MiniSearch ranks); snippets keep their own relevance order. */
 function applySearch(
   views: TaskView[],
   query: string,
@@ -191,7 +221,7 @@ function applySearch(
     .map(({ view }) => view);
 }
 
-/** 5. Managers: keep only selected variants and drop tasks with none left. */
+/** 6. Managers: keep only selected variants and drop tasks with none left. */
 function applyManagers(views: TaskView[], selected: string[]): TaskView[] {
   if (selected.length === 0) return views;
 
@@ -210,34 +240,46 @@ function sortAllVariants(
 ): TaskView[] {
   return views.map((view) => ({
     ...view,
-    variants: sortVariants(view.variants, managers, preferredManagers),
+    variants: sortVariants(view.variants, managers, preferredManagers, view.ordering),
   }));
+}
+
+function managerCountsFor(views: TaskView[]): Record<string, number> {
+  const counts: Record<string, number> = {};
+
+  for (const view of views) {
+    if (view.kind !== 'task') continue;
+    for (const id of new Set(view.variants.map((variant) => variant.manager))) {
+      counts[id] = (counts[id] ?? 0) + 1;
+    }
+  }
+
+  return counts;
 }
 
 /**
  * Single source of truth for results and every count shown in the UI.
- * The pipeline is: view -> verifiedOnly -> category -> search -> managers.
+ * Pipeline: view -> verified -> pack -> category -> search -> managers.
  */
 export function selectTasks(input: SelectorInput): SelectorResult {
-  const selectedManagers = effectiveManagers(
-    input.filters.managers,
-    input.managers,
-  );
   const scoped = scopeViews(input);
-  const verified = applyVerified(scoped, input.filters.verifiedOnly);
-  const withCategory = applyCategory(verified, input.filters.category);
+  const verified = applyVerified(scoped, input.filters.verifiedFilter);
+  const packed = applyPack(verified, input.filters.packId, input.filters.searchAllPacks);
+  const searchedWithoutCategory = applySearch(packed, input.filters.query, input.categories);
+  const withCategory = applyCategory(packed, input.filters.category);
   const searched = applySearch(withCategory, input.filters.query, input.categories);
+
+  const allManagers = input.managers;
+  const selectedManagers = effectiveManagers(input.filters.managers, allManagers);
+  const availableManagers = [
+    ...new Set(searched.flatMap((view) => view.variants.map((variant) => variant.manager))),
+  ].flatMap((id) => {
+    const manager = allManagers.find((candidate) => candidate.id === id);
+    return manager ? [manager] : [];
+  });
+  const managerCounts = managerCountsFor(searched);
+
   // Category counts must ignore the category filter itself.
-  const searchedWithoutCategory = applySearch(verified, input.filters.query, input.categories);
-
-  const managerCounts: Record<string, number> = {};
-  for (const manager of input.managers) {
-    managerCounts[manager.id] = searched.filter(
-      (view) =>
-        view.kind === 'task' && view.variants.some((variant) => variant.manager === manager.id),
-    ).length;
-  }
-
   const categoryBase = applyManagers(searchedWithoutCategory, selectedManagers);
   const categoryCounts: Record<string, number> = {};
   for (const category of input.categories) {
@@ -248,13 +290,14 @@ export function selectTasks(input: SelectorInput): SelectorResult {
 
   const tasks = sortAllVariants(
     applyManagers(searched, selectedManagers),
-    input.managers,
+    allManagers,
     input.preferredManagers ?? [],
   );
 
   return {
     tasks,
     total: tasks.length,
+    availableManagers,
     managerCounts,
     allManagersCount: searched.length,
     categoryCounts,

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { categories } from '../data';
-import type { Manager, Task, Variant } from '../data/types';
+import type { Manager, PackOrdering, Task, Variant } from '../data/types';
 import { categoryIconElement } from '../lib/categoryIcons';
 import { commandFavoriteKey } from '../lib/favorites';
 import { sortVariants } from '../search/ranking';
@@ -12,6 +12,7 @@ interface TaskCardProps {
   task: Task;
   managers: Manager[];
   preferredManagers?: string[];
+  ordering?: PackOrdering;
   isFavorite?: boolean;
   onToggleFavorite?: (id: string) => void;
   favoriteCommands?: string[];
@@ -27,6 +28,7 @@ export function TaskCard({
   task,
   managers,
   preferredManagers = NO_PREFERRED_MANAGERS,
+  ordering = 'speed',
   isFavorite = false,
   onToggleFavorite,
   favoriteCommands = NO_FAVORITES,
@@ -38,8 +40,10 @@ export function TaskCard({
     [managers],
   );
   const variants = useMemo(
-    () => selectedVariants ?? sortVariants(task.variants, managers, preferredManagers),
-    [selectedVariants, task.variants, managers, preferredManagers],
+    () =>
+      selectedVariants ??
+      sortVariants(task.variants, managers, preferredManagers, ordering),
+    [selectedVariants, task.variants, managers, preferredManagers, ordering],
   );
   const category = categories.find((candidate) => candidate.id === task.category);
 
@@ -50,11 +54,19 @@ export function TaskCard({
     >
       <div className="flex min-h-9 items-start justify-between gap-3">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-panel px-2.5 py-1 text-section-label font-medium text-ink-2">
-          {categoryIconElement(category?.icon ?? '', 14)}
+          {categoryIconElement(category?.icon, 14)}
           {category?.name ?? task.category}
         </span>
         <div className="flex shrink-0 items-center gap-2">
-          {!task.verified && <Badge tone="dashed">Unverified</Badge>}
+          {task.verified ? (
+            <Badge tone="accent" title={task.verifiedOn ? `Verified on ${task.verifiedOn}` : 'Verified'}>
+              Verified
+            </Badge>
+          ) : (
+            <Badge tone="dashed" title="unverified — check the official docs">
+              unverified — check the official docs
+            </Badge>
+          )}
           {onToggleFavorite && (
             <FavoriteButton
               active={isFavorite}
@@ -80,7 +92,7 @@ export function TaskCard({
               key={`${variant.manager}-${index}`}
               variant={variant}
               manager={managerById.get(variant.manager)}
-              isFastest={index === 0}
+              isFastest={ordering === 'speed' && index === 0}
               favoriteKey={onToggleCommandFavorite ? key : undefined}
               isFavorite={favoriteCommands.includes(key)}
               onToggleFavorite={onToggleCommandFavorite}

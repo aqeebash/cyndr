@@ -1,4 +1,15 @@
-export type ManagerKind = 'package-manager' | 'runtime' | 'version-manager';
+/** Free-form label from managers.json (package-manager, runtime, version-manager, ...). */
+export type ManagerKind = string;
+
+export type PackOrdering = 'speed' | 'listed';
+
+export interface Pack {
+  id: string;
+  name: string;
+  description: string;
+  ordering: PackOrdering;
+  default?: boolean;
+}
 
 export interface Manager {
   id: string;
@@ -7,6 +18,7 @@ export interface Manager {
   runner: string | null;
   speedRank: number;
   website: string;
+  packs: string[];
 }
 
 export interface Category {
@@ -15,6 +27,7 @@ export interface Category {
   description: string;
   icon: string;
   order: number;
+  pack: string;
 }
 
 export interface Variant {
@@ -34,5 +47,7 @@ export interface Task {
   tags: string[];
   aliases: string[];
   verified: boolean;
+  /** ISO date the task was last checked against official docs. */
+  verifiedOn?: string;
   variants: Variant[];
 }

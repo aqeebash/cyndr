@@ -19,7 +19,8 @@
       "run without installing",
       "one-off command"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -29,7 +30,7 @@
       {
         "manager": "pnpm",
         "command": "pnpm dlx <pkg>",
-        "note": "Downloads to a temporary location and runs it."
+        "note": "pnpm 12 also ships `pnx` as a short form."
       },
       {
         "manager": "yarn1",
@@ -72,7 +73,8 @@
       "local bin",
       "npx local"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -118,7 +120,8 @@
       "run older version",
       "run @latest"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -155,7 +158,8 @@
       "dlx --package",
       "bin name differs"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",

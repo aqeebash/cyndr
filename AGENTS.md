@@ -48,7 +48,7 @@ src-tauri/             # added in the desktop step
 
 ## Hard rules
 
-1. **Never invent commands or flags.** Command content only changes when the user asks, and only from information the user provides or you can cite from official docs. If unsure about a variant, leave it out rather than guess. New or changed entries start with `"verified": false`.
+1. **Never invent commands.** New or changed entries are `verified:false` until checked against official docs; then set `verified:true` and `verifiedOn`.
 2. **Data is separate from code.** Components must never contain hardcoded commands. Everything comes from `data/` through the loader.
 3. **Offline-first.** No runtime network requests, no CDN links, no remote fonts, no analytics, no telemetry. Data is bundled at build time (JSON imports).
 4. **Speed ordering is "typical", not measured.** Sort variants by `variant.speedRank ?? manager.speedRank` ascending (lower = typically faster). Always show a small "typical speed" label and the disclaimer from `PRD.md`. Never present it as a benchmark result.

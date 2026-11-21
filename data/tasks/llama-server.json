@@ -1,0 +1,421 @@
+[
+  {
+    "id": "llama-serve-hf",
+    "category": "llama-server",
+    "title": "Serve a model from Hugging Face",
+    "description": "Start an OpenAI-compatible server for a Hugging Face model.",
+    "tags": [
+      "llama.cpp",
+      "server",
+      "hf",
+      "api"
+    ],
+    "aliases": [
+      "llama serve",
+      "openai compatible server"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama",
+        "command": "llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF",
+        "note": "Example from the README quick start."
+      },
+      {
+        "manager": "llama-server",
+        "command": "llama-server -hf <user>/<model>[:quant]"
+      }
+    ]
+  },
+  {
+    "id": "llama-server-model",
+    "category": "llama-server",
+    "title": "Serve a local model",
+    "description": "Start the HTTP server for a GGUF file.",
+    "tags": [
+      "llama.cpp",
+      "server",
+      "serve"
+    ],
+    "aliases": [
+      "run server"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-server",
+        "command": "llama-server -m <model.gguf>"
+      }
+    ]
+  },
+  {
+    "id": "llama-server-host-port",
+    "category": "llama-server",
+    "title": "Choose host and port",
+    "description": "Host defaults to 127.0.0.1.",
+    "tags": [
+      "llama.cpp",
+      "server",
+      "host",
+      "port"
+    ],
+    "aliases": [
+      "expose",
+      "lan"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-server",
+        "command": "llama-server -m <model.gguf> --host 0.0.0.0 --port 8080",
+        "note": "Use 0.0.0.0 only if you want other machines to reach it, and set an API key."
+      }
+    ]
+  },
+  {
+    "id": "llama-server-api-key",
+    "category": "llama-server",
+    "title": "Require an API key",
+    "description": "Protect the server with a key.",
+    "tags": [
+      "llama.cpp",
+      "server",
+      "auth",
+      "api key"
+    ],
+    "aliases": [
+      "security"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-server",
+        "command": "llama-server -m <model.gguf> --api-key <key>",
+        "note": "`--api-key-file <file>` reads keys from a file."
+      }
+    ]
+  },
+  {
+    "id": "llama-server-ctx",
+    "category": "llama-server",
+    "title": "Set context size",
+    "description": "Context size in tokens.",
+    "tags": [
+      "llama.cpp",
+      "server",
+      "context"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-server",
+        "command": "llama-server -m <model.gguf> -c <tokens>"
+      }
+    ]
+  },
+  {
+    "id": "llama-server-gpu-layers",
+    "category": "llama-server",
+    "title": "Offload layers to the GPU",
+    "description": "Accepts a number, auto or all.",
+    "tags": [
+      "llama.cpp",
+      "server",
+      "gpu"
+    ],
+    "aliases": [
+      "-ngl"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-server",
+        "command": "llama-server -m <model.gguf> -ngl all"
+      }
+    ]
+  },
+  {
+    "id": "llama-server-parallel",
+    "category": "llama-server",
+    "title": "Serve parallel requests",
+    "description": "Number of parallel slots; -1 is automatic.",
+    "tags": [
+      "llama.cpp",
+      "server",
+      "parallel",
+      "slots"
+    ],
+    "aliases": [
+      "-np"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-server",
+        "command": "llama-server -m <model.gguf> -np <slots>"
+      }
+    ]
+  },
+  {
+    "id": "llama-server-embeddings",
+    "category": "llama-server",
+    "title": "Run as an embeddings server",
+    "description": "Enable the embeddings endpoint.",
+    "tags": [
+      "llama.cpp",
+      "server",
+      "embeddings"
+    ],
+    "aliases": [
+      "--embeddings"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-server",
+        "command": "llama-server -m <embedding-model.gguf> --embedding"
+      }
+    ]
+  },
+  {
+    "id": "llama-server-rerank",
+    "category": "llama-server",
+    "title": "Run as a reranking server",
+    "description": "Enable reranking.",
+    "tags": [
+      "llama.cpp",
+      "server",
+      "rerank"
+    ],
+    "aliases": [
+      "--rerank"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-server",
+        "command": "llama-server -m <reranker-model.gguf> --reranking"
+      }
+    ]
+  },
+  {
+    "id": "llama-server-metrics",
+    "category": "llama-server",
+    "title": "Expose metrics",
+    "description": "Turn on the metrics endpoint.",
+    "tags": [
+      "llama.cpp",
+      "server",
+      "metrics",
+      "prometheus"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-server",
+        "command": "llama-server -m <model.gguf> --metrics"
+      }
+    ]
+  },
+  {
+    "id": "llama-server-no-webui",
+    "category": "llama-server",
+    "title": "Disable the web UI",
+    "description": "API only.",
+    "tags": [
+      "llama.cpp",
+      "server",
+      "webui"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-server",
+        "command": "llama-server -m <model.gguf> --no-webui"
+      }
+    ]
+  },
+  {
+    "id": "llama-server-multimodal",
+    "category": "llama-server",
+    "title": "Serve a vision model",
+    "description": "Add the multimodal projector.",
+    "tags": [
+      "llama.cpp",
+      "server",
+      "multimodal",
+      "vision"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-server",
+        "command": "llama-server -m <model.gguf> --mmproj <mmproj.gguf>"
+      }
+    ]
+  },
+  {
+    "id": "llama-server-router",
+    "category": "llama-server",
+    "title": "Serve many models (router mode)",
+    "description": "Point the server at a directory of models.",
+    "tags": [
+      "llama.cpp",
+      "server",
+      "router",
+      "multi model"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-server",
+        "command": "llama-server --models-dir <dir>",
+        "note": "`--models-preset <file>` uses a preset file instead."
+      }
+    ]
+  },
+  {
+    "id": "llama-server-jinja",
+    "category": "llama-server",
+    "title": "Use Jinja chat templates",
+    "description": "Apply the model's Jinja template.",
+    "tags": [
+      "llama.cpp",
+      "server",
+      "template"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-server",
+        "command": "llama-server -m <model.gguf> --jinja"
+      }
+    ]
+  },
+  {
+    "id": "llama-server-flash-attn",
+    "category": "llama-server",
+    "title": "Control flash attention",
+    "description": "Values: on, off, auto.",
+    "tags": [
+      "llama.cpp",
+      "server",
+      "flash attention"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-server",
+        "command": "llama-server -m <model.gguf> -fa on"
+      }
+    ]
+  },
+  {
+    "id": "llama-server-cache-type",
+    "category": "llama-server",
+    "title": "Quantize the KV cache",
+    "description": "Set K and V cache data types to save memory.",
+    "tags": [
+      "llama.cpp",
+      "server",
+      "kv cache"
+    ],
+    "aliases": [
+      "-ctk",
+      "-ctv"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-server",
+        "command": "llama-server -m <model.gguf> -ctk <type> -ctv <type>"
+      }
+    ]
+  },
+  {
+    "id": "llama-server-health",
+    "category": "llama-server",
+    "title": "Check server health",
+    "description": "Returns 503 while loading, 200 when ready. Public endpoint.",
+    "tags": [
+      "llama.cpp",
+      "server",
+      "health"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-server",
+        "command": "curl http://localhost:<port>/health"
+      }
+    ]
+  },
+  {
+    "id": "llama-server-props",
+    "category": "llama-server",
+    "title": "Read server properties",
+    "description": "Server and model properties.",
+    "tags": [
+      "llama.cpp",
+      "server",
+      "props"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-server",
+        "command": "curl http://localhost:<port>/props"
+      }
+    ]
+  },
+  {
+    "id": "llama-server-chat",
+    "category": "llama-server",
+    "title": "Call the chat completions API",
+    "description": "OpenAI-compatible endpoint.",
+    "tags": [
+      "llama.cpp",
+      "server",
+      "chat",
+      "api",
+      "openai"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-server",
+        "command": "curl http://localhost:<port>/v1/chat/completions -H \"Content-Type: application/json\" -d '{\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
+        "note": "Add -H \"Authorization: Bearer <key>\" if you set --api-key."
+      }
+    ]
+  }
+]

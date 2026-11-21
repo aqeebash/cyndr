@@ -19,6 +19,7 @@ interface AppShellProps {
   search: ReactNode;
   actions: ReactNode;
   filters: ReactNode;
+  sidebarTop?: ReactNode;
   viewSwitcher?: ReactNode;
   panelCount?: number;
   panelOpenRequest?: number;
@@ -40,6 +41,7 @@ export function AppShell({
   search,
   actions,
   filters,
+  sidebarTop,
   viewSwitcher,
   panelCount = 0,
   panelOpenRequest = 0,
@@ -59,6 +61,7 @@ export function AppShell({
       allCount={allCount}
       selectedCategory={selectedCategory}
       onSelect={onSelectCategory}
+      header={sidebarTop}
     />
   );
 

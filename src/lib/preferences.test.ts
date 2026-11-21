@@ -11,10 +11,12 @@ import { isFavoriteList, taskFavoriteKey, commandFavoriteKey, parseFavoriteKey }
 describe('preferences', () => {
   it('accepts new preferences and fills missing fields with defaults', () => {
     expect(isPreferences(DEFAULT_PREFERENCES)).toBe(true);
-    expect(isPreferences({ view: 'list', verifiedOnly: true })).toBe(false);
+    expect(isPreferences({ view: 'list', verifiedFilter: 'verified' })).toBe(false);
     expect(preferencesSchema.parse({ view: 'list' })).toEqual({
       view: 'list',
-      verifiedOnly: false,
+      verifiedFilter: 'all',
+      packId: 'js',
+      searchAllPacks: false,
       preferredManagers: [],
     });
   });
@@ -32,6 +34,19 @@ describe('preferences', () => {
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(old));
     expect(readNormalizedPreferences()).toEqual(DEFAULT_PREFERENCES);
+    localStorage.clear();
+  });
+
+  it('migrates the old verifiedOnly switch to the three-state filter', () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ view: 'cards', verifiedOnly: true, preferredManagers: [] }),
+    );
+
+    expect(readNormalizedPreferences()).toEqual({
+      ...DEFAULT_PREFERENCES,
+      verifiedFilter: 'verified',
+    });
     localStorage.clear();
   });
 });

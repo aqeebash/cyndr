@@ -1,4 +1,4 @@
-import type { Category, Manager, Task } from './types';
+import type { Category, Manager, Pack, Task } from './types';
 
 /** Cross-file rules that Zod cannot check from a single JSON file. Each returns readable errors. */
 export function findDuplicateTaskIds(tasks: Task[]): string[] {
@@ -41,15 +41,66 @@ export function findEmptyCommands(tasks: Task[]): string[] {
   );
 }
 
+export function findInvalidVerifiedDates(tasks: Task[]): string[] {
+  const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+
+  return tasks.flatMap((task) => {
+    const errors: string[] = [];
+    if (task.verified && !task.verifiedOn) {
+      errors.push(`Task "${task.id}" is verified but has no verifiedOn date`);
+    }
+    if (task.verifiedOn && !isoDate.test(task.verifiedOn)) {
+      errors.push(`Task "${task.id}" has an invalid verifiedOn date "${task.verifiedOn}"`);
+    }
+    if (!task.verified && task.verifiedOn) {
+      errors.push(`Task "${task.id}" is unverified but has a verifiedOn date`);
+    }
+    return errors;
+  });
+}
+
+export function findInvalidPackReferences(
+  categories: Category[],
+  managers: Manager[],
+  packs: Pack[],
+): string[] {
+  const packIds = new Set(packs.map((pack) => pack.id));
+  const errors: string[] = [];
+
+  if (packIds.size !== packs.length) errors.push('Duplicate pack id in data/packs.json');
+  if (packs.filter((pack) => pack.default).length > 1) {
+    errors.push('More than one pack is marked as default');
+  }
+
+  for (const category of categories) {
+    if (!packIds.has(category.pack)) {
+      errors.push(`Category "${category.id}" references unknown pack "${category.pack}"`);
+    }
+  }
+
+  for (const manager of managers) {
+    for (const packId of manager.packs) {
+      if (!packIds.has(packId)) {
+        errors.push(`Manager "${manager.id}" references unknown pack "${packId}"`);
+      }
+    }
+  }
+
+  return errors;
+}
+
 export function validateDataset(
   managers: Manager[],
   categories: Category[],
   tasks: Task[],
+  packs: Pack[] = [],
 ): string[] {
   return [
     ...findDuplicateTaskIds(tasks),
     ...findUnknownTaskCategories(tasks, categories),
     ...findUnknownVariantManagers(tasks, managers),
     ...findEmptyCommands(tasks),
+    ...findInvalidVerifiedDates(tasks),
+    ...findInvalidPackReferences(categories, managers, packs),
   ];
 }

@@ -10,6 +10,7 @@ const managers: Manager[] = [
     runner: 'bunx',
     speedRank: 1,
     website: 'https://bun.sh',
+    packs: ['js'],
   },
   {
     id: 'pnpm',
@@ -18,6 +19,7 @@ const managers: Manager[] = [
     runner: 'pnpm dlx',
     speedRank: 2,
     website: 'https://pnpm.io',
+    packs: ['js'],
   },
   {
     id: 'npm',
@@ -26,6 +28,7 @@ const managers: Manager[] = [
     runner: 'npx',
     speedRank: 4,
     website: 'https://docs.npmjs.com',
+    packs: ['js'],
   },
 ];
 
@@ -90,10 +93,27 @@ describe('sortVariants', () => {
     ]);
   });
 
+  it('keeps the data-file order for packs with listed ordering', () => {
+    expect(sortVariants(variants, managers, [], 'listed').map((variant) => variant.manager)).toEqual([
+      'npm',
+      'pnpm',
+      'bun',
+    ]);
+  });
+
+  it('ignores preferred managers when the pack uses listed ordering', () => {
+    expect(sortVariants(variants, managers, ['bun'], 'listed').map((variant) => variant.manager)).toEqual([
+      'npm',
+      'pnpm',
+      'bun',
+    ]);
+  });
+
   it('does not mutate the input array', () => {
     const original = [...variants];
 
     sortVariants(variants, managers);
+    sortVariants(variants, managers, [], 'listed');
 
     expect(variants).toEqual(original);
   });

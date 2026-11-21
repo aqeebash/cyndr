@@ -1,0 +1,566 @@
+[
+  {
+    "id": "llama-run-hf",
+    "category": "llama-run",
+    "title": "Chat with a model from Hugging Face",
+    "description": "Download a GGUF from Hugging Face and chat in the terminal.",
+    "tags": [
+      "llama.cpp",
+      "run",
+      "hf",
+      "download",
+      "chat"
+    ],
+    "aliases": [
+      "llama run model",
+      "-hf",
+      "hugging face"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama",
+        "command": "llama cli -hf ggml-org/Qwen3.5-0.8B-GGUF",
+        "note": "Example from the README quick start."
+      },
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -hf <user>/<model>[:quant]",
+        "note": "Quant defaults to Q4_K_M."
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-model",
+    "category": "llama-run",
+    "title": "Run a local GGUF model",
+    "description": "Chat with a model file on disk.",
+    "tags": [
+      "llama.cpp",
+      "model",
+      "gguf"
+    ],
+    "aliases": [
+      "-m",
+      "run gguf"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf>"
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-prompt",
+    "category": "llama-run",
+    "title": "Give a prompt",
+    "description": "Pass the prompt on the command line.",
+    "tags": [
+      "llama.cpp",
+      "prompt"
+    ],
+    "aliases": [
+      "-p"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> -p \"<prompt>\""
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-prompt-file",
+    "category": "llama-run",
+    "title": "Read the prompt from a file",
+    "description": "Use a text file as the prompt.",
+    "tags": [
+      "llama.cpp",
+      "prompt",
+      "file"
+    ],
+    "aliases": [
+      "-f"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> -f <prompt.txt>"
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-system",
+    "category": "llama-run",
+    "title": "Set a system prompt",
+    "description": "Provide the system message.",
+    "tags": [
+      "llama.cpp",
+      "system prompt"
+    ],
+    "aliases": [
+      "-sys"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> -sys \"<system prompt>\""
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-single-turn",
+    "category": "llama-run",
+    "title": "Single-turn run",
+    "description": "Answer one prompt and exit.",
+    "tags": [
+      "llama.cpp",
+      "single turn"
+    ],
+    "aliases": [
+      "-st",
+      "one shot"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> -p \"<prompt>\" -st"
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-ctx",
+    "category": "llama-run",
+    "title": "Set the context size",
+    "description": "Context window in tokens; 0 means use the model's value.",
+    "tags": [
+      "llama.cpp",
+      "context"
+    ],
+    "aliases": [
+      "-c",
+      "ctx-size"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> -c <tokens>"
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-predict",
+    "category": "llama-run",
+    "title": "Limit generated tokens",
+    "description": "Max tokens to generate; -1 means no limit.",
+    "tags": [
+      "llama.cpp",
+      "tokens"
+    ],
+    "aliases": [
+      "-n",
+      "n-predict"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> -n <tokens>"
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-gpu-layers",
+    "category": "llama-run",
+    "title": "Offload layers to the GPU",
+    "description": "Number of layers to keep on the GPU.",
+    "tags": [
+      "llama.cpp",
+      "gpu",
+      "offload"
+    ],
+    "aliases": [
+      "-ngl"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> -ngl <layers>"
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-threads",
+    "category": "llama-run",
+    "title": "Set CPU threads",
+    "description": "Threads for generation; -1 picks automatically.",
+    "tags": [
+      "llama.cpp",
+      "threads",
+      "cpu"
+    ],
+    "aliases": [
+      "-t"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> -t <threads>"
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-batch",
+    "category": "llama-run",
+    "title": "Set the batch size",
+    "description": "Logical batch size, default 2048.",
+    "tags": [
+      "llama.cpp",
+      "batch"
+    ],
+    "aliases": [
+      "-b"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> -b <size>"
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-temp",
+    "category": "llama-run",
+    "title": "Set the temperature",
+    "description": "Sampling temperature, default 0.80.",
+    "tags": [
+      "llama.cpp",
+      "sampling",
+      "temperature"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> --temp <value>"
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-top-k",
+    "category": "llama-run",
+    "title": "Set top-k",
+    "description": "Top-k sampling, default 40.",
+    "tags": [
+      "llama.cpp",
+      "sampling",
+      "top-k"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> --top-k <n>"
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-top-p",
+    "category": "llama-run",
+    "title": "Set top-p",
+    "description": "Top-p sampling, default 0.95.",
+    "tags": [
+      "llama.cpp",
+      "sampling",
+      "top-p"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> --top-p <value>"
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-min-p",
+    "category": "llama-run",
+    "title": "Set min-p",
+    "description": "Min-p sampling, default 0.05.",
+    "tags": [
+      "llama.cpp",
+      "sampling",
+      "min-p"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> --min-p <value>"
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-repeat-penalty",
+    "category": "llama-run",
+    "title": "Set the repeat penalty",
+    "description": "Penalize repetition, default 1.00 (off).",
+    "tags": [
+      "llama.cpp",
+      "sampling",
+      "repeat"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> --repeat-penalty <value>"
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-seed",
+    "category": "llama-run",
+    "title": "Set the random seed",
+    "description": "Use a fixed seed for repeatable output; -1 is random.",
+    "tags": [
+      "llama.cpp",
+      "seed"
+    ],
+    "aliases": [
+      "--seed"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> -s <seed>"
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-jinja",
+    "category": "llama-run",
+    "title": "Use the model's Jinja chat template",
+    "description": "Jinja templating is enabled by default.",
+    "tags": [
+      "llama.cpp",
+      "template",
+      "jinja"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> --jinja"
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-chat-template",
+    "category": "llama-run",
+    "title": "Override the chat template",
+    "description": "Use a named or custom chat template.",
+    "tags": [
+      "llama.cpp",
+      "template",
+      "chat"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> --chat-template <name>"
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-flash-attn",
+    "category": "llama-run",
+    "title": "Control flash attention",
+    "description": "Values: on, off, auto.",
+    "tags": [
+      "llama.cpp",
+      "flash attention"
+    ],
+    "aliases": [
+      "-fa"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> -fa on"
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-multimodal",
+    "category": "llama-run",
+    "title": "Run a vision model on an image",
+    "description": "Needs a multimodal projector file.",
+    "tags": [
+      "llama.cpp",
+      "multimodal",
+      "vision",
+      "image"
+    ],
+    "aliases": [
+      "mmproj"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> --mmproj <mmproj.gguf> --image <image.png>",
+        "note": "Also `--audio` and `--video`."
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-grammar",
+    "category": "llama-run",
+    "title": "Constrain output with a grammar",
+    "description": "Force output to match a GBNF grammar.",
+    "tags": [
+      "llama.cpp",
+      "grammar"
+    ],
+    "aliases": [
+      "gbnf"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> --grammar-file <file.gbnf>"
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-json-schema",
+    "category": "llama-run",
+    "title": "Constrain output to a JSON schema",
+    "description": "Force valid JSON of a given shape.",
+    "tags": [
+      "llama.cpp",
+      "json",
+      "schema"
+    ],
+    "aliases": [
+      "--json-schema"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> -j '<json-schema>'"
+      }
+    ]
+  },
+  {
+    "id": "llama-cli-quiet",
+    "category": "llama-run",
+    "title": "Reduce log noise",
+    "description": "Disable logging output.",
+    "tags": [
+      "llama.cpp",
+      "logging"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-cli",
+        "command": "llama-cli -m <model.gguf> --log-disable"
+      }
+    ]
+  },
+  {
+    "id": "llama-completion-basic",
+    "category": "llama-run",
+    "title": "Raw text completion",
+    "description": "Continue a prompt without chat mode.",
+    "tags": [
+      "llama.cpp",
+      "completion"
+    ],
+    "aliases": [
+      "no-cnv",
+      "raw completion"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-completion",
+        "command": "llama-completion -m <model.gguf> -no-cnv -p \"<prompt>\"",
+        "note": "llama-completion is the non-chat tool; llama-cli is the chat tool."
+      }
+    ]
+  },
+  {
+    "id": "llama-completion-stop",
+    "category": "llama-run",
+    "title": "Stop on a reverse prompt",
+    "description": "Stop generating when a string appears.",
+    "tags": [
+      "llama.cpp",
+      "completion",
+      "stop"
+    ],
+    "aliases": [
+      "-r",
+      "reverse prompt"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "llama-completion",
+        "command": "llama-completion -m <model.gguf> -no-cnv -p \"<prompt>\" -r \"<stop string>\""
+      }
+    ]
+  }
+]

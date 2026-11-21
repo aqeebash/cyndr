@@ -21,7 +21,12 @@ function snippet(id: string, title: string): Snippet {
 
 describe('backup validation', () => {
   it('round-trips all user data with a version field', () => {
-    const preferences = { ...DEFAULT_PREFERENCES, view: 'list' as const, verifiedOnly: true };
+    const preferences = {
+      ...DEFAULT_PREFERENCES,
+      view: 'list' as const,
+      verifiedFilter: 'verified' as const,
+      packId: 'node',
+    };
     const favorites = ['task:install-frozen', 'cmd:install-frozen:npm'];
     const snippets = [snippet('a', 'My first command')];
     const backup = createBackup(preferences, favorites, snippets);
@@ -69,7 +74,12 @@ describe('mergeBackup', () => {
       snippets: [localSnippet],
     };
     const incoming = createBackup(
-      { ...DEFAULT_PREFERENCES, view: 'list', verifiedOnly: true, preferredManagers: ['pnpm'] },
+      {
+        ...DEFAULT_PREFERENCES,
+        view: 'list',
+        verifiedFilter: 'verified',
+        preferredManagers: ['pnpm'],
+      },
       ['task:install-frozen', 'cmd:install-frozen:npm'],
       [{ ...localSnippet, title: 'Imported command' }, snippet('b', 'New command')],
     );

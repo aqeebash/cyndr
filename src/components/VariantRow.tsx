@@ -1,6 +1,7 @@
 import { AlertTriangle, Zap } from 'lucide-react';
 import type { Manager, Variant } from '../data/types';
 import { Badge } from './Badge';
+import { CommandText } from './CommandText';
 import { CopyButton } from './CopyButton';
 import { FavoriteButton } from './FavoriteButton';
 import { ManagerMonogram } from './ManagerMonogram';
@@ -61,7 +62,7 @@ export function VariantRow({
 
       <div className="flex min-w-0 items-center gap-2">
         <code className="min-w-0 flex-1 whitespace-pre-wrap break-words rounded-xl border border-line bg-bg px-3 py-2.5 font-mono text-command text-ink">
-          {variant.command}
+          <CommandText text={variant.command} />
         </code>
         <CopyButton
           command={variant.command}
@@ -73,16 +74,15 @@ export function VariantRow({
 
       {variant.note && <p className="text-body leading-relaxed text-ink-2">{variant.note}</p>}
 
-      {(variant.minVersion || variant.caveat) && (
-        <div className="flex flex-wrap items-start gap-2">
-          {variant.minVersion && <Badge tone="neutral">v{variant.minVersion}+</Badge>}
-          {variant.caveat && (
-            <Badge tone="warn" className="max-w-full whitespace-normal text-left">
-              <AlertTriangle size={12} strokeWidth={2} aria-hidden="true" />
-              {variant.caveat}
-            </Badge>
-          )}
-        </div>
+      {variant.minVersion && (
+        <p className="text-body font-medium text-ink-2">Requires ≥ {variant.minVersion}</p>
+      )}
+
+      {variant.caveat && (
+        <p className="flex items-start gap-1.5 text-body leading-relaxed text-warn">
+          <AlertTriangle size={14} strokeWidth={2} aria-hidden="true" className="mt-0.5 shrink-0" />
+          <span>{variant.caveat}</span>
+        </p>
       )}
     </div>
   );

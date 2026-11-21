@@ -1,7 +1,9 @@
 import { ChevronRight } from 'lucide-react';
 import { useId, useMemo, useRef, useState, type MouseEvent, type KeyboardEvent } from 'react';
-import type { Manager, Task, Variant } from '../data/types';
+import type { Manager, PackOrdering, Task, Variant } from '../data/types';
 import { sortVariants } from '../search/ranking';
+import { Badge } from './Badge';
+import { CommandText } from './CommandText';
 import { CopyButton } from './CopyButton';
 import { FavoriteButton } from './FavoriteButton';
 import { VariantRow } from './VariantRow';
@@ -10,6 +12,7 @@ interface TaskListRowProps {
   task: Task;
   managers: Manager[];
   preferredManagers?: string[];
+  ordering?: PackOrdering;
   variants?: Variant[];
   isFavorite?: boolean;
   onToggleFavorite?: (id: string) => void;
@@ -21,6 +24,7 @@ export function TaskListRow({
   task,
   managers,
   preferredManagers = NO_PREFERRED_MANAGERS,
+  ordering = 'speed',
   variants: selectedVariants,
   isFavorite = false,
   onToggleFavorite,
@@ -29,8 +33,8 @@ export function TaskListRow({
   const rowRef = useRef<HTMLElement>(null);
   const detailsId = useId();
   const variants = useMemo(
-    () => selectedVariants ?? sortVariants(task.variants, managers, preferredManagers),
-    [selectedVariants, task.variants, managers, preferredManagers],
+    () => selectedVariants ?? sortVariants(task.variants, managers, preferredManagers, ordering),
+    [selectedVariants, task.variants, managers, preferredManagers, ordering],
   );
   const managerById = useMemo(
     () => new Map(managers.map((manager) => [manager.id, manager])),
@@ -89,14 +93,28 @@ export function TaskListRow({
         </button>
 
         <div className="min-w-0 flex-1">
-          <h2 className="truncate text-body font-semibold text-ink">{task.title}</h2>
+          <div className="flex items-center gap-2">
+            <h2 className="truncate text-body font-semibold text-ink">{task.title}</h2>
+            {task.verified ? (
+              <Badge
+                tone="accent"
+                title={task.verifiedOn ? `Verified on ${task.verifiedOn}` : 'Verified'}
+              >
+                Verified
+              </Badge>
+            ) : (
+              <Badge tone="dashed" title="unverified — check the official docs">
+                unverified
+              </Badge>
+            )}
+          </div>
           <p className="truncate text-section-label text-ink-2">{task.description}</p>
         </div>
 
         {fastest && (
           <>
             <code className="hidden max-w-[38%] truncate font-mono text-command text-ink panel:block">
-              {fastest.command}
+              <CommandText text={fastest.command} />
             </code>
             <CopyButton
               command={fastest.command}
@@ -124,7 +142,7 @@ export function TaskListRow({
               key={`${variant.manager}-${index}`}
               variant={variant}
               manager={managerById.get(variant.manager)}
-              isFastest={index === 0}
+              isFastest={ordering === 'speed' && index === 0}
             />
           ))}
         </div>

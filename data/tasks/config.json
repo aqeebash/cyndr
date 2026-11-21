@@ -14,7 +14,8 @@
       "npm -v",
       "check version"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -65,7 +66,8 @@
       "upgrade bun",
       "self update"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -75,21 +77,22 @@
       {
         "manager": "pnpm",
         "command": "pnpm self-update",
-        "note": "If pnpm was installed via Corepack, use `corepack use pnpm@latest` instead."
+        "note": "Updates the version pinned by the project (packageManager) or the global one. With Homebrew, use `brew upgrade pnpm`."
       },
       {
         "manager": "yarn",
         "command": "yarn set version stable",
-        "note": "Updates the version pinned in the project (.yarn/releases and packageManager)."
+        "note": "Writes the packageManager field so Corepack uses it. Use `yarn set version <x.y.z>` for an exact version."
       },
       {
         "manager": "bun",
         "command": "bun upgrade",
-        "note": "Add --canary or --stable to switch channels."
+        "note": "`bun upgrade --canary` switches to canary, `--stable` switches back."
       },
       {
         "manager": "deno",
-        "command": "deno upgrade"
+        "command": "deno upgrade",
+        "note": "Also: `deno upgrade lts`, `deno upgrade canary`, `deno upgrade <version>`."
       }
     ]
   },
@@ -150,13 +153,14 @@
       "corepack setup",
       "packageManager field"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "corepack",
         "command": "corepack enable",
-        "note": "Creates pnpm and yarn shims. Newer Node releases no longer bundle Corepack, so you may need `npm install -g corepack` first.",
-        "caveat": "Check whether your Node version still ships Corepack."
+        "note": "Creates shims for Yarn and pnpm (npm only if you name it). Corepack is no longer bundled with Node 25+.",
+        "caveat": "Node 25+ does not ship Corepack. Install it first: npm install -g corepack."
       }
     ]
   },
@@ -176,12 +180,106 @@
       "pin pnpm version",
       "set packageManager"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "corepack",
         "command": "corepack use pnpm@latest",
         "note": "Writes the packageManager field in package.json. Works with yarn@<version> and npm@<version> too."
+      }
+    ]
+  },
+  {
+    "id": "config-corepack-install-global",
+    "category": "config",
+    "title": "Install a package manager system-wide with Corepack",
+    "description": "Make a specific pnpm or Yarn the default outside projects that pin one.",
+    "tags": [
+      "corepack",
+      "global",
+      "default"
+    ],
+    "aliases": [
+      "corepack install -g"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "corepack",
+        "command": "corepack install -g pnpm@<version>"
+      }
+    ]
+  },
+  {
+    "id": "config-corepack-up",
+    "category": "config",
+    "title": "Update the pinned package manager",
+    "description": "Update the packageManager field to the latest version in its current major line.",
+    "tags": [
+      "corepack",
+      "update",
+      "packageManager"
+    ],
+    "aliases": [
+      "corepack up"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "corepack",
+        "command": "corepack up"
+      }
+    ]
+  },
+  {
+    "id": "config-corepack-install-tool",
+    "category": "config",
+    "title": "Install Corepack itself",
+    "description": "Node 25 and newer no longer bundle Corepack, so install it from npm.",
+    "tags": [
+      "corepack",
+      "install"
+    ],
+    "aliases": [
+      "install corepack",
+      "corepack missing",
+      "corepack not found"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install -g corepack"
+      }
+    ]
+  },
+  {
+    "id": "config-pnpm-runtime",
+    "category": "config",
+    "title": "Install and switch the Node version with pnpm",
+    "description": "Let pnpm download a Node.js version and use it globally.",
+    "tags": [
+      "pnpm",
+      "runtime",
+      "node",
+      "version"
+    ],
+    "aliases": [
+      "pnpm env use",
+      "pnpm runtime set",
+      "install node with pnpm"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "pnpm",
+        "command": "pnpm runtime set node <version> -g",
+        "note": "Replaces the deprecated `pnpm env`."
       }
     ]
   }

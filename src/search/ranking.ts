@@ -1,11 +1,17 @@
-import type { Manager, Variant } from '../data/types';
+import type { Manager, PackOrdering, Variant } from '../data/types';
 
-/** Stable sort: preferred managers first (in the given order), then typical speed. */
+/**
+ * Stable speed sort: preferred managers first (in the given order), then typical speed.
+ * Packs with `listed` ordering keep the exact order from the data file.
+ */
 export function sortVariants(
   variants: Variant[],
   managers: Manager[],
   preferredManagers: string[] = [],
+  ordering: PackOrdering = 'speed',
 ): Variant[] {
+  if (ordering === 'listed') return [...variants];
+
   const speedByManager = new Map(managers.map((manager) => [manager.id, manager.speedRank]));
   const preferredByManager = new Map(preferredManagers.map((id, index) => [id, index]));
   const fallbackRank = Number.MAX_SAFE_INTEGER;

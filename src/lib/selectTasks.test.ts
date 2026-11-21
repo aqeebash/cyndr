@@ -1,23 +1,26 @@
 import { describe, expect, it } from 'vitest';
-import { tasks as seedTasks } from '../data';
-import type { Category, Manager, Task } from '../data/types';
+import { packs as seedPacks, tasks as seedTasks } from '../data';
+import type { Category, Manager, Pack, Task } from '../data/types';
 import type { Snippet } from './snippets';
-import {
-  selectTasks,
-  type Filters,
-  type SelectorInput,
-} from './selectTasks';
+import { selectTasks, type Filters, type SelectorInput } from './selectTasks';
 
 const managers: Manager[] = [
-  { id: 'bun', name: 'Bun', kind: 'package-manager', runner: 'bunx', speedRank: 1, website: '' },
-  { id: 'pnpm', name: 'pnpm', kind: 'package-manager', runner: 'pnpm dlx', speedRank: 2, website: '' },
-  { id: 'yarn', name: 'Yarn (v2+)', kind: 'package-manager', runner: 'yarn dlx', speedRank: 3, website: '' },
-  { id: 'npm', name: 'npm', kind: 'package-manager', runner: 'npx', speedRank: 4, website: '' },
+  { id: 'bun', name: 'Bun', kind: 'runtime', runner: 'bunx', speedRank: 1, website: '', packs: ['js'] },
+  { id: 'pnpm', name: 'pnpm', kind: 'package-manager', runner: 'pnpm dlx', speedRank: 2, website: '', packs: ['js'] },
+  { id: 'yarn', name: 'Yarn', kind: 'package-manager', runner: 'yarn dlx', speedRank: 3, website: '', packs: ['js'] },
+  { id: 'npm', name: 'npm', kind: 'package-manager', runner: 'npx', speedRank: 4, website: '', packs: ['js'] },
+  { id: 'node', name: 'Node.js', kind: 'runtime', runner: null, speedRank: 5, website: '', packs: ['node'] },
 ];
 
 const categories: Category[] = [
-  { id: 'install', name: 'Install', description: '', icon: 'download', order: 1 },
-  { id: 'cache', name: 'Cache', description: '', icon: 'trash', order: 2 },
+  { id: 'install', name: 'Install', description: '', icon: 'download', order: 1, pack: 'js' },
+  { id: 'cache', name: 'Cache', description: '', icon: 'trash-2', order: 2, pack: 'js' },
+  { id: 'node', name: 'Node', description: '', icon: 'hexagon', order: 3, pack: 'node' },
+];
+
+const packs: Pack[] = [
+  { id: 'js', name: 'JavaScript', description: '', ordering: 'speed', default: true },
+  { id: 'node', name: 'Node.js versions', description: '', ordering: 'listed' },
 ];
 
 function task(
@@ -36,16 +39,19 @@ function task(
     tags: [],
     aliases: [],
     verified,
+    verifiedOn: verified ? '2026-11-20' : undefined,
     variants: variants.map(([manager, command]) => ({ manager, command })),
   };
 }
 
 const fixtureTasks: Task[] = [
-  task('t1', 'install', true, [['bun', 'bun install'], ['npm', 'npm install']], 'Install project dependencies'),
+  task('t1', 'install', true, [['npm', 'npm install'], ['bun', 'bun install']], 'Install project dependencies'),
   task('t2', 'cache', true, [['npm', 'npm cache clean'], ['pnpm', 'pnpm store prune']], 'Clear the cache'),
   task('t3', 'install', false, [['pnpm', 'pnpm install --frozen-lockfile']], 'Install from lockfile'),
   task('t4', 'cache', false, [['bun', 'bun pm cache rm']], 'Remove cached packages'),
   task('t5', 'install', false, [['npm', 'npm ci'], ['pnpm', 'pnpm ci'], ['bun', 'bun ci']], 'Continuous integration install'),
+  task('t6', 'node', true, [['node', 'node --version'], ['npm', 'npm exec node']], 'Check the Node version with fnm'),
+  task('t7', 'node', false, [['node', 'node --watch app.js']], 'Watch a Node script'),
 ];
 
 const snippet: Snippet = {
@@ -63,7 +69,9 @@ const baseFilters: Filters = {
   query: '',
   managers: [],
   category: null,
-  verifiedOnly: false,
+  verifiedFilter: 'all',
+  packId: 'js',
+  searchAllPacks: false,
 };
 
 function select(
@@ -74,6 +82,7 @@ function select(
     filters: { ...baseFilters, ...filters },
     managers,
     categories,
+    packs,
     tasks: fixtureTasks,
     snippets: [snippet],
     favorites: [],
@@ -119,26 +128,31 @@ describe('selectTasks', () => {
     expect(categoryFiltered.total).toBe(3);
   });
 
-  it('4. composes query, category, managers and verifiedOnly', () => {
+  it('4. composes query, category, managers and the verified filter', () => {
     const result = select({
       query: 'cache',
       category: 'cache',
       managers: ['npm'],
-      verifiedOnly: true,
+      verifiedFilter: 'verified',
     });
 
     expect(result.tasks.map((item) => item.id)).toEqual(['t2']);
     expect(result.tasks[0]?.variants.map((variant) => variant.manager)).toEqual(['npm']);
   });
 
-  it('5. keeps snippets in verifiedOnly and finds zero verified seed tasks', () => {
-    const result = select({ verifiedOnly: true });
+  it('5. keeps snippets in every verified mode', () => {
+    const verified = select({ verifiedFilter: 'verified' });
+    expect(verified.tasks.map((item) => item.id)).toEqual(['t1', 't2', 's1']);
 
-    expect(result.tasks.map((item) => item.id)).toEqual(['t1', 't2', 's1']);
-    expect(result.tasks.some((item) => item.task && !item.task.verified)).toBe(false);
+    const unverified = select({ verifiedFilter: 'unverified' });
+    expect(unverified.tasks.map((item) => item.id)).toEqual(['t3', 't5', 't4', 's1']);
 
-    const realData = select({ verifiedOnly: true }, { tasks: seedTasks, snippets: [] });
-    expect(realData.tasks).toHaveLength(0);
+    const realData = select(
+      { verifiedFilter: 'verified' },
+      { tasks: seedTasks, snippets: [], packs: seedPacks },
+    );
+    expect(realData.tasks.length).toBeGreaterThan(0);
+    expect(realData.tasks.every((item) => item.verified)).toBe(true);
   });
 
   it('6. scopes favorites (tasks + single commands) and mine (snippets)', () => {
@@ -163,5 +177,36 @@ describe('selectTasks', () => {
 
     expect(result.tasks).toHaveLength(0);
     expect(result.total).toBe(0);
+  });
+
+  it('8. restricts categories, results and manager chips to the active pack', () => {
+    const js = select();
+    expect(js.categoryCounts.node).toBe(0);
+    expect(js.availableManagers.map((manager) => manager.id)).toEqual(['npm', 'bun', 'pnpm']);
+    expect(js.tasks.map((item) => item.id)).not.toContain('t6');
+
+    const node = select({ packId: 'node' });
+    expect(node.tasks.map((item) => item.id)).toEqual(['t6', 't7', 's1']);
+    expect(node.availableManagers.map((manager) => manager.id)).toEqual(['node', 'npm']);
+    expect(node.categoryCounts.install).toBe(0);
+  });
+
+  it('9. searches all packs only when the toggle is on', () => {
+    const scoped = select({ query: 'fnm' });
+    expect(scoped.tasks).toHaveLength(0);
+
+    const all = select({ query: 'fnm', searchAllPacks: true });
+    expect(all.tasks.map((item) => item.id)).toEqual(['t6']);
+    expect(all.categoryCounts.node).toBe(1);
+    expect(all.availableManagers.map((manager) => manager.id)).toContain('node');
+  });
+
+  it('10. sorts variants by speed for speed packs and keeps data order for listed packs', () => {
+    const speed = select({ packId: 'js' }).tasks.find((item) => item.id === 't1');
+    expect(speed?.variants.map((variant) => variant.manager)).toEqual(['bun', 'npm']);
+
+    const listed = select({ packId: 'node' }).tasks.find((item) => item.id === 't6');
+    expect(listed?.ordering).toBe('listed');
+    expect(listed?.variants.map((variant) => variant.manager)).toEqual(['node', 'npm']);
   });
 });

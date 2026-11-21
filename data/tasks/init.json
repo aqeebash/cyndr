@@ -15,7 +15,8 @@
       "new project",
       "create package.json"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -88,7 +89,7 @@
       {
         "manager": "yarn",
         "command": "yarn create vite",
-        "note": "Runs create-vite."
+        "note": "Runs `yarn dlx create-vite`."
       },
       {
         "manager": "bun",
@@ -117,7 +118,8 @@
       "tsc --init",
       "new tsconfig"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",

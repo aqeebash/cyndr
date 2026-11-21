@@ -16,7 +16,8 @@
       "run build",
       "execute script"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -40,8 +41,7 @@
       },
       {
         "manager": "bun",
-        "command": "bun run <script>",
-        "note": "Starts faster than npm because Bun skips spinning up Node."
+        "command": "bun run <script>"
       },
       {
         "manager": "deno",
@@ -68,7 +68,8 @@
       "npm run -- flag",
       "forward arguments"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -111,7 +112,8 @@
       "show scripts",
       "what scripts can I run"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -160,7 +162,8 @@
       "run tests",
       "execute tests"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -208,7 +211,8 @@
       "start app",
       "start server"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -248,7 +252,8 @@
       "skip missing script",
       "optional script"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -258,6 +263,10 @@
         "manager": "pnpm",
         "command": "pnpm run --if-present <script>",
         "note": "The flag goes before the script name."
+      },
+      {
+        "manager": "bun",
+        "command": "bun run --if-present <script>"
       }
     ]
   }

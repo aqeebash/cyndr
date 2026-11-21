@@ -133,20 +133,27 @@ describe('views and filters', () => {
     expect(screen.getByTestId('chip-all')).toBeInTheDocument();
   });
 
-  it('hides tasks (not just the pill) with Verified only and defaults to off', () => {
+  it('switches between all, verified and unverified commands', () => {
     render(<App />);
-    const toggle = screen.getByTestId('verified-switch');
+    const all = screen.getByTestId('verified-all');
+    const verified = screen.getByTestId('verified-only');
+    const unverified = screen.getByTestId('unverified-only');
 
-    expect(toggle).toHaveAttribute('aria-checked', 'false');
+    expect(all).toHaveAttribute('aria-checked', 'true');
     expect(screen.getAllByTestId('task-card').length).toBeGreaterThan(0);
 
-    fireEvent.click(toggle);
-    expect(toggle).toHaveAttribute('aria-checked', 'true');
-    expect(screen.queryAllByTestId('task-card')).toHaveLength(0);
-    expect(screen.getByText(/No verified commands yet/)).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Show all commands' }));
+    fireEvent.click(verified);
+    expect(verified).toHaveAttribute('aria-checked', 'true');
     expect(screen.getAllByTestId('task-card').length).toBeGreaterThan(0);
+    expect(screen.queryByText(/unverified — check the official docs/)).not.toBeInTheDocument();
+
+    fireEvent.click(unverified);
+    expect(unverified).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getAllByTestId('task-card').length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/unverified — check the official docs/).length).toBeGreaterThan(0);
+
+    fireEvent.click(all);
+    expect(all).toHaveAttribute('aria-checked', 'true');
   });
 
   it('switches between cards and list and persists the choice', () => {
@@ -237,8 +244,48 @@ describe('views and filters', () => {
     );
 
     render(<App />);
-    expect(screen.getByTestId('verified-switch')).toHaveAttribute('aria-checked', 'false');
+    expect(screen.getByTestId('verified-all')).toHaveAttribute('aria-checked', 'true');
     expect(screen.getAllByTestId('task-card').length).toBeGreaterThan(0);
+  });
+});
+
+describe('packs', () => {
+  it('defaults to the JavaScript pack and hides other packs', () => {
+    render(<App />);
+
+    expect(screen.getByTestId('pack-js')).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByTestId('category-install')).toBeInTheDocument();
+    expect(screen.queryByTestId('category-llama-run')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('chip-llama')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('chip-create-next-app')).not.toBeInTheDocument();
+  });
+
+  it('switches packs, derives chips from visible tasks and persists the choice', () => {
+    const first = render(<App />);
+
+    fireEvent.click(screen.getByTestId('pack-llama'));
+    expect(screen.getByTestId('category-llama-run')).toBeInTheDocument();
+    expect(screen.queryByTestId('category-install')).not.toBeInTheDocument();
+    expect(screen.getByTestId('chip-llama')).toBeInTheDocument();
+    expect(screen.queryByTestId('chip-npm')).not.toBeInTheDocument();
+    expect(screen.getByText('Listed order')).toBeInTheDocument();
+
+    first.unmount();
+    render(<App />);
+    expect(screen.getByTestId('pack-llama')).toHaveAttribute('aria-checked', 'true');
+  });
+
+  it('searches all packs only with the toggle on', async () => {
+    render(<App />);
+    const input = screen.getByRole('searchbox', { name: /search tasks/i });
+
+    fireEvent.change(input, { target: { value: 'quantize' } });
+    await waitFor(() => expect(screen.getByText('No matching commands')).toBeInTheDocument());
+
+    fireEvent.click(screen.getByTestId('search-all-packs'));
+    expect(await screen.findByText('Quantize a GGUF model')).toBeInTheDocument();
+    expect(screen.getByTestId('search-all-packs')).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByTestId('pack-js')).toHaveAttribute('aria-checked', 'true');
   });
 });
 

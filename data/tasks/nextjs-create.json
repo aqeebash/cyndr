@@ -1,0 +1,423 @@
+[
+  {
+    "id": "next-create-app",
+    "category": "nextjs-create",
+    "title": "Create a new Next.js app",
+    "description": "Scaffold a Next.js project with create-next-app. Prompts for options unless you pass flags.",
+    "tags": [
+      "nextjs",
+      "create-next-app",
+      "scaffold",
+      "new project"
+    ],
+    "aliases": [
+      "new next app",
+      "start nextjs project",
+      "create next app",
+      "init nextjs"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bun create next-app",
+        "note": "Goes through npm's create-next-app."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm create next-app"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn create next-app"
+      },
+      {
+        "manager": "npm",
+        "command": "npx create-next-app@latest"
+      }
+    ]
+  },
+  {
+    "id": "next-create-yes",
+    "category": "nextjs-create",
+    "title": "Create a Next.js app without prompts",
+    "description": "Skip the interactive questions.",
+    "tags": [
+      "nextjs",
+      "create-next-app",
+      "yes"
+    ],
+    "aliases": [
+      "no prompts",
+      "non-interactive"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "create-next-app",
+        "command": "npx create-next-app@latest my-app --yes"
+      }
+    ]
+  },
+  {
+    "id": "next-create-js",
+    "category": "nextjs-create",
+    "title": "Create a JavaScript (not TypeScript) Next.js app",
+    "description": "TypeScript is the default; this switches to JavaScript.",
+    "tags": [
+      "nextjs",
+      "create-next-app",
+      "javascript"
+    ],
+    "aliases": [
+      "next js project"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "create-next-app",
+        "command": "npx create-next-app@latest my-app --js",
+        "note": "`--ts` / `--typescript` is the default."
+      }
+    ]
+  },
+  {
+    "id": "next-create-linter",
+    "category": "nextjs-create",
+    "title": "Choose a linter when creating a Next.js app",
+    "description": "Pick ESLint, Biome, or none.",
+    "tags": [
+      "nextjs",
+      "create-next-app",
+      "eslint",
+      "biome",
+      "lint"
+    ],
+    "aliases": [
+      "eslint",
+      "biome"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "create-next-app",
+        "command": "npx create-next-app@latest my-app --eslint",
+        "note": "Alternatives: `--biome` or `--no-linter`."
+      }
+    ]
+  },
+  {
+    "id": "next-create-tailwind",
+    "category": "nextjs-create",
+    "title": "Create a Next.js app with or without Tailwind",
+    "description": "Tailwind CSS is on by default.",
+    "tags": [
+      "nextjs",
+      "create-next-app",
+      "tailwind"
+    ],
+    "aliases": [
+      "without tailwind"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "create-next-app",
+        "command": "npx create-next-app@latest my-app --no-tailwind",
+        "note": "`--tailwind` is the default; the `--no-*` form turns an option off."
+      }
+    ]
+  },
+  {
+    "id": "next-create-app-router",
+    "category": "nextjs-create",
+    "title": "Choose App Router or API routes template",
+    "description": "Use the App Router template, or the API-only template.",
+    "tags": [
+      "nextjs",
+      "create-next-app",
+      "app router",
+      "api"
+    ],
+    "aliases": [
+      "app router"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "create-next-app",
+        "command": "npx create-next-app@latest my-app --app",
+        "note": "`--api` creates a project with an API route template."
+      }
+    ]
+  },
+  {
+    "id": "next-create-src-dir",
+    "category": "nextjs-create",
+    "title": "Put code in a src/ directory",
+    "description": "Scaffold the app with a src/ folder.",
+    "tags": [
+      "nextjs",
+      "create-next-app",
+      "src"
+    ],
+    "aliases": [
+      "src folder"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "create-next-app",
+        "command": "npx create-next-app@latest my-app --src-dir"
+      }
+    ]
+  },
+  {
+    "id": "next-create-import-alias",
+    "category": "nextjs-create",
+    "title": "Set the import alias",
+    "description": "Choose the import alias, default is @/*.",
+    "tags": [
+      "nextjs",
+      "create-next-app",
+      "alias"
+    ],
+    "aliases": [
+      "path alias"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "create-next-app",
+        "command": "npx create-next-app@latest my-app --import-alias \"@/*\""
+      }
+    ]
+  },
+  {
+    "id": "next-create-bundler",
+    "category": "nextjs-create",
+    "title": "Choose the bundler at creation time",
+    "description": "Create the project configured for Turbopack or webpack.",
+    "tags": [
+      "nextjs",
+      "create-next-app",
+      "turbopack",
+      "webpack"
+    ],
+    "aliases": [
+      "turbopack",
+      "webpack"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "create-next-app",
+        "command": "npx create-next-app@latest my-app --turbopack",
+        "note": "`--webpack` selects webpack."
+      }
+    ]
+  },
+  {
+    "id": "next-create-react-compiler",
+    "category": "nextjs-create",
+    "title": "Enable the React Compiler",
+    "description": "Scaffold with the React Compiler on.",
+    "tags": [
+      "nextjs",
+      "create-next-app",
+      "react compiler"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "create-next-app",
+        "command": "npx create-next-app@latest my-app --react-compiler"
+      }
+    ]
+  },
+  {
+    "id": "next-create-cache-components",
+    "category": "nextjs-create",
+    "title": "Enable Cache Components",
+    "description": "Cache Components is the default for the App Router template.",
+    "tags": [
+      "nextjs",
+      "create-next-app",
+      "cache components"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "create-next-app",
+        "command": "npx create-next-app@latest my-app --cache-components",
+        "note": "The `--no-*` form turns it off."
+      }
+    ]
+  },
+  {
+    "id": "next-create-empty",
+    "category": "nextjs-create",
+    "title": "Create an empty Next.js project",
+    "description": "Start from a minimal project with no starter content.",
+    "tags": [
+      "nextjs",
+      "create-next-app",
+      "empty"
+    ],
+    "aliases": [
+      "blank project",
+      "minimal"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "create-next-app",
+        "command": "npx create-next-app@latest my-app --empty"
+      }
+    ]
+  },
+  {
+    "id": "next-create-package-manager",
+    "category": "nextjs-create",
+    "title": "Pick the package manager for a new Next.js app",
+    "description": "Force the package manager instead of auto-detecting.",
+    "tags": [
+      "nextjs",
+      "create-next-app",
+      "package manager"
+    ],
+    "aliases": [
+      "use pnpm"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "create-next-app",
+        "command": "npx create-next-app@latest my-app --use-pnpm",
+        "note": "Also `--use-npm`, `--use-yarn`, `--use-bun`."
+      }
+    ]
+  },
+  {
+    "id": "next-create-example",
+    "category": "nextjs-create",
+    "title": "Start from an official example or a GitHub repo",
+    "description": "Use `-e` with an example name or a GitHub URL.",
+    "tags": [
+      "nextjs",
+      "create-next-app",
+      "example"
+    ],
+    "aliases": [
+      "template",
+      "example"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "create-next-app",
+        "command": "npx create-next-app@latest my-app --example <example-name>",
+        "note": "Also `-e <github-url>` and `--example-path <path>` for a subfolder."
+      }
+    ]
+  },
+  {
+    "id": "next-create-skip-install",
+    "category": "nextjs-create",
+    "title": "Create the app without installing dependencies",
+    "description": "Scaffold only; run install yourself later.",
+    "tags": [
+      "nextjs",
+      "create-next-app",
+      "skip install"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "create-next-app",
+        "command": "npx create-next-app@latest my-app --skip-install"
+      }
+    ]
+  },
+  {
+    "id": "next-create-disable-git",
+    "category": "nextjs-create",
+    "title": "Create the app without git init",
+    "description": "Skip git repository initialization.",
+    "tags": [
+      "nextjs",
+      "create-next-app",
+      "git"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "create-next-app",
+        "command": "npx create-next-app@latest my-app --disable-git"
+      }
+    ]
+  },
+  {
+    "id": "next-create-reset-preferences",
+    "category": "nextjs-create",
+    "title": "Reset saved create-next-app preferences",
+    "description": "Forget the answers remembered from previous runs.",
+    "tags": [
+      "nextjs",
+      "create-next-app",
+      "preferences"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "create-next-app",
+        "command": "npx create-next-app@latest --reset-preferences"
+      }
+    ]
+  },
+  {
+    "id": "next-create-agents-md",
+    "category": "nextjs-create",
+    "title": "Control the AGENTS.md file in a new app",
+    "description": "AGENTS.md generation is on by default.",
+    "tags": [
+      "nextjs",
+      "create-next-app",
+      "agents"
+    ],
+    "aliases": [
+      "agents.md"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "create-next-app",
+        "command": "npx create-next-app@latest my-app --no-agents-md",
+        "note": "`--agents-md` is the default."
+      }
+    ]
+  }
+]

@@ -1,0 +1,407 @@
+[
+  {
+    "id": "sc-approve-scripts",
+    "category": "supply-chain",
+    "title": "Approve install scripts for a dependency",
+    "description": "Allow a dependency's install script (postinstall and similar) to run after blocking is on by default.",
+    "tags": [
+      "scripts",
+      "approve",
+      "allow",
+      "postinstall",
+      "build",
+      "security"
+    ],
+    "aliases": [
+      "allow postinstall",
+      "approve builds",
+      "trust dependency script",
+      "allowScripts",
+      "allowBuilds"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm approve-scripts <pkg>",
+        "note": "Writes allowScripts in package.json, pinned to the installed version. Add --no-allow-scripts-pin for any version."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm approve-builds <pkg>",
+        "note": "Writes allowBuilds in pnpm-workspace.yaml. Run it with no arguments for an interactive prompt."
+      },
+      {
+        "manager": "deno",
+        "command": "deno approve-scripts",
+        "note": "Approve dependency lifecycle scripts for npm packages.",
+        "caveat": "Newer Deno releases only."
+      }
+    ]
+  },
+  {
+    "id": "sc-approve-all-scripts",
+    "category": "supply-chain",
+    "title": "Approve all pending install scripts",
+    "description": "Approve every dependency script that is waiting for review. Review them first.",
+    "tags": [
+      "scripts",
+      "approve",
+      "all",
+      "security"
+    ],
+    "aliases": [
+      "approve all builds",
+      "allow all scripts"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm approve-scripts --all"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm approve-builds --all",
+        "note": "Cannot be combined with package names."
+      }
+    ]
+  },
+  {
+    "id": "sc-deny-scripts",
+    "category": "supply-chain",
+    "title": "Deny install scripts for a dependency",
+    "description": "Record that a dependency's install script must never run.",
+    "tags": [
+      "scripts",
+      "deny",
+      "block",
+      "security"
+    ],
+    "aliases": [
+      "block postinstall",
+      "deny build"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install-scripts deny <pkg>",
+        "note": "Denials survive `approve --all`."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm approve-builds !<pkg>",
+        "note": "A leading ! denies the package."
+      }
+    ]
+  },
+  {
+    "id": "sc-list-pending-scripts",
+    "category": "supply-chain",
+    "title": "List dependencies with unreviewed install scripts",
+    "description": "See which packages still need an approve or deny decision.",
+    "tags": [
+      "scripts",
+      "pending",
+      "review",
+      "security"
+    ],
+    "aliases": [
+      "pending builds",
+      "unapproved scripts"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install-scripts ls",
+        "note": "Read-only. `npm approve-scripts --allow-scripts-pending` shows the same list."
+      }
+    ]
+  },
+  {
+    "id": "sc-prune-script-approvals",
+    "category": "supply-chain",
+    "title": "Remove stale script approvals",
+    "description": "Delete allowScripts entries for packages that are gone or no longer have install scripts.",
+    "tags": [
+      "scripts",
+      "prune",
+      "cleanup"
+    ],
+    "aliases": [
+      "clean allowScripts"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install-scripts prune --dry-run",
+        "note": "Drop --dry-run to apply."
+      }
+    ]
+  },
+  {
+    "id": "sc-allow-scripts-global",
+    "category": "supply-chain",
+    "title": "Allow install scripts for a global install or npx",
+    "description": "Global installs and npx have no package.json to hold approvals, so pass them on the command line.",
+    "tags": [
+      "scripts",
+      "global",
+      "npx",
+      "allow"
+    ],
+    "aliases": [
+      "global postinstall",
+      "npx scripts"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install -g <pkg> --allow-scripts=<pkg>",
+        "note": "Comma-separate several package names."
+      }
+    ]
+  },
+  {
+    "id": "sc-min-release-age",
+    "category": "supply-chain",
+    "title": "Only install versions older than N days",
+    "description": "Add a cool-down so freshly published (possibly compromised) versions are skipped.",
+    "tags": [
+      "security",
+      "release age",
+      "cooldown",
+      "supply chain"
+    ],
+    "aliases": [
+      "minimum release age",
+      "delay new versions",
+      "cooldown"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install --min-release-age=7",
+        "note": "Days. Errors if no eligible version exists. Related: --before=<date>."
+      }
+    ]
+  },
+  {
+    "id": "sc-update-cooldown",
+    "category": "supply-chain",
+    "title": "Update with a cool-down window",
+    "description": "Check for updates but ignore versions published in the last N days.",
+    "tags": [
+      "update",
+      "cooldown",
+      "ncu",
+      "security"
+    ],
+    "aliases": [
+      "ncu cooldown",
+      "delay updates"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npx npm-check-updates --cooldown 7d",
+        "note": "Third-party tool (npm-check-updates).",
+        "caveat": "Third-party tool."
+      }
+    ]
+  },
+  {
+    "id": "sc-allow-remote",
+    "category": "supply-chain",
+    "title": "Install from a tarball URL",
+    "description": "npm 12 blocks tarball URL dependencies by default.",
+    "tags": [
+      "remote",
+      "tarball",
+      "url",
+      "install"
+    ],
+    "aliases": [
+      "install from url",
+      "allow-remote"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install <tarball-url> --allow-remote=all",
+        "note": "Values: all, root, none. Tarballs on the registry's own host still install normally."
+      }
+    ]
+  },
+  {
+    "id": "sc-sbom",
+    "category": "supply-chain",
+    "title": "Generate an SBOM",
+    "description": "Print a Software Bill of Materials for the project.",
+    "tags": [
+      "sbom",
+      "security",
+      "compliance",
+      "cyclonedx",
+      "spdx"
+    ],
+    "aliases": [
+      "software bill of materials",
+      "cyclonedx",
+      "spdx"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm sbom --sbom-format cyclonedx",
+        "note": "Or --sbom-format spdx. Add --package-lock-only to use only the lockfile."
+      }
+    ]
+  },
+  {
+    "id": "sc-trust-github",
+    "category": "supply-chain",
+    "title": "Set up trusted publishing from GitHub Actions",
+    "description": "Let a GitHub workflow publish your package without a long-lived token.",
+    "tags": [
+      "trust",
+      "oidc",
+      "github",
+      "publish",
+      "ci"
+    ],
+    "aliases": [
+      "trusted publisher",
+      "oidc publish",
+      "tokenless publish"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm trust github <pkg> --file <workflow>.yml --repo <owner>/<repo> --allow-publish -y",
+        "note": "The package must already exist and you need 2FA. Also: `npm trust gitlab`, `npm trust circleci`.",
+        "minVersion": "11.15.0"
+      }
+    ]
+  },
+  {
+    "id": "sc-trust-list",
+    "category": "supply-chain",
+    "title": "List trusted publishing relationships",
+    "description": "See which CI pipelines may publish a package.",
+    "tags": [
+      "trust",
+      "list",
+      "publish"
+    ],
+    "aliases": [
+      "list trusted publishers"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm trust list <pkg>",
+        "minVersion": "11.15.0"
+      }
+    ]
+  },
+  {
+    "id": "sc-trust-revoke",
+    "category": "supply-chain",
+    "title": "Revoke a trusted publishing relationship",
+    "description": "Remove a trust relationship (the registry allows only one per package).",
+    "tags": [
+      "trust",
+      "revoke",
+      "publish"
+    ],
+    "aliases": [
+      "remove trusted publisher"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm trust revoke <pkg> --id=<trust-id>",
+        "note": "Get the id from `npm trust list`.",
+        "minVersion": "11.15.0"
+      }
+    ]
+  },
+  {
+    "id": "sc-stage-publish",
+    "category": "supply-chain",
+    "title": "Stage a release for later approval",
+    "description": "Upload a version that stays private until a maintainer approves it.",
+    "tags": [
+      "publish",
+      "stage",
+      "approval",
+      "2fa"
+    ],
+    "aliases": [
+      "staged publish",
+      "publish approval"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm stage publish",
+        "note": "No 2FA prompt, so CI can run it. Approve later with `npm stage approve <stage-id>`."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn npm publish --staged"
+      }
+    ]
+  },
+  {
+    "id": "sc-stage-review",
+    "category": "supply-chain",
+    "title": "Review, approve or reject staged releases",
+    "description": "Inspect what is waiting and decide.",
+    "tags": [
+      "stage",
+      "approve",
+      "reject",
+      "review"
+    ],
+    "aliases": [
+      "approve staged",
+      "reject staged"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm stage list",
+        "note": "Then `npm stage view <stage-id>`, `npm stage download <stage-id>`, `npm stage approve <stage-id>` or `npm stage reject <stage-id>` (approve and reject need 2FA)."
+      }
+    ]
+  }
+]

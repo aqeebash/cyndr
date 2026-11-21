@@ -1,19 +1,24 @@
 import { createElement, type ReactElement } from 'react';
 import {
   Download,
+  Folder,
+  Hammer,
+  Hexagon,
   Layers,
   Link as LinkIcon,
-  List,
   PackagePlus,
   Play,
   RefreshCw,
+  Scale,
   Search as SearchIcon,
+  Server,
   Settings,
   ShieldCheck,
   Sparkles,
   Terminal,
   Trash2,
   Upload,
+  Wrench,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -31,13 +36,19 @@ const icons: Record<string, LucideIcon> = {
   upload: Upload,
   link: LinkIcon,
   settings: Settings,
+  wrench: Wrench,
+  hexagon: Hexagon,
+  hammer: Hammer,
+  server: Server,
+  scale: Scale,
 };
 
-export function categoryIcon(name: string): LucideIcon {
-  return icons[name] ?? List;
+/** Unknown or missing icon names always fall back to a generic folder. */
+export function categoryIcon(name?: string): LucideIcon {
+  return (name && icons[name]) || Folder;
 }
 
-export function categoryIconElement(name: string, size = 18): ReactElement {
+export function categoryIconElement(name?: string, size = 18): ReactElement {
   return createElement(categoryIcon(name), {
     size,
     strokeWidth: 1.75,

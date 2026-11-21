@@ -16,7 +16,8 @@
       "authenticate",
       "sign in registry"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -52,7 +53,8 @@
       "logged in user",
       "npm whoami"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -84,7 +86,8 @@
       "release package",
       "publish to npm"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -108,8 +111,7 @@
       },
       {
         "manager": "bun",
-        "command": "bun publish",
-        "minVersion": "1.2.15"
+        "command": "bun publish"
       }
     ]
   },
@@ -129,7 +131,8 @@
       "test publish",
       "what will be published"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -146,8 +149,7 @@
       },
       {
         "manager": "bun",
-        "command": "bun publish --dry-run",
-        "minVersion": "1.2.15"
+        "command": "bun publish --dry-run"
       }
     ]
   },
@@ -167,7 +169,8 @@
       "create tarball",
       "package tgz"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -254,12 +257,13 @@
       "bump version",
       "increment version"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
         "command": "npm version patch",
-        "note": "Also creates a git commit and tag if inside a git repo. Use minor or major as needed."
+        "note": "Bumps package.json, creates a git commit and tag."
       },
       {
         "manager": "yarn1",
@@ -273,8 +277,108 @@
       },
       {
         "manager": "bun",
-        "command": "bun pm version patch",
-        "minVersion": "1.2"
+        "command": "bun pm version patch"
+      }
+    ]
+  },
+  {
+    "id": "publish-scoped-public",
+    "category": "publish",
+    "title": "Publish a scoped package publicly",
+    "description": "Publish a package like @scope/name with public access (needed on first publish).",
+    "tags": [
+      "publish",
+      "scoped",
+      "access",
+      "public"
+    ],
+    "aliases": [
+      "scoped package public",
+      "--access public"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm publish --access public"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm publish --access public"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn npm publish --access public"
+      },
+      {
+        "manager": "bun",
+        "command": "bun publish --access public"
+      }
+    ]
+  },
+  {
+    "id": "publish-tag",
+    "category": "publish",
+    "title": "Publish under a dist-tag",
+    "description": "Publish a prerelease or non-latest version under a tag such as next or beta.",
+    "tags": [
+      "publish",
+      "tag",
+      "beta",
+      "next"
+    ],
+    "aliases": [
+      "publish beta",
+      "publish with tag",
+      "dist-tag publish"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm publish --tag <tag>"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn npm publish --tag <tag>"
+      },
+      {
+        "manager": "bun",
+        "command": "bun publish --tag <tag>"
+      }
+    ]
+  },
+  {
+    "id": "publish-provenance",
+    "category": "publish",
+    "title": "Publish with provenance",
+    "description": "Link the published package to the CI build that produced it.",
+    "tags": [
+      "publish",
+      "provenance",
+      "ci",
+      "security"
+    ],
+    "aliases": [
+      "provenance",
+      "sigstore",
+      "signed publish"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm publish --provenance",
+        "note": "Needs a supported CI provider (for example GitHub Actions)."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn npm publish --provenance"
+      },
+      {
+        "manager": "deno",
+        "command": "deno publish",
+        "note": "`--no-provenance` turns provenance off."
       }
     ]
   }

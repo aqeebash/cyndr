@@ -16,6 +16,7 @@ const manager: Manager = {
   runner: 'pnpm dlx',
   speedRank: 2,
   website: 'https://pnpm.io',
+  packs: ['js'],
 };
 
 const category: Category = {
@@ -24,6 +25,7 @@ const category: Category = {
   description: 'Install dependencies',
   icon: 'download',
   order: 1,
+  pack: 'js',
 };
 
 const variant: Variant = { manager: 'pnpm', command: 'fixture command' };

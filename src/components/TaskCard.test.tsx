@@ -38,7 +38,7 @@ describe('TaskCard', () => {
 
     expect(screen.getByRole('heading', { name: task.title })).toBeInTheDocument();
     expect(screen.getByText(task.description)).toBeInTheDocument();
-    expect(screen.getByText('Unverified')).toBeInTheDocument();
+    expect(screen.getByText('Verified')).toHaveAttribute('title', 'Verified on 2026-11-20');
     expect(screen.getAllByRole('img', { name: /typical speed/i }).length).toBeGreaterThan(0);
     expect(commands).toEqual(
       sortVariants(task.variants, managers).map((variant) => variant.command),
@@ -59,6 +59,23 @@ describe('TaskCard', () => {
 
     await waitFor(() => expect(writeText).toHaveBeenCalledWith(variant.command));
     expect(await screen.findByText('Copied')).toBeInTheDocument();
+  });
+
+  it('highlights placeholders but copies the raw command', async () => {
+    const command = 'npm run <script> -- --tokens <tokens>';
+    const placeholderTask = {
+      ...task,
+      variants: [{ manager: 'npm', command }],
+    };
+
+    render(<TaskCard task={placeholderTask} managers={managers} />);
+    expect(screen.getAllByTestId('command-placeholder').map((mark) => mark.textContent)).toEqual([
+      '<script>',
+      '<tokens>',
+    ]);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Copy npm command' }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(command));
   });
 
   it('falls back to execCommand when the clipboard API is unavailable', async () => {

@@ -1,0 +1,830 @@
+[
+  {
+    "id": "next-dev",
+    "category": "nextjs-cli",
+    "title": "Start the Next.js dev server",
+    "description": "Runs `next dev` on port 3000 by default.",
+    "tags": [
+      "nextjs",
+      "next",
+      "dev",
+      "server"
+    ],
+    "aliases": [
+      "run nextjs",
+      "next dev",
+      "start dev"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next dev"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next dev"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next dev"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next dev",
+        "note": "In package.json scripts just write `next dev`. With `npm run dev -- <flags>`, the `--` forwards flags."
+      }
+    ]
+  },
+  {
+    "id": "next-dev-port",
+    "category": "nextjs-cli",
+    "title": "Run the Next.js dev server on another port",
+    "description": "Port defaults to 3000 (or the PORT env var).",
+    "tags": [
+      "nextjs",
+      "next",
+      "dev",
+      "port"
+    ],
+    "aliases": [
+      "change port",
+      "--port"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next dev -p <port>"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next dev -p <port>"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next dev -p <port>"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next dev -p <port>"
+      }
+    ]
+  },
+  {
+    "id": "next-dev-hostname",
+    "category": "nextjs-cli",
+    "title": "Set the dev server hostname",
+    "description": "Bind the dev server to a specific hostname.",
+    "tags": [
+      "nextjs",
+      "next",
+      "dev",
+      "hostname",
+      "host"
+    ],
+    "aliases": [
+      "expose to network",
+      "--hostname"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next dev -H <hostname>"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next dev -H <hostname>"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next dev -H <hostname>"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next dev -H <hostname>"
+      }
+    ]
+  },
+  {
+    "id": "next-dev-turbopack",
+    "category": "nextjs-cli",
+    "title": "Run dev with Turbopack",
+    "description": "Select Turbopack explicitly.",
+    "tags": [
+      "nextjs",
+      "next",
+      "dev",
+      "turbopack"
+    ],
+    "aliases": [
+      "--turbo"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next dev --turbopack"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next dev --turbopack"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next dev --turbopack"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next dev --turbopack"
+      }
+    ]
+  },
+  {
+    "id": "next-dev-webpack",
+    "category": "nextjs-cli",
+    "title": "Run dev with webpack",
+    "description": "Opt out of Turbopack.",
+    "tags": [
+      "nextjs",
+      "next",
+      "dev",
+      "webpack"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next dev --webpack"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next dev --webpack"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next dev --webpack"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next dev --webpack"
+      }
+    ]
+  },
+  {
+    "id": "next-dev-https",
+    "category": "nextjs-cli",
+    "title": "Run the dev server over HTTPS",
+    "description": "Uses a generated local certificate.",
+    "tags": [
+      "nextjs",
+      "next",
+      "dev",
+      "https",
+      "ssl"
+    ],
+    "aliases": [
+      "local https"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next dev --experimental-https"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next dev --experimental-https"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next dev --experimental-https"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next dev --experimental-https",
+        "note": "Also `--experimental-https-key`, `--experimental-https-cert`, `--experimental-https-ca` for your own certificate."
+      }
+    ]
+  },
+  {
+    "id": "next-dev-cpu-prof",
+    "category": "nextjs-cli",
+    "title": "Capture a CPU profile in dev",
+    "description": "Write a CPU profile of the dev server.",
+    "tags": [
+      "nextjs",
+      "next",
+      "dev",
+      "profile",
+      "cpu"
+    ],
+    "aliases": [
+      "profiling"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next dev --experimental-cpu-prof"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next dev --experimental-cpu-prof"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next dev --experimental-cpu-prof"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next dev --experimental-cpu-prof"
+      }
+    ]
+  },
+  {
+    "id": "next-build",
+    "category": "nextjs-cli",
+    "title": "Build for production",
+    "description": "Creates an optimized production build.",
+    "tags": [
+      "nextjs",
+      "next",
+      "build",
+      "production"
+    ],
+    "aliases": [
+      "next build"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next build"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next build"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next build"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next build"
+      }
+    ]
+  },
+  {
+    "id": "next-build-analyze",
+    "category": "nextjs-cli",
+    "title": "Analyze the production bundle",
+    "description": "Build with the bundle analyzer.",
+    "tags": [
+      "nextjs",
+      "next",
+      "build",
+      "analyze",
+      "bundle"
+    ],
+    "aliases": [
+      "bundle size"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next build --analyze"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next build --analyze"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next build --analyze"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next build --analyze"
+      }
+    ]
+  },
+  {
+    "id": "next-build-debug",
+    "category": "nextjs-cli",
+    "title": "Debug a production build",
+    "description": "Verbose build output.",
+    "tags": [
+      "nextjs",
+      "next",
+      "build",
+      "debug"
+    ],
+    "aliases": [
+      "-d"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next build --debug"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next build --debug"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next build --debug"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next build --debug"
+      }
+    ]
+  },
+  {
+    "id": "next-build-profile",
+    "category": "nextjs-cli",
+    "title": "Profile a production build",
+    "description": "Enable React production profiling.",
+    "tags": [
+      "nextjs",
+      "next",
+      "build",
+      "profile"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next build --profile"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next build --profile"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next build --profile"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next build --profile"
+      }
+    ]
+  },
+  {
+    "id": "next-build-no-mangling",
+    "category": "nextjs-cli",
+    "title": "Build without name mangling",
+    "description": "Keep readable names for debugging.",
+    "tags": [
+      "nextjs",
+      "next",
+      "build",
+      "mangling",
+      "debug"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next build --no-mangling"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next build --no-mangling"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next build --no-mangling"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next build --no-mangling"
+      }
+    ]
+  },
+  {
+    "id": "next-build-debug-prerender",
+    "category": "nextjs-cli",
+    "title": "Debug prerender errors",
+    "description": "Shows more detail when a page fails to prerender.",
+    "tags": [
+      "nextjs",
+      "next",
+      "build",
+      "prerender",
+      "debug"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next build --debug-prerender"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next build --debug-prerender"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next build --debug-prerender"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next build --debug-prerender"
+      }
+    ]
+  },
+  {
+    "id": "next-build-debug-paths",
+    "category": "nextjs-cli",
+    "title": "Build only specific paths",
+    "description": "Limit the build to matching pages while debugging.",
+    "tags": [
+      "nextjs",
+      "next",
+      "build",
+      "paths",
+      "debug"
+    ],
+    "aliases": [
+      "partial build"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next build --debug-build-paths=<patterns>"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next build --debug-build-paths=<patterns>"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next build --debug-build-paths=<patterns>"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next build --debug-build-paths=<patterns>"
+      }
+    ]
+  },
+  {
+    "id": "next-build-bundler",
+    "category": "nextjs-cli",
+    "title": "Choose the build bundler",
+    "description": "Build with Turbopack or webpack.",
+    "tags": [
+      "nextjs",
+      "next",
+      "build",
+      "turbopack",
+      "webpack"
+    ],
+    "aliases": [
+      "--webpack"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next build --turbopack"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next build --turbopack"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next build --turbopack"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next build --turbopack",
+        "note": "Use `--webpack` for webpack."
+      }
+    ]
+  },
+  {
+    "id": "next-start",
+    "category": "nextjs-cli",
+    "title": "Start the production server",
+    "description": "Serves the output of `next build`.",
+    "tags": [
+      "nextjs",
+      "next",
+      "start",
+      "production"
+    ],
+    "aliases": [
+      "next start"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next start"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next start"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next start"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next start"
+      }
+    ]
+  },
+  {
+    "id": "next-start-port",
+    "category": "nextjs-cli",
+    "title": "Start the production server on another port",
+    "description": "Port defaults to 3000.",
+    "tags": [
+      "nextjs",
+      "next",
+      "start",
+      "port"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next start -p <port>"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next start -p <port>"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next start -p <port>"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next start -p <port>"
+      }
+    ]
+  },
+  {
+    "id": "next-start-keepalive",
+    "category": "nextjs-cli",
+    "title": "Set keep-alive timeout",
+    "description": "Milliseconds the server keeps connections alive.",
+    "tags": [
+      "nextjs",
+      "next",
+      "start",
+      "keepalive",
+      "timeout"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next start --keepAliveTimeout <ms>"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next start --keepAliveTimeout <ms>"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next start --keepAliveTimeout <ms>"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next start --keepAliveTimeout <ms>"
+      }
+    ]
+  },
+  {
+    "id": "next-info",
+    "category": "nextjs-cli",
+    "title": "Print Next.js debug info",
+    "description": "Prints system and Next.js version info, useful for bug reports.",
+    "tags": [
+      "nextjs",
+      "next",
+      "info",
+      "debug",
+      "version"
+    ],
+    "aliases": [
+      "next version"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next info"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next info"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next info"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next info",
+        "note": "Add `--verbose` for more detail."
+      }
+    ]
+  },
+  {
+    "id": "next-telemetry-disable",
+    "category": "nextjs-cli",
+    "title": "Disable Next.js telemetry",
+    "description": "Turn anonymous telemetry off.",
+    "tags": [
+      "nextjs",
+      "next",
+      "telemetry",
+      "privacy"
+    ],
+    "aliases": [
+      "opt out"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next telemetry --disable"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next telemetry --disable"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next telemetry --disable"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next telemetry --disable",
+        "note": "`--enable` turns it back on."
+      }
+    ]
+  },
+  {
+    "id": "next-typegen",
+    "category": "nextjs-cli",
+    "title": "Generate route types",
+    "description": "Generate types without a full build, for example before `tsc`.",
+    "tags": [
+      "nextjs",
+      "next",
+      "typegen",
+      "typescript",
+      "types"
+    ],
+    "aliases": [
+      "next types"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next typegen",
+        "minVersion": "15.5.0"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next typegen",
+        "minVersion": "15.5.0"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next typegen",
+        "minVersion": "15.5.0"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next typegen",
+        "note": "Example: `next typegen && tsc --noEmit`.",
+        "minVersion": "15.5.0"
+      }
+    ]
+  },
+  {
+    "id": "next-upgrade",
+    "category": "nextjs-cli",
+    "title": "Upgrade Next.js",
+    "description": "Upgrade Next.js and related packages with the built-in command.",
+    "tags": [
+      "nextjs",
+      "next",
+      "upgrade",
+      "update"
+    ],
+    "aliases": [
+      "update nextjs"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next upgrade",
+        "minVersion": "16.1.0"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next upgrade",
+        "minVersion": "16.1.0"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next upgrade",
+        "minVersion": "16.1.0"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next upgrade",
+        "note": "Optional `--revision <rev>` and `--verbose`. `--agent` opts into agent mode.",
+        "minVersion": "16.1.0"
+      }
+    ]
+  },
+  {
+    "id": "next-analyze",
+    "category": "nextjs-cli",
+    "title": "Run the Next.js analyzer",
+    "description": "Analyze bundles.",
+    "tags": [
+      "nextjs",
+      "next",
+      "analyze",
+      "bundle"
+    ],
+    "aliases": [
+      "bundle analyzer"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "bun",
+        "command": "bunx next analyze",
+        "minVersion": "16.4.0"
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm next analyze",
+        "minVersion": "16.4.0"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn next analyze",
+        "minVersion": "16.4.0"
+      },
+      {
+        "manager": "npm",
+        "command": "npx next analyze",
+        "note": "Options include `-o/--output`, `--snapshot <name>`, `--port`. `next analyze export` exports data.",
+        "minVersion": "16.4.0"
+      }
+    ]
+  }
+]

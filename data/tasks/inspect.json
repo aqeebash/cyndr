@@ -16,12 +16,13 @@
       "dependency tree",
       "show installed packages"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
         "command": "npm ls",
-        "note": "Add --depth=0 for top-level only, or --all for the full tree."
+        "note": "Shows the top-level tree. Add --all for the full tree."
       },
       {
         "manager": "pnpm",
@@ -62,7 +63,8 @@
       "npm explain",
       "dependency path"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -83,8 +85,12 @@
       },
       {
         "manager": "bun",
-        "command": "bun why <pkg>",
-        "minVersion": "1.2"
+        "command": "bun why <pkg>"
+      },
+      {
+        "manager": "deno",
+        "command": "deno why <pkg>",
+        "note": "Shows the dependency chains that lead to the package."
       }
     ]
   },
@@ -105,7 +111,8 @@
       "package details",
       "package info"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -127,8 +134,7 @@
       },
       {
         "manager": "bun",
-        "command": "bun info <pkg>",
-        "minVersion": "1.2.19"
+        "command": "bun info <pkg>"
       }
     ]
   },
@@ -170,8 +176,7 @@
       },
       {
         "manager": "bun",
-        "command": "bun info <pkg> versions",
-        "minVersion": "1.2.19"
+        "command": "bun info <pkg> versions"
       }
     ]
   },
@@ -190,15 +195,17 @@
       "global packages",
       "what is installed globally"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
-        "command": "npm ls -g --depth=0"
+        "command": "npm ls -g",
+        "note": "Lists top-level global packages."
       },
       {
         "manager": "pnpm",
-        "command": "pnpm ls -g --depth=0"
+        "command": "pnpm ls -g"
       },
       {
         "manager": "yarn1",
@@ -227,7 +234,8 @@
       "where are global packages",
       "global bin path"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -241,8 +249,8 @@
       },
       {
         "manager": "yarn1",
-        "command": "yarn global dir",
-        "note": "Use `yarn global bin` for the binaries folder."
+        "command": "yarn global bin",
+        "note": "Prints the directory where global binaries are linked."
       },
       {
         "manager": "bun",
@@ -266,7 +274,8 @@
       "find a package",
       "search npm"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",

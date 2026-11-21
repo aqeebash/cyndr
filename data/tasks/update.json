@@ -15,12 +15,13 @@
       "what is outdated",
       "outdated packages"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
         "command": "npm outdated",
-        "note": "Exits with code 1 if anything is outdated."
+        "note": "Lists current, wanted and latest versions."
       },
       {
         "manager": "pnpm",
@@ -34,13 +35,18 @@
       {
         "manager": "yarn",
         "command": "yarn upgrade-interactive",
-        "note": "No plain `outdated` list in core. The interactive upgrader shows what has updates.",
+        "note": "Opens the interactive upgrader, which lists packages that have updates.",
         "caveat": "Different workflow from the other managers."
       },
       {
         "manager": "bun",
-        "command": "bun outdated",
-        "minVersion": "1.2"
+        "command": "bun outdated"
+      },
+      {
+        "manager": "deno",
+        "command": "deno outdated",
+        "note": "Add --update to apply the updates.",
+        "minVersion": "2.0"
       }
     ]
   },
@@ -86,6 +92,12 @@
         "manager": "bun",
         "command": "bun update",
         "note": "Respects semver ranges in package.json."
+      },
+      {
+        "manager": "deno",
+        "command": "deno outdated --update",
+        "note": "Updates within the existing semver ranges.",
+        "minVersion": "2.0"
       }
     ]
   },
@@ -104,7 +116,8 @@
       "upgrade one package",
       "update single dependency"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -154,7 +167,7 @@
       {
         "manager": "npm",
         "command": "npm install <pkg>@latest",
-        "note": "Per package. For all packages at once, use `npx npm-check-updates -u` then `npm install`."
+        "note": "Per package. For everything at once: `npx npm-check-updates -u`, then `npm install`."
       },
       {
         "manager": "pnpm",
@@ -173,8 +186,13 @@
       },
       {
         "manager": "bun",
-        "command": "bun update --latest",
-        "minVersion": "1.2"
+        "command": "bun update --latest"
+      },
+      {
+        "manager": "deno",
+        "command": "deno outdated --update --latest",
+        "note": "Ignores the semver ranges.",
+        "minVersion": "2.0"
       }
     ]
   },
@@ -193,12 +211,13 @@
       "choose updates",
       "select packages to update"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
         "command": "npx npm-check-updates --interactive",
-        "note": "npm has no built-in interactive mode. This uses a popular third-party tool.",
+        "note": "npm has no built-in interactive mode. npm-check-updates `-i` lets you pick packages and rewrites package.json.",
         "caveat": "Third-party tool (npm-check-updates)."
       },
       {
@@ -217,8 +236,7 @@
       },
       {
         "manager": "bun",
-        "command": "bun update --interactive",
-        "minVersion": "1.2"
+        "command": "bun update --interactive"
       }
     ]
   },
@@ -237,12 +255,13 @@
       "remove duplicates",
       "dedupe lockfile"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
         "command": "npm dedupe",
-        "note": "Alias: npm ddp."
+        "note": "Alias: ddp. `npm find-dupes` shows what it would change without changing anything."
       },
       {
         "manager": "pnpm",

@@ -1,0 +1,249 @@
+[
+  {
+    "id": "llama-build",
+    "category": "llama-build",
+    "title": "Build llama.cpp from source",
+    "description": "Configure and compile with CMake. Binaries land in build/bin/.",
+    "tags": [
+      "llama.cpp",
+      "build",
+      "cmake"
+    ],
+    "aliases": [
+      "compile llama.cpp"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "cmake",
+        "command": "cmake -B build && cmake --build build --config Release",
+        "note": "Add `-j 8` to the build step for parallel jobs."
+      }
+    ]
+  },
+  {
+    "id": "llama-build-cuda",
+    "category": "llama-build",
+    "title": "Build with CUDA",
+    "description": "Build with CUDA.",
+    "tags": [
+      "llama.cpp",
+      "build",
+      "cmake"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "cmake",
+        "command": "cmake -B build -DGGML_CUDA=ON && cmake --build build --config Release",
+        "note": "Needs the CUDA toolkit."
+      }
+    ]
+  },
+  {
+    "id": "llama-build-vulkan",
+    "category": "llama-build",
+    "title": "Build with Vulkan",
+    "description": "Build with Vulkan.",
+    "tags": [
+      "llama.cpp",
+      "build",
+      "cmake"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "cmake",
+        "command": "cmake -B build -DGGML_VULKAN=ON && cmake --build build --config Release"
+      }
+    ]
+  },
+  {
+    "id": "llama-build-hip",
+    "category": "llama-build",
+    "title": "Build with HIP (AMD)",
+    "description": "Build with HIP (AMD).",
+    "tags": [
+      "llama.cpp",
+      "build",
+      "cmake"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "cmake",
+        "command": "cmake -S . -B build -DGGML_HIP=ON -DGPU_TARGETS=gfx1030 -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release",
+        "note": "Set GPU_TARGETS to your GPU."
+      }
+    ]
+  },
+  {
+    "id": "llama-build-blas",
+    "category": "llama-build",
+    "title": "Build with OpenBLAS",
+    "description": "Build with OpenBLAS.",
+    "tags": [
+      "llama.cpp",
+      "build",
+      "cmake"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "cmake",
+        "command": "cmake -B build -DGGML_BLAS=ON -DGGML_BLAS_VENDOR=OpenBLAS && cmake --build build --config Release"
+      }
+    ]
+  },
+  {
+    "id": "llama-build-opencl",
+    "category": "llama-build",
+    "title": "Build with OpenCL",
+    "description": "Build with OpenCL.",
+    "tags": [
+      "llama.cpp",
+      "build",
+      "cmake"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "cmake",
+        "command": "cmake -B build -DGGML_OPENCL=ON && cmake --build build --config Release"
+      }
+    ]
+  },
+  {
+    "id": "llama-build-cann",
+    "category": "llama-build",
+    "title": "Build with CANN (Ascend)",
+    "description": "Build with CANN (Ascend).",
+    "tags": [
+      "llama.cpp",
+      "build",
+      "cmake"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "cmake",
+        "command": "cmake -B build -DGGML_CANN=on && cmake --build build --config Release"
+      }
+    ]
+  },
+  {
+    "id": "llama-build-no-metal",
+    "category": "llama-build",
+    "title": "Build without Metal",
+    "description": "Build without Metal.",
+    "tags": [
+      "llama.cpp",
+      "build",
+      "cmake"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "cmake",
+        "command": "cmake -B build -DGGML_METAL=OFF && cmake --build build --config Release",
+        "note": "Metal is on by default on macOS."
+      }
+    ]
+  },
+  {
+    "id": "llama-build-debug",
+    "category": "llama-build",
+    "title": "Debug build",
+    "description": "Debug build.",
+    "tags": [
+      "llama.cpp",
+      "build",
+      "cmake"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "cmake",
+        "command": "cmake -B build -DCMAKE_BUILD_TYPE=Debug && cmake --build build"
+      }
+    ]
+  },
+  {
+    "id": "llama-build-static",
+    "category": "llama-build",
+    "title": "Static build",
+    "description": "Static build.",
+    "tags": [
+      "llama.cpp",
+      "build",
+      "cmake"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "cmake",
+        "command": "cmake -B build -DBUILD_SHARED_LIBS=OFF && cmake --build build --config Release"
+      }
+    ]
+  },
+  {
+    "id": "llama-build-no-openmp",
+    "category": "llama-build",
+    "title": "Build without OpenMP",
+    "description": "Build without OpenMP.",
+    "tags": [
+      "llama.cpp",
+      "build",
+      "cmake"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "cmake",
+        "command": "cmake -B build -DGGML_OPENMP=OFF && cmake --build build --config Release"
+      }
+    ]
+  },
+  {
+    "id": "llama-build-backend-dl",
+    "category": "llama-build",
+    "title": "Build backends as loadable modules",
+    "description": "Build backends as loadable modules.",
+    "tags": [
+      "llama.cpp",
+      "build",
+      "cmake"
+    ],
+    "aliases": [],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "cmake",
+        "command": "cmake -B build -DGGML_BACKEND_DL=ON && cmake --build build --config Release",
+        "note": "Dynamic backend loading."
+      }
+    ]
+  }
+]

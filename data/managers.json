@@ -5,7 +5,12 @@
     "kind": "runtime",
     "runner": "bunx",
     "speedRank": 1,
-    "website": "https://bun.sh/docs"
+    "website": "https://bun.sh/docs",
+    "packs": [
+      "js",
+      "nextjs",
+      "node"
+    ]
   },
   {
     "id": "pnpm",
@@ -13,7 +18,12 @@
     "kind": "package-manager",
     "runner": "pnpm dlx",
     "speedRank": 2,
-    "website": "https://pnpm.io/cli/install"
+    "website": "https://pnpm.io/cli/install",
+    "packs": [
+      "js",
+      "nextjs",
+      "node"
+    ]
   },
   {
     "id": "yarn",
@@ -21,7 +31,11 @@
     "kind": "package-manager",
     "runner": "yarn dlx",
     "speedRank": 3,
-    "website": "https://yarnpkg.com/cli"
+    "website": "https://yarnpkg.com/cli",
+    "packs": [
+      "js",
+      "nextjs"
+    ]
   },
   {
     "id": "deno",
@@ -29,7 +43,11 @@
     "kind": "runtime",
     "runner": "deno run npm:<pkg>",
     "speedRank": 3,
-    "website": "https://docs.deno.com"
+    "website": "https://docs.deno.com",
+    "packs": [
+      "js",
+      "node"
+    ]
   },
   {
     "id": "npm",
@@ -37,7 +55,11 @@
     "kind": "package-manager",
     "runner": "npx",
     "speedRank": 4,
-    "website": "https://docs.npmjs.com/cli"
+    "website": "https://docs.npmjs.com/cli",
+    "packs": [
+      "js",
+      "nextjs"
+    ]
   },
   {
     "id": "yarn1",
@@ -45,7 +67,10 @@
     "kind": "package-manager",
     "runner": null,
     "speedRank": 5,
-    "website": "https://classic.yarnpkg.com/en/docs/cli"
+    "website": "https://classic.yarnpkg.com/en/docs/cli",
+    "packs": [
+      "js"
+    ]
   },
   {
     "id": "corepack",
@@ -53,6 +78,141 @@
     "kind": "version-manager",
     "runner": null,
     "speedRank": 9,
-    "website": "https://nodejs.org/api/corepack.html"
+    "website": "https://nodejs.org/api/corepack.html",
+    "packs": [
+      "js"
+    ]
+  },
+  {
+    "id": "fnm",
+    "name": "fnm",
+    "kind": "version-manager",
+    "runner": null,
+    "speedRank": 1,
+    "website": "https://github.com/Schniz/fnm",
+    "packs": [
+      "node"
+    ]
+  },
+  {
+    "id": "volta",
+    "name": "Volta",
+    "kind": "version-manager",
+    "runner": null,
+    "speedRank": 2,
+    "website": "https://volta.sh",
+    "packs": [
+      "node"
+    ]
+  },
+  {
+    "id": "nvm",
+    "name": "nvm",
+    "kind": "version-manager",
+    "runner": null,
+    "speedRank": 3,
+    "website": "https://github.com/nvm-sh/nvm",
+    "packs": [
+      "node"
+    ]
+  },
+  {
+    "id": "node",
+    "name": "Node.js",
+    "kind": "runtime",
+    "runner": null,
+    "speedRank": 4,
+    "website": "https://nodejs.org/docs/latest/api/cli.html",
+    "packs": [
+      "node"
+    ]
+  },
+  {
+    "id": "create-next-app",
+    "name": "create-next-app",
+    "kind": "framework-cli",
+    "runner": null,
+    "speedRank": 1,
+    "website": "https://nextjs.org/docs/app/api-reference/cli/create-next-app",
+    "packs": [
+      "nextjs"
+    ]
+  },
+  {
+    "id": "llama",
+    "name": "llama (unified)",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 1,
+    "website": "https://github.com/ggml-org/llama.cpp",
+    "packs": [
+      "llama"
+    ]
+  },
+  {
+    "id": "llama-cli",
+    "name": "llama-cli",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 2,
+    "website": "https://github.com/ggml-org/llama.cpp/tree/master/tools/cli",
+    "packs": [
+      "llama"
+    ]
+  },
+  {
+    "id": "llama-completion",
+    "name": "llama-completion",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 3,
+    "website": "https://github.com/ggml-org/llama.cpp/tree/master/tools/completion",
+    "packs": [
+      "llama"
+    ]
+  },
+  {
+    "id": "llama-server",
+    "name": "llama-server",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 4,
+    "website": "https://github.com/ggml-org/llama.cpp/tree/master/tools/server",
+    "packs": [
+      "llama"
+    ]
+  },
+  {
+    "id": "llama-quantize",
+    "name": "llama-quantize",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://github.com/ggml-org/llama.cpp/tree/master/tools/quantize",
+    "packs": [
+      "llama"
+    ]
+  },
+  {
+    "id": "cmake",
+    "name": "CMake",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 6,
+    "website": "https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md",
+    "packs": [
+      "llama"
+    ]
+  },
+  {
+    "id": "python",
+    "name": "Python",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 7,
+    "website": "https://github.com/ggml-org/llama.cpp",
+    "packs": [
+      "llama"
+    ]
   }
 ]

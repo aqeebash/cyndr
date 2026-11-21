@@ -1,0 +1,293 @@
+[
+  {
+    "id": "adv-clean-node-modules",
+    "category": "advanced",
+    "title": "Delete node_modules",
+    "description": "Remove installed dependencies so the next install starts clean.",
+    "tags": [
+      "clean",
+      "node_modules",
+      "reset",
+      "purge"
+    ],
+    "aliases": [
+      "remove node_modules",
+      "wipe node_modules",
+      "pnpm purge"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "pnpm",
+        "command": "pnpm clean",
+        "note": "Cleans every workspace project. Alias: pnpm purge. Add --lockfile to also remove pnpm-lock.yaml."
+      },
+      {
+        "manager": "npm",
+        "command": "rm -rf node_modules"
+      },
+      {
+        "manager": "yarn1",
+        "command": "rm -rf node_modules"
+      },
+      {
+        "manager": "yarn",
+        "command": "rm -rf node_modules"
+      },
+      {
+        "manager": "bun",
+        "command": "rm -rf node_modules"
+      }
+    ]
+  },
+  {
+    "id": "adv-find-duplicates",
+    "category": "advanced",
+    "title": "Find duplicate packages",
+    "description": "Report duplicated versions in the tree without changing anything.",
+    "tags": [
+      "duplicates",
+      "dedupe",
+      "check"
+    ],
+    "aliases": [
+      "find dupes",
+      "dedupe check"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm find-dupes",
+        "note": "Same as `npm dedupe --dry-run`."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm dedupe --check"
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn dedupe --check",
+        "note": "Exits with code 1 if duplicates are found."
+      }
+    ]
+  },
+  {
+    "id": "adv-prune-extraneous",
+    "category": "advanced",
+    "title": "Remove extraneous packages",
+    "description": "Delete installed packages that are not listed in package.json.",
+    "tags": [
+      "prune",
+      "extraneous",
+      "cleanup"
+    ],
+    "aliases": [
+      "npm prune"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm prune"
+      }
+    ]
+  },
+  {
+    "id": "adv-doctor",
+    "category": "advanced",
+    "title": "Check the health of your npm setup",
+    "description": "Run npm's environment checks (registry, cache, versions, permissions).",
+    "tags": [
+      "doctor",
+      "health",
+      "diagnose"
+    ],
+    "aliases": [
+      "npm doctor"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm doctor"
+      }
+    ]
+  },
+  {
+    "id": "adv-patch-start",
+    "category": "advanced",
+    "title": "Start patching a dependency",
+    "description": "Extract a clean copy of a package to edit, then commit the diff as a patch.",
+    "tags": [
+      "patch",
+      "dependency",
+      "fix",
+      "patch-package"
+    ],
+    "aliases": [
+      "patch package",
+      "edit node_modules properly"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm patch add <pkg>@<version>",
+        "note": "Prints an edit directory. Edit it, then run `npm patch commit <edit-dir>`."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm patch <pkg>@<version>",
+        "note": "Run `pnpm install` first. Extracts to node_modules/.pnpm_patches/<pkg> unless you pass --edit-dir."
+      }
+    ]
+  },
+  {
+    "id": "adv-patch-commit",
+    "category": "advanced",
+    "title": "Save a dependency patch",
+    "description": "Generate the patch file and register it so it is re-applied on every install.",
+    "tags": [
+      "patch",
+      "commit",
+      "dependency"
+    ],
+    "aliases": [
+      "patch-commit"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm patch commit <edit-dir>",
+        "note": "Writes patches/<name>@<version>.patch and updates package-lock.json."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm patch-commit <edit-dir>",
+        "note": "Registers the patch in patchedDependencies."
+      }
+    ]
+  },
+  {
+    "id": "adv-patch-list",
+    "category": "advanced",
+    "title": "List registered patches",
+    "description": "Show the patches your project applies.",
+    "tags": [
+      "patch",
+      "list"
+    ],
+    "aliases": [
+      "npm patch ls"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm patch ls"
+      }
+    ]
+  },
+  {
+    "id": "adv-patch-remove",
+    "category": "advanced",
+    "title": "Remove a dependency patch",
+    "description": "Unregister a patch and delete its file.",
+    "tags": [
+      "patch",
+      "remove"
+    ],
+    "aliases": [
+      "npm patch rm"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm patch rm <pkg>@<version>"
+      }
+    ]
+  },
+  {
+    "id": "adv-deploy",
+    "category": "advanced",
+    "title": "Create a deployable copy of one workspace package",
+    "description": "Copy a workspace package with only its production dependencies, for example into a Docker image.",
+    "tags": [
+      "deploy",
+      "docker",
+      "monorepo",
+      "workspace"
+    ],
+    "aliases": [
+      "pnpm deploy",
+      "prune workspace",
+      "docker monorepo"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "pnpm",
+        "command": "pnpm --filter=<name> --prod deploy <target-dir>",
+        "note": "The filter must match exactly one project and the target must be empty (or add --force)."
+      }
+    ]
+  },
+  {
+    "id": "adv-fetch-for-docker",
+    "category": "advanced",
+    "title": "Pre-fetch dependencies for Docker layer caching",
+    "description": "Download packages using only the lockfile so the layer caches until the lockfile changes.",
+    "tags": [
+      "fetch",
+      "docker",
+      "cache",
+      "ci"
+    ],
+    "aliases": [
+      "pnpm fetch"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-20",
+    "variants": [
+      {
+        "manager": "pnpm",
+        "command": "pnpm fetch --prod",
+        "note": "Then `pnpm install -r --offline --prod` after copying the sources."
+      }
+    ]
+  },
+  {
+    "id": "adv-pkg-edit",
+    "category": "advanced",
+    "title": "Read or edit package.json from the CLI",
+    "description": "Get and set package.json fields without opening the file.",
+    "tags": [
+      "package.json",
+      "pkg",
+      "edit",
+      "scripts"
+    ],
+    "aliases": [
+      "npm pkg set",
+      "npm pkg get"
+    ],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm pkg get name"
+      }
+    ]
+  }
+]

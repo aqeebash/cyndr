@@ -15,7 +15,8 @@
       "add package",
       "npm install package"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -36,8 +37,7 @@
       },
       {
         "manager": "bun",
-        "command": "bun add <pkg>",
-        "note": "Alias: bun a."
+        "command": "bun add <pkg>"
       },
       {
         "manager": "deno",
@@ -63,7 +63,8 @@
       "install as dev dependency",
       "dev dep"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -114,7 +115,8 @@
       "no caret",
       "save exact"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -160,7 +162,8 @@
       "install specific version",
       "install @latest"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -200,7 +203,8 @@
       "optional dep",
       "save optional"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -243,12 +247,13 @@
       "save peer",
       "peer dep"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
         "command": "npm install --save-peer <pkg>",
-        "note": "Also installs it unless --legacy-peer-deps style options say otherwise."
+        "note": "Saves the package to peerDependencies."
       },
       {
         "manager": "pnpm",
@@ -261,6 +266,10 @@
       {
         "manager": "yarn",
         "command": "yarn add --peer <pkg>"
+      },
+      {
+        "manager": "bun",
+        "command": "bun add --peer <pkg>"
       }
     ]
   },
@@ -285,8 +294,9 @@
     "variants": [
       {
         "manager": "npm",
-        "command": "npm install github:<user>/<repo>",
-        "note": "Append #<branch-or-tag> to pick a ref."
+        "command": "npm install github:<user>/<repo> --allow-git=all",
+        "note": "npm 12 blocks git dependencies by default. --allow-git accepts all, root or none. Append #<branch-or-tag> to pick a ref.",
+        "caveat": "npm 12 needs --allow-git (or allow-git in .npmrc) for git dependencies."
       },
       {
         "manager": "pnpm",
@@ -322,7 +332,8 @@
       "delete package",
       "remove package"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-20",
     "variants": [
       {
         "manager": "npm",
@@ -344,8 +355,7 @@
       },
       {
         "manager": "bun",
-        "command": "bun remove <pkg>",
-        "note": "Alias: bun rm."
+        "command": "bun remove <pkg>"
       },
       {
         "manager": "deno",

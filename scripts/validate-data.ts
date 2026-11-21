@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { categoriesSchema, managersSchema, parseData, tasksSchema } from '../src/data/schema';
+import { categoriesSchema, managersSchema, packsSchema, parseData, tasksSchema } from '../src/data/schema';
 import { validateDataset } from '../src/data/validation';
 
 const rootDir = fileURLToPath(new URL('..', import.meta.url));
@@ -12,6 +12,7 @@ function readJson(label: string): unknown {
 }
 
 function main(): void {
+  const packs = parseData(readJson('data/packs.json'), packsSchema, 'data/packs.json');
   const managers = parseData(readJson('data/managers.json'), managersSchema, 'data/managers.json');
   const categories = parseData(
     readJson('data/categories.json'),
@@ -26,7 +27,7 @@ function main(): void {
     return parseData(readJson(label), tasksSchema, label);
   });
 
-  const errors = validateDataset(managers, categories, tasks);
+  const errors = validateDataset(managers, categories, tasks, packs);
 
   if (errors.length > 0) {
     console.error(`Data validation failed with ${errors.length} error(s):`);
@@ -38,7 +39,7 @@ function main(): void {
   }
 
   console.log(
-    `Data validation passed: ${managers.length} managers, ${categories.length} categories, ${tasks.length} tasks.`,
+    `Data validation passed: ${packs.length} packs, ${managers.length} managers, ${categories.length} categories, ${tasks.length} tasks.`,
   );
 }
 
