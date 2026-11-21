@@ -1,3 +1,6 @@
+import { useId } from 'react';
+import type { KeyboardEvent } from 'react';
+
 interface SwitchProps {
   checked: boolean;
   onChange: (checked: boolean) => void;
@@ -5,29 +8,41 @@ interface SwitchProps {
   testId?: string;
 }
 
-/** Accessible switch with a 44px touch target; no native checkbox styling. */
+/** Accessible capsule switch with a 40x22 track and an 18px knob. */
 export function Switch({ checked, onChange, label, testId }: SwitchProps) {
+  const id = useId();
+  const toggle = () => onChange(!checked);
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === ' ' || event.key === 'Enter') {
+      event.preventDefault();
+      toggle();
+    }
+  };
+
   return (
-    <span className="inline-flex min-h-11 items-center gap-2">
+    <label htmlFor={id} className="inline-flex min-h-11 cursor-pointer items-center gap-2">
       <button
+        id={id}
         type="button"
         role="switch"
         aria-checked={checked}
         aria-label={label}
         data-testid={testId}
-        onClick={() => onChange(!checked)}
-        className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
-          checked ? 'bg-ink' : 'bg-panel'
+        onClick={toggle}
+        onKeyDown={handleKeyDown}
+        className={`relative inline-flex h-[22px] w-10 shrink-0 items-center rounded-full border p-[2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none ${
+          checked ? 'border-accent bg-accent' : 'border-line bg-panel'
         }`}
       >
         <span
           aria-hidden="true"
-          className={`block h-5 w-5 rounded-full transition-transform duration-150 ${
-            checked ? '-translate-x-1 bg-on-solid' : 'translate-x-1 bg-ink-2'
+          className={`block h-[18px] w-[18px] rounded-full bg-ink ring-1 ring-on-solid/60 transition-transform duration-150 motion-reduce:transition-none ${
+            checked ? 'translate-x-[18px]' : 'translate-x-0'
           }`}
         />
       </button>
       <span className="text-body text-ink-2">{label}</span>
-    </span>
+    </label>
   );
 }
