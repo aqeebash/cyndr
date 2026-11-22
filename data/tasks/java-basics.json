@@ -1,0 +1,41 @@
+[
+  {
+    "id": "java-compile",
+    "category": "java-basics",
+    "title": "Compile a Java file",
+    "description": "Compile Java source code into class files.",
+    "tags": ["java", "javac", "compile"],
+    "aliases": ["javac", "compile java"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "javac", "command": "javac <File>.java", "note": "Compiles a Java source file to a .class file." }
+    ]
+  },
+  {
+    "id": "java-run-class",
+    "category": "java-basics",
+    "title": "Run a Java class",
+    "description": "Run a compiled Java class.",
+    "tags": ["java", "run", "class"],
+    "aliases": ["java run", "run java class"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "java", "command": "java <ClassName>", "note": "Runs a class with a main method from the classpath." }
+    ]
+  },
+  {
+    "id": "java-run-jar",
+    "category": "java-basics",
+    "title": "Run a JAR file",
+    "description": "Run a packaged Java application JAR.",
+    "tags": ["java", "jar", "run"],
+    "aliases": ["java -jar", "run jar"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "java", "command": "java -jar <app>.jar", "note": "Runs the main class specified in the JAR manifest." }
+    ]
+  }
+]

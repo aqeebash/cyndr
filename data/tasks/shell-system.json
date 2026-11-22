@@ -1,0 +1,153 @@
+[
+  {
+    "id": "shell-brew-install",
+    "category": "shell-system",
+    "title": "Install a package with Homebrew",
+    "description": "Install a formula or cask with Homebrew on macOS or Linux.",
+    "tags": [
+      "brew",
+      "homebrew",
+      "install",
+      "package"
+    ],
+    "aliases": [
+      "brew install",
+      "install with homebrew"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "homebrew",
+        "command": "brew install <formula>",
+        "note": "Installs a Homebrew formula."
+      }
+    ]
+  },
+  {
+    "id": "shell-brew-update-upgrade",
+    "category": "shell-system",
+    "title": "Update Homebrew and upgrade packages",
+    "description": "Fetch the latest Homebrew metadata and upgrade installed packages.",
+    "tags": [
+      "brew",
+      "homebrew",
+      "update",
+      "upgrade"
+    ],
+    "aliases": [
+      "brew update",
+      "brew upgrade",
+      "update homebrew"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "homebrew",
+        "command": "brew update && brew upgrade",
+        "note": "Updates Homebrew and then upgrades installed formulae and casks."
+      }
+    ]
+  },
+  {
+    "id": "shell-brew-uninstall",
+    "category": "shell-system",
+    "title": "Uninstall a Homebrew package",
+    "description": "Remove an installed formula or cask with Homebrew.",
+    "tags": [
+      "brew",
+      "homebrew",
+      "uninstall",
+      "remove"
+    ],
+    "aliases": [
+      "brew uninstall",
+      "remove homebrew package"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "homebrew",
+        "command": "brew uninstall <formula>",
+        "note": "Uninstalls a Homebrew formula."
+      }
+    ]
+  },
+  {
+    "id": "shell-brew-search",
+    "category": "shell-system",
+    "title": "Search for Homebrew packages",
+    "description": "Search for formulae and casks in Homebrew.",
+    "tags": [
+      "brew",
+      "homebrew",
+      "search"
+    ],
+    "aliases": [
+      "brew search",
+      "find homebrew package"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "homebrew",
+        "command": "brew search <text>",
+        "note": "Searches formulae and casks matching the text."
+      }
+    ]
+  },
+  {
+    "id": "shell-brew-list",
+    "category": "shell-system",
+    "title": "List installed Homebrew packages",
+    "description": "Show formulae and casks installed by Homebrew.",
+    "tags": [
+      "brew",
+      "homebrew",
+      "list",
+      "installed"
+    ],
+    "aliases": [
+      "brew list",
+      "list homebrew packages"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "homebrew",
+        "command": "brew list",
+        "note": "Lists installed Homebrew formulae and casks."
+      }
+    ]
+  },
+  {
+    "id": "shell-sudo-run",
+    "category": "shell-system",
+    "title": "Run a command with elevated privileges",
+    "description": "Execute a command as the superuser on macOS or Linux.",
+    "tags": [
+      "sudo",
+      "admin",
+      "root",
+      "permissions"
+    ],
+    "aliases": [
+      "sudo",
+      "run as admin",
+      "superuser"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "sudo",
+        "command": "sudo <command>",
+        "note": "Runs the command with elevated privileges after authentication."
+      }
+    ]
+  }
+]

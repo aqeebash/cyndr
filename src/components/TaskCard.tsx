@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { categories } from '../data';
 import type { Manager, PackOrdering, Task, Variant } from '../data/types';
 import { categoryIconElement } from '../lib/categoryIcons';
@@ -46,27 +46,30 @@ export function TaskCard({
     [selectedVariants, task.variants, managers, preferredManagers, ordering],
   );
   const category = categories.find((candidate) => candidate.id === task.category);
+  const categoryName = category?.name ?? task.category;
+  const [expandedCard, setExpandedCard] = useState(false);
+  const variantsId = useId();
+  const compactLimit = 2;
+  const visibleVariants = expandedCard ? variants : variants.slice(0, compactLimit);
+  const hasMore = variants.length > compactLimit;
+  const hiddenCount = Math.max(0, variants.length - visibleVariants.length);
 
   return (
     <article
       data-testid="task-card"
-      className="rounded-card border border-line bg-card p-5 shadow-card transition-colors duration-150"
+      className={`task-card rounded-card border border-line bg-card p-4 shadow-card ${
+        expandedCard ? 'task-card--expanded' : ''
+      }`}
     >
-      <div className="flex min-h-9 items-start justify-between gap-3">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-panel px-2.5 py-1 text-section-label font-medium text-ink-2">
-          {categoryIconElement(category?.icon, 14)}
-          {category?.name ?? task.category}
-        </span>
-        <div className="flex shrink-0 items-center gap-2">
-          {task.verified ? (
-            <Badge tone="accent" title={task.verifiedOn ? `Verified on ${task.verifiedOn}` : 'Verified'}>
-              Verified
-            </Badge>
-          ) : (
-            <Badge tone="dashed" title="unverified — check the official docs">
-              unverified — check the official docs
-            </Badge>
-          )}
+      <div className="task-card__header min-w-0">
+        <div className="flex min-w-0 items-center justify-between gap-2">
+          <span
+            className="inline-flex min-w-0 items-center gap-1.5 rounded-full bg-panel px-2.5 py-1 text-section-label font-medium text-ink-2"
+            title={categoryName}
+          >
+            {categoryIconElement(category?.icon, 14)}
+            <span className="min-w-0 truncate">{categoryName}</span>
+          </span>
           {onToggleFavorite && (
             <FavoriteButton
               active={isFavorite}
@@ -76,15 +79,29 @@ export function TaskCard({
             />
           )}
         </div>
+
+        <div className="mt-2 flex min-w-0 items-center gap-2">
+          <h2 className="task-card__title text-card-title font-semibold text-ink" title={task.title}>
+            {task.title}
+          </h2>
+          {task.verified ? (
+            <Badge tone="accent" title={task.verifiedOn ? `Verified on ${task.verifiedOn}` : 'Verified'}>
+              Verified
+            </Badge>
+          ) : (
+            <Badge tone="dashed" title="unverified — check the official docs">
+              unverified — check the official docs
+            </Badge>
+          )}
+        </div>
+
+        <p className="mt-1 line-clamp-3 text-body text-ink-2" title={task.description}>
+          {task.description}
+        </p>
       </div>
 
-      <div className="mt-3 min-h-[4.5rem]">
-        <h2 className="text-card-title font-semibold text-ink">{task.title}</h2>
-        <p className="mt-1 line-clamp-2 text-body text-ink-2">{task.description}</p>
-      </div>
-
-      <div className="mt-4 flex flex-col gap-2">
-        {variants.map((variant, index) => {
+      <div id={variantsId} className="task-card__variants flex min-w-0 flex-col gap-2">
+        {visibleVariants.map((variant, index) => {
           const key = commandFavoriteKey(task.id, variant.manager);
 
           return (
@@ -98,9 +115,24 @@ export function TaskCard({
               onToggleFavorite={onToggleCommandFavorite}
               favoriteSubject={`${managerById.get(variant.manager)?.name ?? variant.manager} command for ${task.title}`}
               copyTestId={`copy-${task.id}-${variant.manager}`}
+              wrap={expandedCard}
+              compact={!expandedCard}
             />
           );
         })}
+        {hasMore && (
+          <button
+            type="button"
+            data-testid={`show-variants-${task.id}`}
+            aria-expanded={expandedCard}
+            aria-controls={variantsId}
+            title={expandedCard ? 'Show fewer variants' : `Show ${hiddenCount} more variants`}
+            onClick={() => setExpandedCard((current) => !current)}
+            className="flex h-9 w-full shrink-0 items-center justify-center rounded-full border border-line bg-panel px-3 text-chip font-medium text-ink-2 transition-colors duration-150 hover:bg-card hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            {expandedCard ? 'Show fewer variants' : `Show ${hiddenCount} more variants`}
+          </button>
+        )}
       </div>
     </article>
   );

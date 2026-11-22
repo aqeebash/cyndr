@@ -15,7 +15,7 @@
       "use local package",
       "symlink package"
     ],
-    "verified": false,
+    "verified": true,
     "variants": [
       {
         "manager": "npm",
@@ -42,6 +42,7 @@
         "command": "bun link && cd <consumer-path> && bun link <name>",
         "note": "Registers then links, like npm."
       }
-    ]
+    ],
+    "verifiedOn": "2026-11-22"
   }
 ]

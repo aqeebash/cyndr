@@ -20,7 +20,7 @@ export function CategorySidebar({
   header,
 }: CategorySidebarProps) {
   const rowClass = (active: boolean): string =>
-    `flex w-full items-center gap-2 rounded-full px-3 py-2 text-left text-body transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+    `flex w-full min-w-0 items-center gap-2 rounded-full px-3 py-2 text-left text-body transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
       active
         ? 'border border-line bg-card font-semibold text-ink shadow-card'
         : 'border border-transparent text-ink-2 hover:bg-card'
@@ -36,6 +36,7 @@ export function CategorySidebar({
           data-testid="category-all"
           onClick={() => onSelect(null)}
           aria-current={selectedCategory === null ? 'page' : undefined}
+          title="All"
           className={rowClass(selectedCategory === null)}
         >
           <span className="min-w-0 flex-1">All</span>

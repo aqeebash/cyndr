@@ -290,13 +290,12 @@
       "install from git",
       "install from branch"
     ],
-    "verified": false,
+    "verified": true,
     "variants": [
       {
         "manager": "npm",
         "command": "npm install github:<user>/<repo> --allow-git=all",
-        "note": "npm 12 blocks git dependencies by default. --allow-git accepts all, root or none. Append #<branch-or-tag> to pick a ref.",
-        "caveat": "npm 12 needs --allow-git (or allow-git in .npmrc) for git dependencies."
+        "note": "Append #<branch-or-tag> to pick a ref. Use --allow-git=all|root|none to control git dependency policy."
       },
       {
         "manager": "pnpm",
@@ -313,7 +312,8 @@
         "command": "bun add github:<user>/<repo>",
         "note": "Append #<branch-or-tag> to pick a ref."
       }
-    ]
+    ],
+    "verifiedOn": "2026-11-22"
   },
   {
     "id": "remove-dependency",

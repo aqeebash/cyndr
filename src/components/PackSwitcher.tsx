@@ -10,34 +10,26 @@ export function PackSwitcher({ packs, activePackId, onSelect }: PackSwitcherProp
   if (packs.length === 0) return null;
 
   return (
-    <section aria-labelledby="pack-switcher-label" className="mb-6">
-      <h3 id="pack-switcher-label" className="mb-2 text-section-label font-semibold text-ink-2">
-        Pack
-      </h3>
-      <div role="radiogroup" aria-labelledby="pack-switcher-label" className="space-y-1">
-        {packs.map((pack) => {
-          const active = pack.id === activePackId;
-
-          return (
-            <button
-              key={pack.id}
-              type="button"
-              role="radio"
-              data-testid={`pack-${pack.id}`}
-              aria-checked={active}
-              title={pack.description}
-              onClick={() => onSelect(pack.id)}
-              className={`flex w-full items-center gap-2 rounded-full px-3 py-2 text-left text-body transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
-                active
-                  ? 'border border-line bg-card font-semibold text-ink shadow-card'
-                  : 'border border-transparent text-ink-2 hover:bg-card'
-              }`}
-            >
-              <span className="min-w-0 flex-1 truncate">{pack.name}</span>
-            </button>
-          );
-        })}
-      </div>
+    <section className="mb-6">
+      <label
+        htmlFor="pack-select"
+        className="mb-2 block text-section-label font-semibold text-ink-2"
+      >
+        Choose pack
+      </label>
+      <select
+        id="pack-select"
+        data-testid="pack-select"
+        value={activePackId}
+        onChange={(event) => onSelect(event.target.value)}
+        className="w-full rounded-xl border border-line bg-card px-3 py-2 text-body text-ink shadow-card transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      >
+        {packs.map((pack) => (
+          <option key={pack.id} value={pack.id}>
+            {pack.name}
+          </option>
+        ))}
+      </select>
     </section>
   );
 }

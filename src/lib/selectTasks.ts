@@ -16,9 +16,8 @@ export interface Filters {
   /** null means all categories. */
   category: string | null;
   verifiedFilter: VerifiedFilter;
-  /** Active pack id; ignored when searchAllPacks is true. */
+  /** Active pack id. Ignored while searching so results come from all packs. */
   packId: string;
-  searchAllPacks: boolean;
 }
 
 export interface TaskView {
@@ -144,9 +143,9 @@ function applyVerified(views: TaskView[], filter: VerifiedFilter): TaskView[] {
   );
 }
 
-/** 3. Pack. Searching all packs skips this step; user snippets stay available. */
-function applyPack(views: TaskView[], packId: string, searchAllPacks: boolean): TaskView[] {
-  if (searchAllPacks || !packId) return views;
+/** 3. Pack. Search is universal across packs; browsing stays scoped to the active pack. */
+function applyPack(views: TaskView[], packId: string, query: string): TaskView[] {
+  if (!packId || query.trim().length > 0) return views;
   return views.filter((view) => view.kind === 'snippet' || view.packId === packId);
 }
 
@@ -264,7 +263,7 @@ function managerCountsFor(views: TaskView[]): Record<string, number> {
 export function selectTasks(input: SelectorInput): SelectorResult {
   const scoped = scopeViews(input);
   const verified = applyVerified(scoped, input.filters.verifiedFilter);
-  const packed = applyPack(verified, input.filters.packId, input.filters.searchAllPacks);
+  const packed = applyPack(verified, input.filters.packId, input.filters.query);
   const searchedWithoutCategory = applySearch(packed, input.filters.query, input.categories);
   const withCategory = applyCategory(packed, input.filters.category);
   const searched = applySearch(withCategory, input.filters.query, input.categories);

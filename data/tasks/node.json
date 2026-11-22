@@ -13,7 +13,8 @@
       "install node lts",
       "latest lts"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-22",
     "variants": [
       {
         "manager": "fnm",
@@ -44,7 +45,8 @@
       "install node 22",
       "install node version"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-22",
     "variants": [
       {
         "manager": "fnm",
@@ -80,7 +82,8 @@
       "change node version",
       "use node 22"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-22",
     "variants": [
       {
         "manager": "fnm",
@@ -105,7 +108,8 @@
     "aliases": [
       "default node version"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-22",
     "variants": [
       {
         "manager": "fnm",
@@ -137,7 +141,8 @@
       "pin node",
       "project node version"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-22",
     "variants": [
       {
         "manager": "volta",
@@ -164,7 +169,8 @@
     "aliases": [
       "installed node versions"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-22",
     "variants": [
       {
         "manager": "fnm",
@@ -194,7 +200,8 @@
     "aliases": [
       "available node versions"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-22",
     "variants": [
       {
         "manager": "fnm",
@@ -219,7 +226,8 @@
     "aliases": [
       "remove node version"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-22",
     "variants": [
       {
         "manager": "fnm",
@@ -244,7 +252,8 @@
     "aliases": [
       "which node version"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-22",
     "variants": [
       {
         "manager": "fnm",
@@ -275,7 +284,8 @@
       "use-on-cd",
       "auto switch node"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-22",
     "variants": [
       {
         "manager": "fnm",
@@ -303,7 +313,8 @@
       "install fnm",
       "install volta"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-22",
     "variants": [
       {
         "manager": "fnm",
@@ -356,7 +367,8 @@
       "out of memory",
       "max old space"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-22",
     "variants": [
       {
         "manager": "node",
@@ -379,7 +391,8 @@
       "node watch",
       "nodemon alternative"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-22",
     "variants": [
       {
         "manager": "node",
@@ -408,7 +421,8 @@
     "aliases": [
       "node --run"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-22",
     "variants": [
       {
         "manager": "node",
@@ -429,7 +443,8 @@
     "aliases": [
       "node --test"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-22",
     "variants": [
       {
         "manager": "node",

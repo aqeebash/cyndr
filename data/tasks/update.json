@@ -65,7 +65,7 @@
       "update everything",
       "update packages"
     ],
-    "verified": false,
+    "verified": true,
     "variants": [
       {
         "manager": "npm",
@@ -99,7 +99,8 @@
         "note": "Updates within the existing semver ranges.",
         "minVersion": "2.0"
       }
-    ]
+    ],
+    "verifiedOn": "2026-11-22"
   },
   {
     "id": "update-one-package",
@@ -162,7 +163,7 @@
       "update major versions",
       "bump to latest"
     ],
-    "verified": false,
+    "verified": true,
     "variants": [
       {
         "manager": "npm",
@@ -194,7 +195,8 @@
         "note": "Ignores the semver ranges.",
         "minVersion": "2.0"
       }
-    ]
+    ],
+    "verifiedOn": "2026-11-22"
   },
   {
     "id": "update-interactive",

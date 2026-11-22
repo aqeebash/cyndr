@@ -1,0 +1,55 @@
+[
+  {
+    "id": "dart-run",
+    "category": "dart-basics",
+    "title": "Run a Dart program",
+    "description": "Run a Dart file or package entry point.",
+    "tags": ["dart", "run"],
+    "aliases": ["dart run", "run dart"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "dart", "command": "dart run", "note": "Runs the current Dart package or a specified program." }
+    ]
+  },
+  {
+    "id": "dart-format",
+    "category": "dart-basics",
+    "title": "Format Dart code",
+    "description": "Format Dart source files.",
+    "tags": ["dart", "format"],
+    "aliases": ["dart format", "format dart code"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "dart", "command": "dart format .", "note": "Formats Dart files in the current directory." }
+    ]
+  },
+  {
+    "id": "dart-analyze",
+    "category": "dart-basics",
+    "title": "Analyze Dart code",
+    "description": "Run static analysis on Dart code.",
+    "tags": ["dart", "analyze", "lint"],
+    "aliases": ["dart analyze", "lint dart"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "dart", "command": "dart analyze", "note": "Reports static analysis issues in the project." }
+    ]
+  },
+  {
+    "id": "dart-pub-get",
+    "category": "dart-basics",
+    "title": "Get Dart dependencies",
+    "description": "Download dependencies declared in pubspec.yaml.",
+    "tags": ["dart", "pub", "dependencies", "get"],
+    "aliases": ["dart pub get", "flutter pub get"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "dart", "command": "dart pub get", "note": "Fetches dependencies for a Dart package." },
+      { "manager": "flutter", "command": "flutter pub get", "note": "Fetches dependencies for a Flutter project." }
+    ]
+  }
+]

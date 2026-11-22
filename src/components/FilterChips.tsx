@@ -1,5 +1,4 @@
 import type { Manager } from '../data/types';
-import { Badge } from './Badge';
 
 interface FilterChipsProps {
   managers: Manager[];
@@ -38,10 +37,8 @@ export function FilterChips({
         onClick={onClear}
         className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-chip font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${appearance(allActive)}`}
       >
-        All
-        <Badge tone="count" decorative>
-          {allCount}
-        </Badge>
+        <span>All</span>
+        <span className="tabular-nums">{allCount}</span>
       </button>
 
       {managers.map((manager) => {
@@ -56,10 +53,8 @@ export function FilterChips({
             onClick={() => onToggle(manager.id)}
             className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-chip font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${appearance(active)}`}
           >
-            {manager.name}
-            <Badge tone="count" decorative>
-              {counts[manager.id] ?? 0}
-            </Badge>
+            <span>{manager.name}</span>
+            <span className="tabular-nums">{counts[manager.id] ?? 0}</span>
           </button>
         );
       })}

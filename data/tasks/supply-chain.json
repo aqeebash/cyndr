@@ -19,7 +19,7 @@
       "allowScripts",
       "allowBuilds"
     ],
-    "verified": false,
+    "verified": true,
     "variants": [
       {
         "manager": "npm",
@@ -37,7 +37,8 @@
         "note": "Approve dependency lifecycle scripts for npm packages.",
         "caveat": "Newer Deno releases only."
       }
-    ]
+    ],
+    "verifiedOn": "2026-11-22"
   },
   {
     "id": "sc-approve-all-scripts",

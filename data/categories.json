@@ -182,5 +182,165 @@
     "icon": "scale",
     "order": 23,
     "pack": "llama"
+  },
+  {
+    "id": "python-env",
+    "name": "Python: environments",
+    "description": "Create and manage Python virtual environments.",
+    "icon": "box",
+    "order": 24,
+    "pack": "python"
+  },
+  {
+    "id": "python-packages",
+    "name": "Python: packages",
+    "description": "Install, update, and manage Python packages.",
+    "icon": "package",
+    "order": 25,
+    "pack": "python"
+  },
+  {
+    "id": "python-run",
+    "name": "Python: run & tools",
+    "description": "Run Python scripts and common tooling commands.",
+    "icon": "play",
+    "order": 26,
+    "pack": "python"
+  },
+  {
+    "id": "rust-cargo",
+    "name": "Rust: Cargo",
+    "description": "Build, run, test, and manage Rust projects with Cargo.",
+    "icon": "package",
+    "order": 27,
+    "pack": "rust"
+  },
+  {
+    "id": "rust-toolchain",
+    "name": "Rust: toolchain",
+    "description": "Manage Rust toolchains and components with rustup.",
+    "icon": "settings",
+    "order": 28,
+    "pack": "rust"
+  },
+  {
+    "id": "go-modules",
+    "name": "Go: modules",
+    "description": "Manage Go modules and dependencies.",
+    "icon": "package",
+    "order": 29,
+    "pack": "go"
+  },
+  {
+    "id": "go-build",
+    "name": "Go: build & run",
+    "description": "Build, run, test, and format Go code.",
+    "icon": "play",
+    "order": 30,
+    "pack": "go"
+  },
+  {
+    "id": "java-basics",
+    "name": "Java: compile & run",
+    "description": "Compile and run Java programs with JDK tools.",
+    "icon": "coffee",
+    "order": 31,
+    "pack": "java"
+  },
+  {
+    "id": "java-build",
+    "name": "Java: build tools",
+    "description": "Build and manage Java projects with Maven and Gradle.",
+    "icon": "hammer",
+    "order": 32,
+    "pack": "java"
+  },
+  {
+    "id": "dotnet-basics",
+    "name": ".NET: CLI",
+    "description": "Create, build, run, test, and publish .NET apps.",
+    "icon": "terminal",
+    "order": 33,
+    "pack": "dotnet"
+  },
+  {
+    "id": "cpp-compile",
+    "name": "C/C++: compile",
+    "description": "Compile C and C++ programs with GCC and Clang.",
+    "icon": "cpu",
+    "order": 34,
+    "pack": "cpp"
+  },
+  {
+    "id": "cpp-build",
+    "name": "C/C++: build tools",
+    "description": "Build C and C++ projects with CMake and Make.",
+    "icon": "hammer",
+    "order": 35,
+    "pack": "cpp"
+  },
+  {
+    "id": "flutter-basics",
+    "name": "Flutter: app commands",
+    "description": "Create, run, build, and maintain Flutter apps.",
+    "icon": "smartphone",
+    "order": 36,
+    "pack": "flutter"
+  },
+  {
+    "id": "dart-basics",
+    "name": "Dart: CLI",
+    "description": "Run, format, analyze, and manage Dart projects.",
+    "icon": "code",
+    "order": 37,
+    "pack": "flutter"
+  },
+  {
+    "id": "shell-files",
+    "name": "Shell: files & navigation",
+    "description": "Common file and directory commands for macOS, Linux, and Windows shells.",
+    "icon": "folder",
+    "order": 38,
+    "pack": "shell"
+  },
+  {
+    "id": "shell-system",
+    "name": "Shell: system & packages",
+    "description": "System package management and common admin commands.",
+    "icon": "settings",
+    "order": 39,
+    "pack": "shell"
+  },
+  {
+    "id": "shell-network",
+    "name": "Shell: network & HTTP",
+    "description": "Download files and make HTTP requests from the command line.",
+    "icon": "globe",
+    "order": 40,
+    "pack": "shell"
+  },
+  {
+    "id": "mobile-setup",
+    "name": "Mobile: setup & create",
+    "description": "Create React Native and Expo projects and install tooling.",
+    "icon": "smartphone",
+    "order": 41,
+    "pack": "mobile"
+  },
+  {
+    "id": "mobile-develop",
+    "name": "Mobile: develop & run",
+    "description": "Start dev servers and run apps on simulators, emulators, and devices.",
+    "icon": "play",
+    "order": 42,
+    "pack": "mobile"
+  },
+  {
+    "id": "mobile-build",
+    "name": "Mobile: build & deploy",
+    "description": "Build, export, and submit mobile apps with Expo and EAS.",
+    "icon": "upload",
+    "order": 43,
+    "pack": "mobile"
   }
 ]

@@ -56,7 +56,9 @@ export function TaskListRow({
     if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
     event.preventDefault();
 
-    const rows = [...document.querySelectorAll<HTMLElement>('[data-testid="task-row"]')];
+    const rows = [
+      ...document.querySelectorAll<HTMLElement>('[data-testid="task-row"], [data-testid="snippet-row"]'),
+    ];
     const current = rowRef.current ? rows.indexOf(rowRef.current) : -1;
     if (current < 0) return;
 
@@ -69,60 +71,70 @@ export function TaskListRow({
       ref={rowRef}
       data-testid="task-row"
       onClick={handleRowClick}
-      className="flex min-w-0 flex-col rounded-row border border-line bg-card px-3 py-2"
+      className="list-row w-full max-w-full box-border rounded-row border border-line bg-card px-3 py-2"
     >
-      <div className="flex min-w-0 items-center gap-3">
-        <button
-          type="button"
-          data-testid={`row-toggle-${task.id}`}
-          aria-expanded={expanded}
-          aria-controls={detailsId}
-          onClick={(event) => {
-            event.stopPropagation();
-            toggle();
-          }}
-          onKeyDown={handleKeyDown}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-2 transition-colors duration-150 hover:bg-panel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-        >
-          <ChevronRight
-            size={18}
-            strokeWidth={1.75}
-            aria-hidden="true"
-            className={`transition-transform duration-150 ${expanded ? 'rotate-90' : ''}`}
-          />
-        </button>
+      <button
+        type="button"
+        data-testid={`row-toggle-${task.id}`}
+        aria-expanded={expanded}
+        aria-controls={detailsId}
+        onClick={(event) => {
+          event.stopPropagation();
+          toggle();
+        }}
+        onKeyDown={handleKeyDown}
+        className="list-row__toggle flex h-9 shrink-0 items-center justify-center rounded-full text-ink-2 transition-colors duration-150 hover:bg-panel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      >
+        <ChevronRight
+          size={18}
+          strokeWidth={1.75}
+          aria-hidden="true"
+          className={`transition-transform duration-150 ${expanded ? 'rotate-90' : ''}`}
+        />
+      </button>
 
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            <h2 className="truncate text-body font-semibold text-ink">{task.title}</h2>
-            {task.verified ? (
-              <Badge
-                tone="accent"
-                title={task.verifiedOn ? `Verified on ${task.verifiedOn}` : 'Verified'}
-              >
-                Verified
-              </Badge>
-            ) : (
-              <Badge tone="dashed" title="unverified — check the official docs">
-                unverified
-              </Badge>
-            )}
-          </div>
-          <p className="truncate text-section-label text-ink-2">{task.description}</p>
+      <div className="list-row__info min-w-0">
+        <div className="flex min-w-0 items-center gap-2">
+          <h2 className="list-row__title min-w-0 truncate text-body font-semibold text-ink" title={task.title}>
+            {task.title}
+          </h2>
+          {task.verified ? (
+            <Badge
+              tone="accent"
+              title={task.verifiedOn ? `Verified on ${task.verifiedOn}` : 'Verified'}
+            >
+              Verified
+            </Badge>
+          ) : (
+            <Badge tone="dashed" title="unverified — check the official docs">
+              unverified
+            </Badge>
+          )}
         </div>
+        <p className="list-row__description truncate text-section-label text-ink-2" title={task.description}>
+          {task.description}
+        </p>
+      </div>
 
+      {fastest && (
+        <div className="list-row__command-cell min-w-0">
+          <code
+            className="list-row__command block min-w-0 overflow-hidden text-ellipsis whitespace-nowrap font-mono text-command text-ink"
+            title={fastest.command}
+          >
+            <CommandText text={fastest.command} />
+          </code>
+        </div>
+      )}
+
+      <div className="list-row__actions flex shrink-0 items-center gap-1.5">
         {fastest && (
-          <>
-            <code className="hidden max-w-[38%] truncate font-mono text-command text-ink panel:block">
-              <CommandText text={fastest.command} />
-            </code>
-            <CopyButton
-              command={fastest.command}
-              label={`Copy ${fastestManager?.name ?? fastest.manager} command`}
-              variant="solid"
-              testId={`copy-${task.id}-${fastest.manager}`}
-            />
-          </>
+          <CopyButton
+            command={fastest.command}
+            label={`Copy ${fastestManager?.name ?? fastest.manager} command`}
+            variant="solid"
+            testId={`copy-${task.id}-${fastest.manager}`}
+          />
         )}
 
         {onToggleFavorite && (
@@ -136,15 +148,18 @@ export function TaskListRow({
       </div>
 
       {expanded && (
-        <div id={detailsId} className="mt-2 flex flex-col gap-2 border-t border-line pt-3">
-          {variants.map((variant, index) => (
-            <VariantRow
-              key={`${variant.manager}-${index}`}
-              variant={variant}
-              manager={managerById.get(variant.manager)}
-              isFastest={ordering === 'speed' && index === 0}
-            />
-          ))}
+        <div id={detailsId} className="list-row__details mt-2 border-t border-line pt-3">
+          <div className="flex min-w-0 flex-col gap-2">
+            {variants.map((variant, index) => (
+              <VariantRow
+                key={`${variant.manager}-${index}`}
+                variant={variant}
+                manager={managerById.get(variant.manager)}
+                isFastest={ordering === 'speed' && index === 0}
+                wrap
+              />
+            ))}
+          </div>
         </div>
       )}
     </article>

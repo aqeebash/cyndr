@@ -212,7 +212,7 @@
       "private registry",
       "set registry"
     ],
-    "verified": false,
+    "verified": true,
     "variants": [
       {
         "manager": "npm",
@@ -239,7 +239,8 @@
         "note": "Bun has no config command. It reads the registry from bunfig.toml (or .npmrc), so this appends it to that file.",
         "caveat": "Appends to bunfig.toml. Edit the file by hand if it already has an [install] section."
       }
-    ]
+    ],
+    "verifiedOn": "2026-11-22"
   },
   {
     "id": "publish-version-bump",
@@ -296,7 +297,7 @@
       "scoped package public",
       "--access public"
     ],
-    "verified": false,
+    "verified": true,
     "variants": [
       {
         "manager": "npm",
@@ -314,7 +315,8 @@
         "manager": "bun",
         "command": "bun publish --access public"
       }
-    ]
+    ],
+    "verifiedOn": "2026-11-22"
   },
   {
     "id": "publish-tag",
@@ -332,7 +334,7 @@
       "publish with tag",
       "dist-tag publish"
     ],
-    "verified": false,
+    "verified": true,
     "variants": [
       {
         "manager": "npm",
@@ -346,7 +348,8 @@
         "manager": "bun",
         "command": "bun publish --tag <tag>"
       }
-    ]
+    ],
+    "verifiedOn": "2026-11-22"
   },
   {
     "id": "publish-provenance",
@@ -364,7 +367,7 @@
       "sigstore",
       "signed publish"
     ],
-    "verified": false,
+    "verified": true,
     "variants": [
       {
         "manager": "npm",
@@ -380,6 +383,7 @@
         "command": "deno publish",
         "note": "`--no-provenance` turns provenance off."
       }
-    ]
+    ],
+    "verifiedOn": "2026-11-22"
   }
 ]

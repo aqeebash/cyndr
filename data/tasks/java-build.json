@@ -1,0 +1,54 @@
+[
+  {
+    "id": "maven-build",
+    "category": "java-build",
+    "title": "Build a Maven project",
+    "description": "Compile, test, and package a Maven project.",
+    "tags": ["java", "maven", "build", "package"],
+    "aliases": ["mvn package", "maven build"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "maven", "command": "mvn clean package", "note": "Cleans previous output and builds the project package." }
+    ]
+  },
+  {
+    "id": "maven-test",
+    "category": "java-build",
+    "title": "Run Maven tests",
+    "description": "Run tests in a Maven project.",
+    "tags": ["java", "maven", "test"],
+    "aliases": ["mvn test", "maven test"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "maven", "command": "mvn test", "note": "Runs the project's test phase." }
+    ]
+  },
+  {
+    "id": "gradle-build",
+    "category": "java-build",
+    "title": "Build a Gradle project",
+    "description": "Build and test a Gradle project.",
+    "tags": ["java", "gradle", "build"],
+    "aliases": ["gradle build", "gradle build project"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "gradle", "command": "gradle build", "note": "Assembles and tests the project." }
+    ]
+  },
+  {
+    "id": "gradle-test",
+    "category": "java-build",
+    "title": "Run Gradle tests",
+    "description": "Run tests in a Gradle project.",
+    "tags": ["java", "gradle", "test"],
+    "aliases": ["gradle test", "run gradle tests"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "gradle", "command": "gradle test", "note": "Runs the project's tests." }
+    ]
+  }
+]

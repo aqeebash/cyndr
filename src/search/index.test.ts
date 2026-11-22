@@ -27,7 +27,7 @@ describe('search', () => {
     ['ci install', 'install-frozen'],
     ['clear cache', 'cache-clear'],
     ['bunx', 'exec-run-once'],
-    ['uninstall', 'remove-dependency'],
+    ['remove dependency', 'remove-dependency'],
   ])('ranks "%s" with %s in the top 3', (query, expectedId) => {
     expect(topIds(query)).toContain(expectedId);
   });

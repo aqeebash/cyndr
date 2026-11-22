@@ -199,20 +199,297 @@
     "kind": "tool",
     "runner": null,
     "speedRank": 6,
-    "website": "https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md",
+    "website": "https://cmake.org/cmake/help/latest/manual/cmake.1.html",
     "packs": [
-      "llama"
+      "llama",
+      "cpp"
     ]
   },
   {
     "id": "python",
     "name": "Python",
+    "kind": "runtime",
+    "runner": null,
+    "speedRank": 1,
+    "website": "https://docs.python.org/3/",
+    "packs": [
+      "llama",
+      "python"
+    ]
+  },
+  {
+    "id": "pip",
+    "name": "pip",
+    "kind": "package-manager",
+    "runner": null,
+    "speedRank": 2,
+    "website": "https://pip.pypa.io/en/stable/cli/",
+    "packs": [
+      "python"
+    ]
+  },
+  {
+    "id": "uv",
+    "name": "uv",
+    "kind": "package-manager",
+    "runner": "uvx",
+    "speedRank": 1,
+    "website": "https://docs.astral.sh/uv/",
+    "packs": [
+      "python"
+    ]
+  },
+  {
+    "id": "cargo",
+    "name": "Cargo",
+    "kind": "package-manager",
+    "runner": "cargo run",
+    "speedRank": 1,
+    "website": "https://doc.rust-lang.org/cargo/",
+    "packs": [
+      "rust"
+    ]
+  },
+  {
+    "id": "rustup",
+    "name": "rustup",
+    "kind": "version-manager",
+    "runner": null,
+    "speedRank": 2,
+    "website": "https://rust-lang.github.io/rustup/",
+    "packs": [
+      "rust"
+    ]
+  },
+  {
+    "id": "go",
+    "name": "Go",
+    "kind": "runtime",
+    "runner": "go run",
+    "speedRank": 1,
+    "website": "https://pkg.go.dev/cmd/go",
+    "packs": [
+      "go"
+    ]
+  },
+  {
+    "id": "java",
+    "name": "Java",
+    "kind": "runtime",
+    "runner": null,
+    "speedRank": 1,
+    "website": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html",
+    "packs": [
+      "java"
+    ]
+  },
+  {
+    "id": "javac",
+    "name": "javac",
     "kind": "tool",
     "runner": null,
-    "speedRank": 7,
-    "website": "https://github.com/ggml-org/llama.cpp",
+    "speedRank": 2,
+    "website": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html",
     "packs": [
-      "llama"
+      "java"
+    ]
+  },
+  {
+    "id": "maven",
+    "name": "Maven",
+    "kind": "package-manager",
+    "runner": "mvn exec:java",
+    "speedRank": 3,
+    "website": "https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html",
+    "packs": [
+      "java"
+    ]
+  },
+  {
+    "id": "gradle",
+    "name": "Gradle",
+    "kind": "package-manager",
+    "runner": "gradle run",
+    "speedRank": 4,
+    "website": "https://docs.gradle.org/current/userguide/command_line_interface.html",
+    "packs": [
+      "java"
+    ]
+  },
+  {
+    "id": "dotnet",
+    "name": ".NET CLI",
+    "kind": "runtime",
+    "runner": "dotnet run",
+    "speedRank": 1,
+    "website": "https://learn.microsoft.com/en-us/dotnet/core/tools/",
+    "packs": [
+      "dotnet"
+    ]
+  },
+  {
+    "id": "gcc",
+    "name": "GCC",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 1,
+    "website": "https://gcc.gnu.org/onlinedocs/gcc/",
+    "packs": [
+      "cpp"
+    ]
+  },
+  {
+    "id": "gpp",
+    "name": "G++",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 2,
+    "website": "https://gcc.gnu.org/onlinedocs/gcc/",
+    "packs": [
+      "cpp"
+    ]
+  },
+  {
+    "id": "clang",
+    "name": "Clang",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 3,
+    "website": "https://clang.llvm.org/docs/UsersManual.html",
+    "packs": [
+      "cpp"
+    ]
+  },
+  {
+    "id": "make",
+    "name": "Make",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 4,
+    "website": "https://www.gnu.org/software/make/manual/make.html",
+    "packs": [
+      "cpp"
+    ]
+  },
+  {
+    "id": "flutter",
+    "name": "Flutter",
+    "kind": "runtime",
+    "runner": "flutter run",
+    "speedRank": 1,
+    "website": "https://docs.flutter.dev/reference/flutter-cli",
+    "packs": [
+      "flutter"
+    ]
+  },
+  {
+    "id": "dart",
+    "name": "Dart",
+    "kind": "runtime",
+    "runner": "dart run",
+    "speedRank": 2,
+    "website": "https://dart.dev/tools/dart-tool",
+    "packs": [
+      "flutter"
+    ]
+  },
+  {
+    "id": "homebrew",
+    "name": "Homebrew",
+    "kind": "package-manager",
+    "runner": null,
+    "speedRank": 1,
+    "website": "https://docs.brew.sh/Manpage",
+    "packs": [
+      "shell"
+    ]
+  },
+  {
+    "id": "curl",
+    "name": "curl",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 2,
+    "website": "https://curl.se/docs/manpage.html",
+    "packs": [
+      "shell"
+    ]
+  },
+  {
+    "id": "bash",
+    "name": "Bash / Zsh",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 3,
+    "website": "https://www.gnu.org/software/bash/manual/bash.html",
+    "packs": [
+      "shell"
+    ]
+  },
+  {
+    "id": "powershell",
+    "name": "PowerShell",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 4,
+    "website": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pwsh",
+    "packs": [
+      "shell"
+    ]
+  },
+  {
+    "id": "cmd",
+    "name": "Command Prompt",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cmd",
+    "packs": [
+      "shell"
+    ]
+  },
+  {
+    "id": "sudo",
+    "name": "sudo",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 6,
+    "website": "https://www.sudo.ws/docs/man/sudo.man/",
+    "packs": [
+      "shell"
+    ]
+  },
+  {
+    "id": "expo",
+    "name": "Expo CLI",
+    "kind": "tool",
+    "runner": "npx expo",
+    "speedRank": 1,
+    "website": "https://docs.expo.dev/more/expo-cli/",
+    "packs": [
+      "mobile"
+    ]
+  },
+  {
+    "id": "react-native-cli",
+    "name": "React Native CLI",
+    "kind": "tool",
+    "runner": "npx react-native",
+    "speedRank": 2,
+    "website": "https://reactnative.dev/docs/getting-started-without-a-framework",
+    "packs": [
+      "mobile"
+    ]
+  },
+  {
+    "id": "eas",
+    "name": "EAS CLI",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 3,
+    "website": "https://docs.expo.dev/build/setup/",
+    "packs": [
+      "mobile"
     ]
   }
 ]

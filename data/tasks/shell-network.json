@@ -1,0 +1,106 @@
+[
+  {
+    "id": "shell-curl-get",
+    "category": "shell-network",
+    "title": "Make an HTTP GET request",
+    "description": "Fetch content from a URL with curl.",
+    "tags": [
+      "curl",
+      "http",
+      "get",
+      "request"
+    ],
+    "aliases": [
+      "curl get",
+      "http request",
+      "fetch url"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "curl",
+        "command": "curl https://example.com",
+        "note": "Fetches the URL and writes the response to stdout."
+      }
+    ]
+  },
+  {
+    "id": "shell-curl-download",
+    "category": "shell-network",
+    "title": "Download a file with curl",
+    "description": "Save a remote file to disk using curl.",
+    "tags": [
+      "curl",
+      "download",
+      "file",
+      "http"
+    ],
+    "aliases": [
+      "curl download",
+      "curl -O",
+      "download file"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "curl",
+        "command": "curl -L -o <file> <url>",
+        "note": "Follows redirects and writes the response to the specified file."
+      }
+    ]
+  },
+  {
+    "id": "shell-curl-post-json",
+    "category": "shell-network",
+    "title": "Send a JSON POST request",
+    "description": "Send JSON data to an API endpoint with curl.",
+    "tags": [
+      "curl",
+      "post",
+      "json",
+      "api"
+    ],
+    "aliases": [
+      "curl post json",
+      "post request",
+      "send json"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "curl",
+        "command": "curl -X POST -H \"Content-Type: application/json\" -d '{\"key\":\"value\"}' <url>",
+        "note": "Sends a JSON body with the Content-Type header set."
+      }
+    ]
+  },
+  {
+    "id": "shell-curl-headers",
+    "category": "shell-network",
+    "title": "Show response headers",
+    "description": "Inspect HTTP response headers for a URL.",
+    "tags": [
+      "curl",
+      "headers",
+      "http",
+      "debug"
+    ],
+    "aliases": [
+      "curl headers",
+      "show headers",
+      "curl -I"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "curl",
+        "command": "curl -I <url>",
+        "note": "Fetches headers only using an HTTP HEAD request."
+      }
+    ]
+  }
+]

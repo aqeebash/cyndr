@@ -5,9 +5,11 @@
   --font-sans: 'Montserrat Variable', system-ui, sans-serif;
   --font-mono: 'Share Tech Mono', ui-monospace, monospace;
 
-  --breakpoint-panel: 800px;
-  --breakpoint-wide: 1100px;
-  --breakpoint-aside: 1440px;
+  /* Hide the sidebar until the commands column can host two 380px cards. */
+  --breakpoint-panel: 1120px;
+  /* The right panel is only shown when the commands column still has >= 560px. */
+  --breakpoint-wide: 1400px;
+  --breakpoint-aside: 1600px;
 
   --color-bg: var(--app-bg);
   --color-panel: var(--app-panel);
@@ -63,16 +65,279 @@
   }
 }
 
+/* The commands column is the only scroll container between the shell and the rows. */
+.commands-area {
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  container-type: inline-size;
+  container-name: commands;
+}
+
+.commands-content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.commands-search {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 .task-grid {
   display: grid;
   gap: 16px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  min-width: 0;
+  max-width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
   align-items: start;
 }
 
 .task-grid[data-view='list'] {
   display: flex;
   flex-direction: column;
+}
+
+.task-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Cards are simple flex columns; their height always comes from their content. */
+.task-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.task-card__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Unified list-row grid: identical columns for every row, never sized by content. */
+.list-row {
+  box-sizing: border-box;
+  display: grid;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  grid-template-columns: 28px minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
+  grid-template-areas:
+    'toggle info command actions'
+    'details details details details';
+  column-gap: 14px;
+  row-gap: 8px;
+  align-items: center;
+}
+
+.list-row__toggle {
+  grid-area: toggle;
+  width: 28px;
+  min-width: 0;
+}
+
+.list-row__info {
+  grid-area: info;
+}
+
+.list-row__command-cell {
+  grid-area: command;
+}
+
+.list-row__actions {
+  grid-area: actions;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.list-row__details {
+  grid-area: details;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.list-row__title,
+.list-row__description,
+.list-row__command,
+.variant-row__command {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-row__command,
+.variant-row__command {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.list-row__command mark,
+.variant-row__command mark {
+  display: inline;
+}
+
+/* Collapsed rows truncate; expanded/variant commands wrap instead of overflowing. */
+.wrap-command,
+.variant-row--wrap .variant-row__command {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-overflow: clip;
+}
+
+/* Two rows: the whole first line is metadata/actions, the command owns row two. */
+.variant-row {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'header'
+    'command'
+    'details';
+  gap: 6px;
+  padding: 8px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.variant-row--fastest {
+  outline: 1px solid var(--color-accent);
+  outline-offset: -1px;
+  background: var(--color-accent-soft);
+}
+
+.variant-row__header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.variant-row__manager {
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.variant-row__manager-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.variant-row__spacer {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.variant-row__actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+.variant-row__actions button {
+  height: 32px;
+}
+
+.variant-row__command {
+  grid-area: command;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+}
+
+/* Compact is the default; only an explicit expand switches to wrapping. */
+.variant-row__command--compact {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.variant-row__command--wrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-overflow: clip;
+}
+
+.variant-row__command mark {
+  display: inline;
+}
+
+.variant-row__details {
+  grid-area: details;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@container commands (max-width: 899px) {
+  .list-row {
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'toggle info actions'
+      '. command command'
+      '. details details';
+  }
+}
+
+@container commands (max-width: 599px) {
+  .list-row {
+    grid-template-columns: 28px minmax(0, 1fr);
+    grid-template-areas:
+      'toggle info'
+      'command command'
+      'actions actions'
+      'details details';
+  }
+
+  .list-row__actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+}
+
+@container commands (max-width: 479px) {
+  .variant-row__header {
+    flex-wrap: wrap;
+  }
+
+  .variant-row__spacer {
+    display: none;
+  }
+
+  .variant-row__actions {
+    margin-left: auto;
+  }
 }
 
 @layer base {

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "flutter-create",
+    "category": "flutter-basics",
+    "title": "Create a new Flutter app",
+    "description": "Create a new Flutter project.",
+    "tags": ["flutter", "create", "new", "project"],
+    "aliases": ["flutter create", "new flutter app"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "flutter", "command": "flutter create <app_name>", "note": "Creates a new Flutter project directory." }
+    ]
+  },
+  {
+    "id": "flutter-run",
+    "category": "flutter-basics",
+    "title": "Run a Flutter app",
+    "description": "Run a Flutter app on a connected device or emulator.",
+    "tags": ["flutter", "run"],
+    "aliases": ["flutter run", "start flutter app"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "flutter", "command": "flutter run", "note": "Builds and runs the app on the selected device." }
+    ]
+  },
+  {
+    "id": "flutter-test",
+    "category": "flutter-basics",
+    "title": "Run Flutter tests",
+    "description": "Run tests for a Flutter project.",
+    "tags": ["flutter", "test"],
+    "aliases": ["flutter test", "test flutter app"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "flutter", "command": "flutter test", "note": "Runs unit and widget tests in the project." }
+    ]
+  },
+  {
+    "id": "flutter-doctor",
+    "category": "flutter-basics",
+    "title": "Check Flutter setup",
+    "description": "Diagnose the local Flutter installation and dependencies.",
+    "tags": ["flutter", "doctor", "setup"],
+    "aliases": ["flutter doctor", "check flutter install"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "flutter", "command": "flutter doctor", "note": "Shows the status of the Flutter toolchain and dependencies." }
+    ]
+  }
+]

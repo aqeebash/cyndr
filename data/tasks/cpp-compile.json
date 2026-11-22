@@ -1,0 +1,42 @@
+[
+  {
+    "id": "cpp-compile-gcc",
+    "category": "cpp-compile",
+    "title": "Compile a C program with GCC",
+    "description": "Compile a C source file into an executable.",
+    "tags": ["c", "gcc", "compile"],
+    "aliases": ["gcc compile", "compile c"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "gcc", "command": "gcc <file>.c -o <output>", "note": "Compiles a C source file and names the output executable." }
+    ]
+  },
+  {
+    "id": "cpp-compile-gpp",
+    "category": "cpp-compile",
+    "title": "Compile a C++ program with G++",
+    "description": "Compile a C++ source file into an executable.",
+    "tags": ["cpp", "g++", "compile"],
+    "aliases": ["g++ compile", "compile c++"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "gpp", "command": "g++ <file>.cpp -o <output>", "note": "Compiles a C++ source file and names the output executable." }
+    ]
+  },
+  {
+    "id": "cpp-compile-clang",
+    "category": "cpp-compile",
+    "title": "Compile with Clang",
+    "description": "Compile a C or C++ source file with Clang.",
+    "tags": ["c", "cpp", "clang", "compile"],
+    "aliases": ["clang compile", "compile with clang"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "clang", "command": "clang <file>.c -o <output>", "note": "Compiles a C source file with Clang." },
+      { "manager": "clang", "command": "clang++ <file>.cpp -o <output>", "note": "Compiles a C++ source file with Clang++." }
+    ]
+  }
+]

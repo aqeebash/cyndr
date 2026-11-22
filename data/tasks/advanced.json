@@ -55,7 +55,7 @@
       "find dupes",
       "dedupe check"
     ],
-    "verified": false,
+    "verified": true,
     "variants": [
       {
         "manager": "npm",
@@ -71,7 +71,8 @@
         "command": "yarn dedupe --check",
         "note": "Exits with code 1 if duplicates are found."
       }
-    ]
+    ],
+    "verifiedOn": "2026-11-22"
   },
   {
     "id": "adv-prune-extraneous",
@@ -282,12 +283,13 @@
       "npm pkg set",
       "npm pkg get"
     ],
-    "verified": false,
+    "verified": true,
     "variants": [
       {
         "manager": "npm",
         "command": "npm pkg get name"
       }
-    ]
+    ],
+    "verifiedOn": "2026-11-22"
   }
 ]

@@ -42,7 +42,7 @@ export function RightPanel({
   onImport,
 }: RightPanelProps) {
   return (
-    <div className="flex min-h-0 flex-col gap-4">
+    <div className="flex min-h-0 min-w-0 flex-col gap-4 overflow-hidden">
       <FavoritesPanel
         entries={entries}
         results={results}

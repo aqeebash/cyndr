@@ -1,0 +1,41 @@
+[
+  {
+    "id": "cpp-cmake-configure",
+    "category": "cpp-build",
+    "title": "Configure a CMake project",
+    "description": "Generate build files for a CMake project.",
+    "tags": ["cmake", "configure", "build"],
+    "aliases": ["cmake configure", "cmake generate"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "cmake", "command": "cmake -S . -B build", "note": "Configures the project from the current source directory into a build directory." }
+    ]
+  },
+  {
+    "id": "cpp-cmake-build",
+    "category": "cpp-build",
+    "title": "Build with CMake",
+    "description": "Build a configured CMake project.",
+    "tags": ["cmake", "build", "compile"],
+    "aliases": ["cmake build", "build cmake project"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "cmake", "command": "cmake --build build", "note": "Builds the project in the build directory." }
+    ]
+  },
+  {
+    "id": "cpp-make-build",
+    "category": "cpp-build",
+    "title": "Build with Make",
+    "description": "Run Make using the project's Makefile.",
+    "tags": ["make", "build"],
+    "aliases": ["make", "run make"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "make", "command": "make", "note": "Builds the default target defined in the Makefile." }
+    ]
+  }
+]

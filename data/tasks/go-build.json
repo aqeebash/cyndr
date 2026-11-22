@@ -1,0 +1,54 @@
+[
+  {
+    "id": "go-run",
+    "category": "go-build",
+    "title": "Run a Go program",
+    "description": "Compile and run a Go package.",
+    "tags": ["go", "run"],
+    "aliases": ["go run", "run go app"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "go", "command": "go run .", "note": "Compiles and runs the package in the current directory." }
+    ]
+  },
+  {
+    "id": "go-build-cmd",
+    "category": "go-build",
+    "title": "Build a Go package",
+    "description": "Compile packages and dependencies.",
+    "tags": ["go", "build", "compile"],
+    "aliases": ["go build", "compile go"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "go", "command": "go build ./...", "note": "Builds packages in the module without installing results." }
+    ]
+  },
+  {
+    "id": "go-test-cmd",
+    "category": "go-build",
+    "title": "Run Go tests",
+    "description": "Run tests in Go packages.",
+    "tags": ["go", "test"],
+    "aliases": ["go test", "test go"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "go", "command": "go test ./...", "note": "Runs tests in the current module." }
+    ]
+  },
+  {
+    "id": "go-fmt-cmd",
+    "category": "go-build",
+    "title": "Format Go code",
+    "description": "Format Go source files with gofmt.",
+    "tags": ["go", "fmt", "format"],
+    "aliases": ["go fmt", "format go code"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "go", "command": "go fmt ./...", "note": "Formats packages in the current module." }
+    ]
+  }
+]

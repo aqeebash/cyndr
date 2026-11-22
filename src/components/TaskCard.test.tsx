@@ -6,6 +6,8 @@ import { TaskCard } from './TaskCard';
 
 const task = tasks.find((candidate) => candidate.id === 'install-frozen');
 if (!task) throw new Error('Missing install-frozen fixture');
+const visibleVariant = sortVariants(task.variants, managers)[0];
+if (!visibleVariant) throw new Error('Missing visible command fixture');
 
 const writeText = vi.fn(() => Promise.resolve());
 const originalClipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
@@ -40,24 +42,21 @@ describe('TaskCard', () => {
     expect(screen.getByText(task.description)).toBeInTheDocument();
     expect(screen.getByText('Verified')).toHaveAttribute('title', 'Verified on 2026-11-20');
     expect(screen.getAllByRole('img', { name: /typical speed/i }).length).toBeGreaterThan(0);
-    expect(commands).toEqual(
-      sortVariants(task.variants, managers).map((variant) => variant.command),
-    );
+    const visibleVariants = sortVariants(task.variants, managers).slice(0, 2);
+    expect(commands).toEqual(visibleVariants.map((variant) => variant.command));
 
-    for (const variant of task.variants) {
+    for (const variant of visibleVariants) {
       expect(screen.getByText(variant.command)).toBeInTheDocument();
     }
   });
 
   it('copies exactly the command and shows a brief Copied state', async () => {
-    const variant = task.variants[0];
-
     render(<TaskCard task={task} managers={managers} />);
     fireEvent.click(
-      screen.getByRole('button', { name: `Copy ${managerName(variant.manager)} command` }),
+      screen.getByRole('button', { name: `Copy ${managerName(visibleVariant.manager)} command` }),
     );
 
-    await waitFor(() => expect(writeText).toHaveBeenCalledWith(variant.command));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(visibleVariant.command));
     expect(await screen.findByText('Copied')).toBeInTheDocument();
   });
 

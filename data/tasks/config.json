@@ -112,7 +112,7 @@
       "show config",
       "view settings"
     ],
-    "verified": false,
+    "verified": true,
     "variants": [
       {
         "manager": "npm",
@@ -133,7 +133,8 @@
         "command": "yarn config",
         "note": "Add `get <key>` for one value. Settings live in .yarnrc.yml."
       }
-    ]
+    ],
+    "verifiedOn": "2026-11-22"
   },
   {
     "id": "config-corepack-enable",

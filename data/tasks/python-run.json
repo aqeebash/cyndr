@@ -1,0 +1,108 @@
+[
+  {
+    "id": "python-run-script",
+    "category": "python-run",
+    "title": "Run a Python script",
+    "description": "Execute a Python file.",
+    "tags": [
+      "python",
+      "run",
+      "script"
+    ],
+    "aliases": [
+      "python run file",
+      "execute python script"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "python",
+        "command": "python <script>.py",
+        "note": "Runs the script with the active Python interpreter."
+      },
+      {
+        "manager": "uv",
+        "command": "uv run <script>.py",
+        "note": "Runs the script in the project environment, installing dependencies if needed."
+      }
+    ]
+  },
+  {
+    "id": "python-init-project",
+    "category": "python-run",
+    "title": "Create a new Python project",
+    "description": "Initialize a new Python project with project metadata.",
+    "tags": [
+      "python",
+      "uv",
+      "init",
+      "project"
+    ],
+    "aliases": [
+      "uv init",
+      "create python project"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "uv",
+        "command": "uv init",
+        "note": "Creates a new Python project in the current directory."
+      }
+    ]
+  },
+  {
+    "id": "python-install-version",
+    "category": "python-run",
+    "title": "Install a Python version",
+    "description": "Install a managed Python interpreter version.",
+    "tags": [
+      "python",
+      "uv",
+      "version",
+      "install"
+    ],
+    "aliases": [
+      "uv python install",
+      "install python version"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "uv",
+        "command": "uv python install <version>",
+        "note": "Installs a Python version managed by uv."
+      }
+    ]
+  },
+  {
+    "id": "python-run-tool",
+    "category": "python-run",
+    "title": "Run a Python tool without installing it",
+    "description": "Run a command provided by a Python package in a temporary environment.",
+    "tags": [
+      "python",
+      "uv",
+      "uvx",
+      "tool",
+      "run"
+    ],
+    "aliases": [
+      "uvx",
+      "uv tool run",
+      "run python tool"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "uv",
+        "command": "uvx <tool>",
+        "note": "Alias for uv tool run; runs the tool in an ephemeral environment."
+      }
+    ]
+  }
+]

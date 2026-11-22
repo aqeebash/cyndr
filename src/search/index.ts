@@ -56,6 +56,13 @@ const SNIPPET_BOOSTS = {
   note: 1,
 } as const;
 
+const tokenize = (text: string): string[] => text.split(/[\s\-_/.,:()+]+/).filter(Boolean);
+const fuzzy = (term: string): false | number => {
+  if (term.length <= 2) return false;
+  if (term.length <= 4) return 0.1;
+  return 0.2;
+};
+
 export function toSearchDocument(task: Task): SearchDocument {
   return {
     id: task.id,
@@ -81,7 +88,9 @@ export function buildIndex(tasks: Task[]): MiniSearch<SearchDocument> {
   const index = new MiniSearch<SearchDocument>({
     idField: 'id',
     fields: [...SEARCH_FIELDS],
-    searchOptions: { boost: { ...BOOSTS }, prefix: true, fuzzy: 0.2 },
+    tokenize,
+    processTerm: (term) => term.toLowerCase(),
+    searchOptions: { boost: { ...BOOSTS }, prefix: true, fuzzy, combineWith: 'OR' },
   });
 
   index.addAll(tasks.map(toSearchDocument));
@@ -93,7 +102,9 @@ function buildSnippetIndex(snippets: Snippet[]): MiniSearch<SnippetSearchDocumen
   const index = new MiniSearch<SnippetSearchDocument>({
     idField: 'id',
     fields: [...SNIPPET_FIELDS],
-    searchOptions: { boost: { ...SNIPPET_BOOSTS }, prefix: true, fuzzy: 0.2 },
+    tokenize,
+    processTerm: (term) => term.toLowerCase(),
+    searchOptions: { boost: { ...SNIPPET_BOOSTS }, prefix: true, fuzzy, combineWith: 'OR' },
   });
 
   index.addAll(snippets.map(toSnippetDocument));

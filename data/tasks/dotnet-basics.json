@@ -1,0 +1,80 @@
+[
+  {
+    "id": "dotnet-new-console",
+    "category": "dotnet-basics",
+    "title": "Create a new .NET console app",
+    "description": "Initialize a new .NET console project from a template.",
+    "tags": ["dotnet", "csharp", "new", "console"],
+    "aliases": ["dotnet new console", "create dotnet app"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "dotnet", "command": "dotnet new console -n <name>", "note": "Creates a new console project in a folder named <name>." }
+    ]
+  },
+  {
+    "id": "dotnet-build-cmd",
+    "category": "dotnet-basics",
+    "title": "Build a .NET project",
+    "description": "Build a .NET project and its dependencies.",
+    "tags": ["dotnet", "build", "compile"],
+    "aliases": ["dotnet build", "build csharp project"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "dotnet", "command": "dotnet build", "note": "Builds the project in the current directory." }
+    ]
+  },
+  {
+    "id": "dotnet-run-cmd",
+    "category": "dotnet-basics",
+    "title": "Run a .NET project",
+    "description": "Build and run a .NET project from source.",
+    "tags": ["dotnet", "run"],
+    "aliases": ["dotnet run", "run dotnet app"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "dotnet", "command": "dotnet run", "note": "Runs the project in the current directory." }
+    ]
+  },
+  {
+    "id": "dotnet-test-cmd",
+    "category": "dotnet-basics",
+    "title": "Run .NET tests",
+    "description": "Run tests using the configured .NET test runner.",
+    "tags": ["dotnet", "test"],
+    "aliases": ["dotnet test", "test dotnet project"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "dotnet", "command": "dotnet test", "note": "Runs tests in the current project or solution." }
+    ]
+  },
+  {
+    "id": "dotnet-add-package",
+    "category": "dotnet-basics",
+    "title": "Add a NuGet package to a .NET project",
+    "description": "Add a package reference to a .NET project.",
+    "tags": ["dotnet", "nuget", "package", "add"],
+    "aliases": ["dotnet add package", "add nuget package"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "dotnet", "command": "dotnet add package <package>", "note": "Adds a NuGet package reference to the project." }
+    ]
+  },
+  {
+    "id": "dotnet-publish-cmd",
+    "category": "dotnet-basics",
+    "title": "Publish a .NET app",
+    "description": "Publish a .NET application for deployment.",
+    "tags": ["dotnet", "publish", "deploy"],
+    "aliases": ["dotnet publish", "publish dotnet app"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "dotnet", "command": "dotnet publish -c Release", "note": "Publishes the app in Release configuration." }
+    ]
+  }
+]

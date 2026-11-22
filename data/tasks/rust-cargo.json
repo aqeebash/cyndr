@@ -1,0 +1,94 @@
+[
+  {
+    "id": "rust-cargo-new",
+    "category": "rust-cargo",
+    "title": "Create a new Rust project",
+    "description": "Create a new Rust package with Cargo.",
+    "tags": ["rust", "cargo", "new", "project"],
+    "aliases": ["cargo new", "create rust project"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "cargo", "command": "cargo new <name>", "note": "Creates a new binary package in a new directory." }
+    ]
+  },
+  {
+    "id": "rust-cargo-build",
+    "category": "rust-cargo",
+    "title": "Build a Rust project",
+    "description": "Compile the current Cargo package.",
+    "tags": ["rust", "cargo", "build", "compile"],
+    "aliases": ["cargo build", "compile rust"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "cargo", "command": "cargo build", "note": "Builds the package in debug mode." },
+      { "manager": "cargo", "command": "cargo build --release", "note": "Builds with optimizations for release." }
+    ]
+  },
+  {
+    "id": "rust-cargo-run",
+    "category": "rust-cargo",
+    "title": "Run a Rust project",
+    "description": "Build and run the current Cargo package.",
+    "tags": ["rust", "cargo", "run"],
+    "aliases": ["cargo run", "run rust app"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "cargo", "command": "cargo run", "note": "Compiles if needed and runs the default binary." }
+    ]
+  },
+  {
+    "id": "rust-cargo-test",
+    "category": "rust-cargo",
+    "title": "Run Rust tests",
+    "description": "Run tests for the current Cargo package.",
+    "tags": ["rust", "cargo", "test"],
+    "aliases": ["cargo test", "test rust"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "cargo", "command": "cargo test", "note": "Runs unit tests, integration tests, and doc tests." }
+    ]
+  },
+  {
+    "id": "rust-cargo-add",
+    "category": "rust-cargo",
+    "title": "Add a Rust dependency",
+    "description": "Add a dependency to Cargo.toml.",
+    "tags": ["rust", "cargo", "add", "dependency"],
+    "aliases": ["cargo add", "add rust crate"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "cargo", "command": "cargo add <crate>", "note": "Adds the crate to dependencies in Cargo.toml." }
+    ]
+  },
+  {
+    "id": "rust-cargo-check",
+    "category": "rust-cargo",
+    "title": "Check a Rust project",
+    "description": "Check the package for errors without producing an executable.",
+    "tags": ["rust", "cargo", "check"],
+    "aliases": ["cargo check", "typecheck rust"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "cargo", "command": "cargo check", "note": "Quickly checks code for compile errors." }
+    ]
+  },
+  {
+    "id": "rust-cargo-fmt",
+    "category": "rust-cargo",
+    "title": "Format Rust code",
+    "description": "Format Rust source files using rustfmt.",
+    "tags": ["rust", "cargo", "fmt", "format"],
+    "aliases": ["cargo fmt", "format rust"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "cargo", "command": "cargo fmt", "note": "Formats all Rust files in the package." }
+    ]
+  }
+]

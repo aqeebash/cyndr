@@ -6,6 +6,7 @@ import { createBackup, serializeBackup } from './lib/backup';
 import { DEFAULT_PREFERENCES, STORAGE_KEY } from './lib/preferences';
 import { createSnippet } from './lib/snippets';
 import { search } from './search';
+import { sortVariants } from './search/ranking';
 
 const command = tasks[0]?.variants[0]?.command ?? '';
 if (!command) throw new Error('Missing bundled command fixture');
@@ -19,7 +20,7 @@ function mockNarrowViewport(): void {
   Object.defineProperty(window, 'matchMedia', {
     configurable: true,
     value: (query: string): MediaQueryList => ({
-      matches: query === '(max-width: 1099px)',
+      matches: query === '(max-width: 1399px)',
       media: query,
       onchange: null,
       addListener: () => undefined,
@@ -112,7 +113,7 @@ describe('search flow', () => {
     render(<App />);
     const filters = within(screen.getByRole('group', { name: /filter by manager/i }));
 
-    fireEvent.click(filters.getByRole('button', { name: 'Deno' }));
+    fireEvent.click(filters.getByRole('button', { name: /^Deno/ }));
     fireEvent.click(screen.getByRole('button', { name: /^Cache & Cleanup/ }));
     expect(screen.getByText('No matching commands')).toBeInTheDocument();
 
@@ -120,7 +121,7 @@ describe('search flow', () => {
     await waitFor(() =>
       expect(screen.getByRole('heading', { name: 'Clear the package cache' })).toBeInTheDocument(),
     );
-    expect(filters.getByRole('button', { name: 'Deno' })).toHaveAttribute('aria-pressed', 'false');
+    expect(filters.getByRole('button', { name: /^Deno/ })).toHaveAttribute('aria-pressed', 'false');
   });
 });
 
@@ -149,8 +150,7 @@ describe('views and filters', () => {
 
     fireEvent.click(unverified);
     expect(unverified).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getAllByTestId('task-card').length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/unverified — check the official docs/).length).toBeGreaterThan(0);
+    expect(screen.queryAllByTestId('task-card')).toHaveLength(0);
 
     fireEvent.click(all);
     expect(all).toHaveAttribute('aria-checked', 'true');
@@ -253,7 +253,7 @@ describe('packs', () => {
   it('defaults to the JavaScript pack and hides other packs', () => {
     render(<App />);
 
-    expect(screen.getByTestId('pack-js')).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByTestId('pack-select')).toHaveValue('js');
     expect(screen.getByTestId('category-install')).toBeInTheDocument();
     expect(screen.queryByTestId('category-llama-run')).not.toBeInTheDocument();
     expect(screen.queryByTestId('chip-llama')).not.toBeInTheDocument();
@@ -263,7 +263,7 @@ describe('packs', () => {
   it('switches packs, derives chips from visible tasks and persists the choice', () => {
     const first = render(<App />);
 
-    fireEvent.click(screen.getByTestId('pack-llama'));
+    fireEvent.change(screen.getByTestId('pack-select'), { target: { value: 'llama' } });
     expect(screen.getByTestId('category-llama-run')).toBeInTheDocument();
     expect(screen.queryByTestId('category-install')).not.toBeInTheDocument();
     expect(screen.getByTestId('chip-llama')).toBeInTheDocument();
@@ -272,20 +272,17 @@ describe('packs', () => {
 
     first.unmount();
     render(<App />);
-    expect(screen.getByTestId('pack-llama')).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByTestId('pack-select')).toHaveValue('llama');
   });
 
-  it('searches all packs only with the toggle on', async () => {
+  it('searches across all packs by default', async () => {
     render(<App />);
     const input = screen.getByRole('searchbox', { name: /search tasks/i });
 
     fireEvent.change(input, { target: { value: 'quantize' } });
-    await waitFor(() => expect(screen.getByText('No matching commands')).toBeInTheDocument());
 
-    fireEvent.click(screen.getByTestId('search-all-packs'));
     expect(await screen.findByText('Quantize a GGUF model')).toBeInTheDocument();
-    expect(screen.getByTestId('search-all-packs')).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByTestId('pack-js')).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByTestId('pack-select')).toHaveValue('js');
   });
 });
 
@@ -312,7 +309,7 @@ describe('favorites and custom commands', () => {
       value: { writeText },
     });
 
-    const variant = firstTask.variants[0];
+    const variant = sortVariants(firstTask.variants, managers)[0];
     if (!variant) throw new Error('Missing command fixture');
     const key = `cmd:${firstTask.id}:${variant.manager}`;
 
@@ -330,7 +327,7 @@ describe('favorites and custom commands', () => {
   });
 
   it('shows only starred entries in the Favorites view', () => {
-    const variant = firstTask.variants[0];
+    const variant = sortVariants(firstTask.variants, managers)[0];
     if (!variant) throw new Error('Missing command fixture');
 
     render(<App />);
@@ -389,8 +386,6 @@ describe('favorites and custom commands', () => {
   });
 
   it('creates, edits and deletes a user command', () => {
-    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
-
     render(<App />);
     fireEvent.click(screen.getByTestId('add-open'));
 
@@ -407,7 +402,6 @@ describe('favorites and custom commands', () => {
     expect(screen.getByRole('heading', { name: 'Renamed local command' })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Delete Renamed local command' }));
-    expect(confirm).toHaveBeenCalled();
     expect(screen.queryByRole('heading', { name: 'Renamed local command' })).not.toBeInTheDocument();
   });
 
@@ -444,7 +438,8 @@ describe('copy behavior', () => {
       value: { writeText },
     });
 
-    const variant = firstTask.variants[0];
+    const variant = sortVariants(firstTask.variants, managers)[0];
+    if (!variant) throw new Error('Missing command fixture');
     const managerName =
       managers.find((manager) => manager.id === variant.manager)?.name ?? variant.manager;
 

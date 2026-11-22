@@ -55,8 +55,6 @@ const pairs: ContrastPair[] = [
   { label: 'Pin icon on panel', foreground: 'ink2', background: 'panel', minimum: 3, kind: 'icon' },
   { label: 'Caveat warning icon', foreground: 'warn', background: 'warnSoft', minimum: 3, kind: 'icon' },
   { label: 'Fastest row border', foreground: 'accent', background: 'card', minimum: 3, kind: 'border' },
-  { label: 'Switch knob when on', foreground: 'onSolid', background: 'ink', minimum: 3, kind: 'control' },
-  { label: 'Switch knob when off', foreground: 'ink2', background: 'panel', minimum: 3, kind: 'control' },
 ];
 
 type Rgb = readonly [number, number, number];

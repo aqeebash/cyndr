@@ -40,7 +40,7 @@ export function SearchBar({ value, onValueChange }: SearchBarProps) {
   }, [onValueChange]);
 
   return (
-    <div className="relative w-full wide:min-w-[360px]">
+    <div className="commands-search relative min-w-0">
       <Search
         size={18}
         strokeWidth={1.75}

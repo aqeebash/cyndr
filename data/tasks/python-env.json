@@ -1,0 +1,94 @@
+[
+  {
+    "id": "python-create-venv",
+    "category": "python-env",
+    "title": "Create a virtual environment",
+    "description": "Create an isolated Python environment for a project.",
+    "tags": [
+      "python",
+      "venv",
+      "virtualenv",
+      "environment"
+    ],
+    "aliases": [
+      "create venv",
+      "python virtual environment",
+      "make venv"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "python",
+        "command": "python -m venv .venv",
+        "note": "Creates a .venv directory using Python's built-in venv module."
+      },
+      {
+        "manager": "uv",
+        "command": "uv venv",
+        "note": "Creates a .venv directory with uv."
+      }
+    ]
+  },
+  {
+    "id": "python-activate-venv",
+    "category": "python-env",
+    "title": "Activate a virtual environment",
+    "description": "Activate a virtual environment in the current shell session.",
+    "tags": [
+      "python",
+      "venv",
+      "activate",
+      "environment"
+    ],
+    "aliases": [
+      "activate venv",
+      "source venv",
+      "enable virtualenv"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "bash",
+        "command": "source .venv/bin/activate",
+        "note": "Use in Bash or Zsh on macOS and Linux."
+      },
+      {
+        "manager": "powershell",
+        "command": ".venv\\Scripts\\Activate.ps1",
+        "note": "Use in PowerShell on Windows. You may need to allow script execution for your session."
+      },
+      {
+        "manager": "cmd",
+        "command": ".venv\\Scripts\\activate.bat",
+        "note": "Use in Windows Command Prompt."
+      }
+    ]
+  },
+  {
+    "id": "python-deactivate-venv",
+    "category": "python-env",
+    "title": "Deactivate a virtual environment",
+    "description": "Leave the currently active virtual environment.",
+    "tags": [
+      "python",
+      "venv",
+      "deactivate",
+      "environment"
+    ],
+    "aliases": [
+      "deactivate venv",
+      "exit venv"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "python",
+        "command": "deactivate",
+        "note": "Works in the same shell session after activating a venv."
+      }
+    ]
+  }
+]

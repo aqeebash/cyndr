@@ -16,7 +16,6 @@ describe('preferences', () => {
       view: 'list',
       verifiedFilter: 'all',
       packId: 'js',
-      searchAllPacks: false,
       preferredManagers: [],
     });
   });

@@ -1,0 +1,291 @@
+[
+  {
+    "id": "shell-list-files",
+    "category": "shell-files",
+    "title": "List files in a directory",
+    "description": "Show files and folders in the current or specified directory.",
+    "tags": [
+      "shell",
+      "files",
+      "list",
+      "directory"
+    ],
+    "aliases": [
+      "ls",
+      "dir",
+      "list files"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "bash",
+        "command": "ls -la",
+        "note": "Lists all files, including hidden files, with details in Bash/Zsh."
+      },
+      {
+        "manager": "powershell",
+        "command": "Get-ChildItem",
+        "note": "Lists items in PowerShell. Alias: ls or dir."
+      },
+      {
+        "manager": "cmd",
+        "command": "dir",
+        "note": "Lists files and directories in Windows Command Prompt."
+      }
+    ]
+  },
+  {
+    "id": "shell-change-directory",
+    "category": "shell-files",
+    "title": "Change directory",
+    "description": "Move to a different directory in the shell.",
+    "tags": [
+      "shell",
+      "cd",
+      "directory",
+      "navigate"
+    ],
+    "aliases": [
+      "cd",
+      "change folder",
+      "go to directory"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "bash",
+        "command": "cd <path>",
+        "note": "Changes the current directory in Bash/Zsh."
+      },
+      {
+        "manager": "powershell",
+        "command": "Set-Location <path>",
+        "note": "Changes the current location in PowerShell. Alias: cd."
+      },
+      {
+        "manager": "cmd",
+        "command": "cd <path>",
+        "note": "Changes the current directory in Windows Command Prompt."
+      }
+    ]
+  },
+  {
+    "id": "shell-make-directory",
+    "category": "shell-files",
+    "title": "Create a directory",
+    "description": "Create a new directory, including parent directories if needed.",
+    "tags": [
+      "shell",
+      "mkdir",
+      "directory",
+      "create"
+    ],
+    "aliases": [
+      "mkdir",
+      "make folder",
+      "create directory"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "bash",
+        "command": "mkdir -p <path>",
+        "note": "Creates the directory and any missing parent directories."
+      },
+      {
+        "manager": "powershell",
+        "command": "New-Item -ItemType Directory -Force -Path <path>",
+        "note": "Creates the directory in PowerShell. Alias: mkdir."
+      },
+      {
+        "manager": "cmd",
+        "command": "mkdir <path>",
+        "note": "Creates a directory in Windows Command Prompt."
+      }
+    ]
+  },
+  {
+    "id": "shell-copy-file",
+    "category": "shell-files",
+    "title": "Copy a file or directory",
+    "description": "Copy files or directories to another location.",
+    "tags": [
+      "shell",
+      "copy",
+      "cp",
+      "files"
+    ],
+    "aliases": [
+      "cp",
+      "copy file",
+      "copy folder"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "bash",
+        "command": "cp -R <source> <dest>",
+        "note": "Copies files or directories recursively in Bash/Zsh."
+      },
+      {
+        "manager": "powershell",
+        "command": "Copy-Item -Recurse <source> <dest>",
+        "note": "Copies items recursively in PowerShell. Alias: cp or copy."
+      },
+      {
+        "manager": "cmd",
+        "command": "copy <source> <dest>",
+        "note": "Copies files in Windows Command Prompt. Use xcopy or robocopy for directories."
+      }
+    ]
+  },
+  {
+    "id": "shell-move-file",
+    "category": "shell-files",
+    "title": "Move or rename a file",
+    "description": "Move a file or directory to another location, or rename it.",
+    "tags": [
+      "shell",
+      "move",
+      "mv",
+      "rename"
+    ],
+    "aliases": [
+      "mv",
+      "move file",
+      "rename file"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "bash",
+        "command": "mv <source> <dest>",
+        "note": "Moves or renames files and directories in Bash/Zsh."
+      },
+      {
+        "manager": "powershell",
+        "command": "Move-Item <source> <dest>",
+        "note": "Moves or renames items in PowerShell. Alias: mv or move."
+      },
+      {
+        "manager": "cmd",
+        "command": "move <source> <dest>",
+        "note": "Moves or renames files in Windows Command Prompt."
+      }
+    ]
+  },
+  {
+    "id": "shell-remove-file",
+    "category": "shell-files",
+    "title": "Remove a file or directory",
+    "description": "Delete files or directories.",
+    "tags": [
+      "shell",
+      "remove",
+      "rm",
+      "delete"
+    ],
+    "aliases": [
+      "rm",
+      "delete file",
+      "remove folder"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "bash",
+        "command": "rm -rf <path>",
+        "note": "Removes files or directories recursively. Use with care."
+      },
+      {
+        "manager": "powershell",
+        "command": "Remove-Item -Recurse -Force <path>",
+        "note": "Removes items recursively in PowerShell. Alias: rm or del."
+      },
+      {
+        "manager": "cmd",
+        "command": "del <file>",
+        "note": "Deletes files in Windows Command Prompt. Use rmdir /s /q <path> for directories."
+      }
+    ]
+  },
+  {
+    "id": "shell-view-file",
+    "category": "shell-files",
+    "title": "View file contents",
+    "description": "Print the contents of a file to the terminal.",
+    "tags": [
+      "shell",
+      "cat",
+      "type",
+      "read",
+      "file"
+    ],
+    "aliases": [
+      "cat",
+      "type file",
+      "read file"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "bash",
+        "command": "cat <file>",
+        "note": "Prints file contents in Bash/Zsh."
+      },
+      {
+        "manager": "powershell",
+        "command": "Get-Content <file>",
+        "note": "Reads file contents in PowerShell. Alias: cat or type."
+      },
+      {
+        "manager": "cmd",
+        "command": "type <file>",
+        "note": "Displays file contents in Windows Command Prompt."
+      }
+    ]
+  },
+  {
+    "id": "shell-print-working-directory",
+    "category": "shell-files",
+    "title": "Print the current directory",
+    "description": "Show the path of the current working directory.",
+    "tags": [
+      "shell",
+      "pwd",
+      "directory",
+      "path"
+    ],
+    "aliases": [
+      "pwd",
+      "current directory",
+      "where am i"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "bash",
+        "command": "pwd",
+        "note": "Prints the current working directory in Bash/Zsh."
+      },
+      {
+        "manager": "powershell",
+        "command": "Get-Location",
+        "note": "Prints the current location in PowerShell. Alias: pwd."
+      },
+      {
+        "manager": "cmd",
+        "command": "cd",
+        "note": "Displays the current directory in Windows Command Prompt."
+      }
+    ]
+  }
+]

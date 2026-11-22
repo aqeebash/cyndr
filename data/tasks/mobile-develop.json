@@ -1,0 +1,121 @@
+[
+  {
+    "id": "mobile-expo-start",
+    "category": "mobile-develop",
+    "title": "Start Expo dev server",
+    "description": "Start the Expo development server for your project.",
+    "tags": ["start", "dev", "server", "expo", "metro", "mobile"],
+    "aliases": ["expo start", "start expo", "run expo dev server"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "expo",
+        "command": "npx expo start",
+        "note": "Starts the dev server and shows the Terminal UI."
+      }
+    ]
+  },
+  {
+    "id": "mobile-expo-start-android",
+    "category": "mobile-develop",
+    "title": "Open Expo app on Android",
+    "description": "Start Expo and open the project on a connected Android device or emulator.",
+    "tags": ["android", "expo", "start", "emulator", "device", "run"],
+    "aliases": ["expo android", "run expo android", "expo start android"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "expo",
+        "command": "npx expo start --android",
+        "note": "Starts the dev server and opens the app on Android."
+      }
+    ]
+  },
+  {
+    "id": "mobile-expo-start-ios",
+    "category": "mobile-develop",
+    "title": "Open Expo app on iOS Simulator",
+    "description": "Start Expo and open the project in the iOS Simulator.",
+    "tags": ["ios", "expo", "start", "simulator", "run"],
+    "aliases": ["expo ios", "run expo ios", "expo start ios"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "expo",
+        "command": "npx expo start --ios",
+        "note": "Starts the dev server and opens the app in iOS Simulator."
+      }
+    ]
+  },
+  {
+    "id": "mobile-expo-start-web",
+    "category": "mobile-develop",
+    "title": "Open Expo app on web",
+    "description": "Start Expo and open the project in a web browser.",
+    "tags": ["web", "expo", "start", "browser", "run"],
+    "aliases": ["expo web", "run expo web", "expo start web"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "expo",
+        "command": "npx expo start --web",
+        "note": "Starts the dev server and opens the web target."
+      }
+    ]
+  },
+  {
+    "id": "mobile-rn-start",
+    "category": "mobile-develop",
+    "title": "Start React Native Metro server",
+    "description": "Start the Metro development server for a React Native project.",
+    "tags": ["start", "metro", "react-native", "dev", "server"],
+    "aliases": ["react native start", "start metro", "rn start"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "react-native-cli",
+        "command": "npm start",
+        "note": "Runs the project's start script, usually starting Metro."
+      }
+    ]
+  },
+  {
+    "id": "mobile-rn-run-android",
+    "category": "mobile-develop",
+    "title": "Run React Native app on Android",
+    "description": "Build and run a React Native app on an Android emulator or device.",
+    "tags": ["android", "react-native", "run", "emulator", "device"],
+    "aliases": ["react native run android", "rn android", "run android"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "react-native-cli",
+        "command": "npm run android",
+        "note": "Builds and launches the Android app using the project script."
+      }
+    ]
+  },
+  {
+    "id": "mobile-rn-run-ios",
+    "category": "mobile-develop",
+    "title": "Run React Native app on iOS",
+    "description": "Build and run a React Native app in the iOS Simulator.",
+    "tags": ["ios", "react-native", "run", "simulator"],
+    "aliases": ["react native run ios", "rn ios", "run ios"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "react-native-cli",
+        "command": "npm run ios",
+        "note": "Builds and launches the iOS app. Requires macOS and Xcode."
+      }
+    ]
+  }
+]

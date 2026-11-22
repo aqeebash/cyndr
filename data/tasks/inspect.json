@@ -155,7 +155,7 @@
       "all versions",
       "latest version"
     ],
-    "verified": false,
+    "verified": true,
     "variants": [
       {
         "manager": "npm",
@@ -178,7 +178,8 @@
         "manager": "bun",
         "command": "bun info <pkg> versions"
       }
-    ]
+    ],
+    "verifiedOn": "2026-11-22"
   },
   {
     "id": "inspect-global-packages",
@@ -303,7 +304,7 @@
       "check licenses",
       "license report"
     ],
-    "verified": false,
+    "verified": true,
     "variants": [
       {
         "manager": "npm",
@@ -319,6 +320,7 @@
         "manager": "yarn1",
         "command": "yarn licenses list"
       }
-    ]
+    ],
+    "verifiedOn": "2026-11-22"
   }
 ]

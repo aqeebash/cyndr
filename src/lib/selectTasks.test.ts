@@ -71,7 +71,6 @@ const baseFilters: Filters = {
   category: null,
   verifiedFilter: 'all',
   packId: 'js',
-  searchAllPacks: false,
 };
 
 function select(
@@ -191,14 +190,12 @@ describe('selectTasks', () => {
     expect(node.categoryCounts.install).toBe(0);
   });
 
-  it('9. searches all packs only when the toggle is on', () => {
-    const scoped = select({ query: 'fnm' });
-    expect(scoped.tasks).toHaveLength(0);
+  it('9. searches across all packs by default', () => {
+    const result = select({ query: 'fnm' });
 
-    const all = select({ query: 'fnm', searchAllPacks: true });
-    expect(all.tasks.map((item) => item.id)).toEqual(['t6']);
-    expect(all.categoryCounts.node).toBe(1);
-    expect(all.availableManagers.map((manager) => manager.id)).toContain('node');
+    expect(result.tasks.map((item) => item.id)).toEqual(['t6']);
+    expect(result.categoryCounts.node).toBe(1);
+    expect(result.availableManagers.map((manager) => manager.id)).toContain('node');
   });
 
   it('10. sorts variants by speed for speed packs and keeps data order for listed packs', () => {

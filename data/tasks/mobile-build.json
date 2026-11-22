@@ -1,0 +1,121 @@
+[
+  {
+    "id": "mobile-expo-prebuild",
+    "category": "mobile-build",
+    "title": "Generate native project files",
+    "description": "Generate native Android and iOS directories with Expo prebuild.",
+    "tags": ["prebuild", "expo", "native", "android", "ios", "generate"],
+    "aliases": ["expo prebuild", "generate native code", "eject native folders"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "expo",
+        "command": "npx expo prebuild",
+        "note": "Generates native project directories from the Expo config."
+      }
+    ]
+  },
+  {
+    "id": "mobile-expo-run-android",
+    "category": "mobile-build",
+    "title": "Build and run Expo app on Android",
+    "description": "Compile and run a local native Android build with Expo CLI.",
+    "tags": ["expo", "android", "build", "run", "native"],
+    "aliases": ["expo run android", "build expo android locally"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "expo",
+        "command": "npx expo run:android",
+        "note": "Builds and runs the native Android app locally."
+      }
+    ]
+  },
+  {
+    "id": "mobile-expo-run-ios",
+    "category": "mobile-build",
+    "title": "Build and run Expo app on iOS",
+    "description": "Compile and run a local native iOS build with Expo CLI.",
+    "tags": ["expo", "ios", "build", "run", "native", "simulator"],
+    "aliases": ["expo run ios", "build expo ios locally"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "expo",
+        "command": "npx expo run:ios",
+        "note": "Builds and runs the native iOS app locally. Requires macOS and Xcode."
+      }
+    ]
+  },
+  {
+    "id": "mobile-expo-export",
+    "category": "mobile-build",
+    "title": "Export Expo app assets",
+    "description": "Export JavaScript bundles and assets for production.",
+    "tags": ["export", "expo", "bundle", "assets", "production"],
+    "aliases": ["expo export", "export bundle", "export assets"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "expo",
+        "command": "npx expo export",
+        "note": "Exports static bundles and assets to the dist directory."
+      }
+    ]
+  },
+  {
+    "id": "mobile-eas-build-android",
+    "category": "mobile-build",
+    "title": "Build Android app with EAS",
+    "description": "Create an Android build in the cloud using EAS Build.",
+    "tags": ["eas", "build", "android", "cloud", "apk", "aab"],
+    "aliases": ["eas build android", "build android eas", "cloud android build"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "eas",
+        "command": "eas build --platform android",
+        "note": "Starts an Android build on Expo Build."
+      }
+    ]
+  },
+  {
+    "id": "mobile-eas-build-ios",
+    "category": "mobile-build",
+    "title": "Build iOS app with EAS",
+    "description": "Create an iOS build in the cloud using EAS Build.",
+    "tags": ["eas", "build", "ios", "cloud", "app-store"],
+    "aliases": ["eas build ios", "build ios eas", "cloud ios build"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "eas",
+        "command": "eas build --platform ios",
+        "note": "Starts an iOS build on Expo Build. Apple Developer account required for store/device builds."
+      }
+    ]
+  },
+  {
+    "id": "mobile-eas-build-all",
+    "category": "mobile-build",
+    "title": "Build Android and iOS with EAS",
+    "description": "Create builds for both Android and iOS platforms with EAS Build.",
+    "tags": ["eas", "build", "android", "ios", "all", "cloud"],
+    "aliases": ["eas build all", "build both platforms", "eas build android ios"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "eas",
+        "command": "eas build --platform all",
+        "note": "Starts builds for both Android and iOS."
+      }
+    ]
+  }
+]

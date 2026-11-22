@@ -23,5 +23,59 @@
     "name": "llama.cpp",
     "description": "Install, build, run, serve and quantize.",
     "ordering": "listed"
+  },
+  {
+    "id": "python",
+    "name": "Python",
+    "description": "Python, pip, uv, and virtual environments.",
+    "ordering": "listed"
+  },
+  {
+    "id": "rust",
+    "name": "Rust",
+    "description": "Cargo, rustup, and Rust toolchain commands.",
+    "ordering": "listed"
+  },
+  {
+    "id": "go",
+    "name": "Go",
+    "description": "Go toolchain commands for modules, build, test, and run.",
+    "ordering": "listed"
+  },
+  {
+    "id": "java",
+    "name": "Java",
+    "description": "Java, javac, Maven, and Gradle commands.",
+    "ordering": "listed"
+  },
+  {
+    "id": "dotnet",
+    "name": ".NET / C#",
+    "description": ".NET CLI commands for building, running, and publishing apps.",
+    "ordering": "listed"
+  },
+  {
+    "id": "cpp",
+    "name": "C / C++",
+    "description": "GCC, Clang, CMake, and Make commands.",
+    "ordering": "listed"
+  },
+  {
+    "id": "flutter",
+    "name": "Flutter / Dart",
+    "description": "Flutter and Dart CLI commands.",
+    "ordering": "listed"
+  },
+  {
+    "id": "shell",
+    "name": "Shell & System",
+    "description": "Homebrew, curl, PowerShell, Command Prompt, and common shell commands.",
+    "ordering": "listed"
+  },
+  {
+    "id": "mobile",
+    "name": "React Native & Expo",
+    "description": "React Native CLI, Expo, and EAS commands for mobile app development.",
+    "ordering": "listed"
   }
 ]

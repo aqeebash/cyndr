@@ -28,7 +28,7 @@ export function FavoritesPanel({
     <div
       id="favorites-panel"
       aria-labelledby="favorites-panel-heading"
-      className="rounded-card border border-line bg-card p-4"
+      className="min-w-0 max-w-full overflow-hidden rounded-card border border-line bg-card p-4"
     >
       <div className="flex items-center gap-2">
         <Star size={18} strokeWidth={1.75} aria-hidden="true" className="text-accent-ink" />
@@ -67,11 +67,16 @@ export function FavoritesPanel({
               if (!variant) return null;
 
               return (
-                <li key={entry.key} className="rounded-row border border-line bg-card p-3">
-                  <p className="text-section-label text-ink-2">{entry.task.title}</p>
-                  <div className="mt-2 flex items-center gap-2">
+                <li key={entry.key} className="min-w-0 rounded-row border border-line bg-card p-3">
+                  <p className="truncate text-section-label text-ink-2" title={entry.task.title}>
+                    {entry.task.title}
+                  </p>
+                  <div className="mt-2 flex min-w-0 items-center gap-2">
                     <ManagerMonogram manager={manager} managerId={variant.manager} />
-                    <code className="min-w-0 flex-1 break-words font-mono text-command text-ink">
+                    <code
+                      className="wrap-command block min-w-0 flex-1 overflow-hidden font-mono text-command text-ink"
+                      title={variant.command}
+                    >
                       <CommandText text={variant.command} />
                     </code>
                   </div>

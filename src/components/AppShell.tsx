@@ -51,7 +51,8 @@ export function AppShell({
 }: AppShellProps) {
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [dismissedPanelRequest, setDismissedPanelRequest] = useState(0);
-  const isNarrow = useMediaQuery('(max-width: 1099px)');
+  // Below this width the fixed right panel would leave < 560px for the commands column.
+  const isNarrow = useMediaQuery('(max-width: 1399px)');
   const panelOpen = isNarrow && panelOpenRequest > dismissedPanelRequest;
 
   const sidebar = (
@@ -66,7 +67,7 @@ export function AppShell({
   );
 
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-bg font-sans text-ink">
+    <div className="flex h-dvh w-full min-w-0 overflow-hidden bg-bg font-sans text-ink">
       <div className="hidden w-[72px] shrink-0 panel:flex">
         <IconRail active={activeNav} onNavigate={onNavigate} onLogoClick={onLogoClick} />
       </div>
@@ -75,10 +76,10 @@ export function AppShell({
         {sidebar}
       </aside>
 
-      <main className="flex min-w-0 flex-1 flex-col">
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-          <header className="px-3 pb-3 pt-3 panel:px-4 panel:pt-4">
-            <div className="flex items-center gap-3">
+      <main className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        <div className="flex min-w-0 flex-none flex-col">
+          <header className="min-w-0 px-3 pb-3 pt-3 panel:px-4 panel:pt-4">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
               <button
                 type="button"
                 data-testid="menu-toggle"
@@ -117,9 +118,9 @@ export function AppShell({
 
           <div
             data-testid="sticky-filters"
-            className="sticky top-0 z-10 border-b border-line bg-bg px-3 pb-3 pt-2 panel:px-4"
+            className="sticky top-0 z-10 min-w-0 border-b border-line bg-bg px-3 pb-3 pt-2 panel:px-4"
           >
-            <div className="flex min-w-0 items-center gap-2">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
               {search}
               {actions}
               {aside && (
@@ -139,16 +140,21 @@ export function AppShell({
                 </button>
               )}
             </div>
-            {viewSwitcher && <div className="mt-2 panel:hidden">{viewSwitcher}</div>}
-            <div className="mt-2">{filters}</div>
+            {viewSwitcher && <div className="mt-2 min-w-0 panel:hidden">{viewSwitcher}</div>}
+            <div className="mt-2 min-w-0">{filters}</div>
           </div>
+        </div>
 
-          <div className="px-3 pb-6 pt-4 panel:px-4">{children}</div>
+        <div
+          data-testid="commands-area"
+          className="commands-area min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain"
+        >
+          <div className="commands-content px-3 pb-6 pt-4 panel:px-4">{children}</div>
         </div>
       </main>
 
       {!isNarrow && aside && (
-        <aside className="w-[288px] shrink-0 overflow-y-auto border-l border-line bg-panel p-4">
+        <aside className="w-[288px] min-w-0 shrink-0 overflow-x-hidden overflow-y-auto border-l border-line bg-panel p-4">
           {aside}
         </aside>
       )}

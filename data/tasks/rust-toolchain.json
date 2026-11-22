@@ -1,0 +1,54 @@
+[
+  {
+    "id": "rustup-update",
+    "category": "rust-toolchain",
+    "title": "Update Rust toolchains",
+    "description": "Update installed Rust toolchains and rustup itself.",
+    "tags": ["rust", "rustup", "update", "toolchain"],
+    "aliases": ["rustup update", "update rust"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "rustup", "command": "rustup update", "note": "Updates all installed toolchains and rustup." }
+    ]
+  },
+  {
+    "id": "rustup-install-toolchain",
+    "category": "rust-toolchain",
+    "title": "Install a Rust toolchain",
+    "description": "Install a specific Rust toolchain version or channel.",
+    "tags": ["rust", "rustup", "install", "toolchain"],
+    "aliases": ["rustup install stable", "install rust toolchain"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "rustup", "command": "rustup toolchain install <toolchain>", "note": "Installs a toolchain such as stable, nightly, or a specific version." }
+    ]
+  },
+  {
+    "id": "rustup-default-toolchain",
+    "category": "rust-toolchain",
+    "title": "Set the default Rust toolchain",
+    "description": "Choose which installed toolchain is used by default.",
+    "tags": ["rust", "rustup", "default", "toolchain"],
+    "aliases": ["rustup default", "set rust version"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "rustup", "command": "rustup default <toolchain>", "note": "Sets the default toolchain, for example stable or nightly." }
+    ]
+  },
+  {
+    "id": "rustup-add-component",
+    "category": "rust-toolchain",
+    "title": "Add a Rust component",
+    "description": "Install a component such as rustfmt or clippy.",
+    "tags": ["rust", "rustup", "component", "rustfmt", "clippy"],
+    "aliases": ["rustup component add", "install rustfmt"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "rustup", "command": "rustup component add <component>", "note": "Adds a component like rustfmt, clippy, or rust-src." }
+    ]
+  }
+]

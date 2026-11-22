@@ -1,0 +1,190 @@
+[
+  {
+    "id": "python-install-package",
+    "category": "python-packages",
+    "title": "Install a Python package",
+    "description": "Install a package from PyPI into the current environment.",
+    "tags": [
+      "python",
+      "pip",
+      "uv",
+      "install",
+      "package"
+    ],
+    "aliases": [
+      "pip install",
+      "uv add",
+      "install python package"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "uv",
+        "command": "uv add <pkg>",
+        "note": "Adds the package to the project and updates the lockfile and environment."
+      },
+      {
+        "manager": "pip",
+        "command": "python -m pip install <pkg>",
+        "note": "Installs into the active Python environment."
+      }
+    ]
+  },
+  {
+    "id": "python-install-requirements",
+    "category": "python-packages",
+    "title": "Install dependencies from requirements.txt",
+    "description": "Install all packages listed in a requirements file.",
+    "tags": [
+      "python",
+      "pip",
+      "uv",
+      "requirements",
+      "install"
+    ],
+    "aliases": [
+      "pip install requirements",
+      "install requirements.txt"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "uv",
+        "command": "uv pip install -r requirements.txt",
+        "note": "Installs requirements with uv's pip-compatible interface."
+      },
+      {
+        "manager": "pip",
+        "command": "python -m pip install -r requirements.txt",
+        "note": "Installs requirements with pip."
+      }
+    ]
+  },
+  {
+    "id": "python-uninstall-package",
+    "category": "python-packages",
+    "title": "Uninstall a Python package",
+    "description": "Remove an installed package from the current environment.",
+    "tags": [
+      "python",
+      "pip",
+      "uv",
+      "uninstall",
+      "remove"
+    ],
+    "aliases": [
+      "pip uninstall",
+      "uv remove",
+      "remove python package"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "uv",
+        "command": "uv remove <pkg>",
+        "note": "Removes the package from the project and updates the lockfile and environment."
+      },
+      {
+        "manager": "pip",
+        "command": "python -m pip uninstall <pkg>",
+        "note": "Uninstalls the package from the active Python environment."
+      }
+    ]
+  },
+  {
+    "id": "python-upgrade-package",
+    "category": "python-packages",
+    "title": "Upgrade a Python package",
+    "description": "Upgrade an installed package to a newer version.",
+    "tags": [
+      "python",
+      "pip",
+      "uv",
+      "upgrade",
+      "update"
+    ],
+    "aliases": [
+      "pip upgrade",
+      "update python package"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "uv",
+        "command": "uv lock --upgrade-package <pkg>",
+        "note": "Upgrades the package in the lockfile; run uv sync to apply it to the environment."
+      },
+      {
+        "manager": "pip",
+        "command": "python -m pip install --upgrade <pkg>",
+        "note": "Upgrades the package in the active Python environment."
+      }
+    ]
+  },
+  {
+    "id": "python-list-packages",
+    "category": "python-packages",
+    "title": "List installed Python packages",
+    "description": "Show packages installed in the current environment.",
+    "tags": [
+      "python",
+      "pip",
+      "uv",
+      "list",
+      "packages"
+    ],
+    "aliases": [
+      "pip list",
+      "show installed packages"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "uv",
+        "command": "uv pip list",
+        "note": "Lists packages in the environment with uv's pip-compatible interface."
+      },
+      {
+        "manager": "pip",
+        "command": "python -m pip list",
+        "note": "Lists packages installed in the active Python environment."
+      }
+    ]
+  },
+  {
+    "id": "python-freeze-requirements",
+    "category": "python-packages",
+    "title": "Export installed packages to requirements.txt",
+    "description": "Write the current environment's packages to a requirements file.",
+    "tags": [
+      "python",
+      "pip",
+      "uv",
+      "freeze",
+      "requirements"
+    ],
+    "aliases": [
+      "pip freeze",
+      "export requirements"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "uv",
+        "command": "uv pip freeze > requirements.txt",
+        "note": "Exports installed packages with uv's pip-compatible interface."
+      },
+      {
+        "manager": "pip",
+        "command": "python -m pip freeze > requirements.txt",
+        "note": "Exports installed packages with pip."
+      }
+    ]
+  }
+]

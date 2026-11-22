@@ -69,7 +69,7 @@
       "create-react-app",
       "scaffold project"
     ],
-    "verified": false,
+    "verified": true,
     "variants": [
       {
         "manager": "npm",
@@ -101,7 +101,8 @@
         "command": "deno run -A npm:create-vite",
         "note": "Runs create-vite with all permissions."
       }
-    ]
+    ],
+    "verifiedOn": "2026-11-22"
   },
   {
     "id": "init-typescript",

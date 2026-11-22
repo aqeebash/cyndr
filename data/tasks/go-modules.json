@@ -1,0 +1,41 @@
+[
+  {
+    "id": "go-mod-init",
+    "category": "go-modules",
+    "title": "Initialize a Go module",
+    "description": "Create a new go.mod file for the current module.",
+    "tags": ["go", "module", "init"],
+    "aliases": ["go mod init", "create go module"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "go", "command": "go mod init <module>", "note": "Initializes a module with the given module path." }
+    ]
+  },
+  {
+    "id": "go-mod-tidy",
+    "category": "go-modules",
+    "title": "Tidy Go module dependencies",
+    "description": "Add missing module requirements and remove unused ones.",
+    "tags": ["go", "module", "tidy", "dependencies"],
+    "aliases": ["go mod tidy", "clean go deps"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "go", "command": "go mod tidy", "note": "Updates go.mod and go.sum to match the source code." }
+    ]
+  },
+  {
+    "id": "go-get-package",
+    "category": "go-modules",
+    "title": "Add or update a Go dependency",
+    "description": "Add a dependency to the module or update it to a specific version.",
+    "tags": ["go", "get", "dependency", "install"],
+    "aliases": ["go get", "add go package"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      { "manager": "go", "command": "go get <pkg>@<version>", "note": "Adds or updates a dependency and records it in go.mod." }
+    ]
+  }
+]

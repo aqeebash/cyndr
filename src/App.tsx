@@ -1,6 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
 import { AppShell } from './components/AppShell';
-import { Badge } from './components/Badge';
 import { EmptyState } from './components/EmptyState';
 import { FilterChips } from './components/FilterChips';
 import type { RailItem } from './components/IconRail';
@@ -11,8 +10,9 @@ import { RightPanel } from './components/RightPanel';
 import { SearchBar } from './components/SearchBar';
 import { SegmentedControl, type ResultView } from './components/SegmentedControl';
 import { SnippetCard } from './components/SnippetCard';
+import { SnippetListRow } from './components/SnippetListRow';
 import { SpeedInfo } from './components/SpeedInfo';
-import { Switch } from './components/Switch';
+
 import { TaskCard } from './components/TaskCard';
 import { TaskListRow } from './components/TaskListRow';
 import { VerifiedFilter } from './components/VerifiedFilter';
@@ -79,7 +79,7 @@ export default function App() {
   const activePackId = resolvePackId(packs, packIdPreference);
   const activeOrdering = packs.find((pack) => pack.id === activePackId)?.ordering;
   const visibleCategories = categoriesInPack(categories, activePackId);
-  const { verifiedFilter, searchAllPacks, preferredManagers } = preferences;
+  const { verifiedFilter, preferredManagers } = preferences;
 
   const result = useMemo(
     () =>
@@ -91,7 +91,6 @@ export default function App() {
           category: selectedCategory,
           verifiedFilter,
           packId: resolvePackId(packs, packIdPreference),
-          searchAllPacks,
         },
         managers,
         categories,
@@ -107,7 +106,6 @@ export default function App() {
       selectedManagers,
       selectedCategory,
       verifiedFilter,
-      searchAllPacks,
       preferredManagers,
       packIdPreference,
       snippets,
@@ -121,8 +119,7 @@ export default function App() {
     query.trim().length > 0 ||
     selectedManagers.length > 0 ||
     selectedCategory !== null ||
-    preferences.verifiedFilter !== 'all' ||
-    preferences.searchAllPacks;
+    preferences.verifiedFilter !== 'all';
   const activeCategory = visibleCategories.find((category) => category.id === selectedCategory);
   const title =
     view === 'favorites'
@@ -138,16 +135,30 @@ export default function App() {
   }, []);
   const clearManagers = useCallback(() => setSelectedManagers([]), []);
   const selectCategory = useCallback((id: string | null) => setSelectedCategory(id), []);
-  const navigate = useCallback(
-    (item: RailItem) => navigateView(item === 'my-commands' ? 'mine' : item),
-    [navigateView],
-  );
-  const goToBrowseWithClear = useCallback(() => {
-    navigateView('browse');
+  const clearFilters = useCallback(() => {
     setSearchInput('');
     setSelectedManagers([]);
     setSelectedCategory(null);
-  }, [navigateView, setSearchInput]);
+    setPreferences((current) => ({
+      ...current,
+      verifiedFilter: 'all',
+    }));
+  }, [setSearchInput, setPreferences]);
+  const navigateToView = useCallback(
+    (next: 'browse' | 'favorites' | 'mine') => {
+      if (next === 'browse') {
+        clearFilters();
+      } else if (next === 'mine') {
+        setSelectedCategory(null);
+      }
+      navigateView(next);
+    },
+    [clearFilters, navigateView],
+  );
+  const navigate = useCallback(
+    (item: RailItem) => navigateToView(item === 'my-commands' ? 'mine' : item),
+    [navigateToView],
+  );
   const toggleTaskFavorite = useCallback(
     (id: string) => {
       setFavorites((current) => toggleFavorite(current, taskFavoriteKey(id)));
@@ -174,11 +185,6 @@ export default function App() {
       setSelectedManagers([]);
       setSelectedCategory(null);
     },
-    [setPreferences],
-  );
-  const toggleSearchAllPacks = useCallback(
-    (searchAllPacks: boolean) =>
-      setPreferences((current) => ({ ...current, searchAllPacks })),
     [setPreferences],
   );
   const openAddCommand = useCallback(() => {
@@ -213,13 +219,12 @@ export default function App() {
     (id: string) => {
       const snippet = snippets.find((candidate) => candidate.id === id);
       if (!snippet) return;
-      if (!window.confirm(`Delete "${snippet.title}"? This cannot be undone.`)) return;
 
       setSnippets((current) => current.filter((candidate) => candidate.id !== id));
       if (editor?.mode === 'edit' && editor.snippet.id === id) setEditor(null);
       setNotice('Command deleted');
     },
-    [editor, snippets, setSnippets],
+    [editor, setSnippets, snippets],
   );
   const handleImport = useCallback(
     (data: UserData) => {
@@ -232,21 +237,18 @@ export default function App() {
     [setPreferences, setFavorites, setSnippets],
   );
   const dismissNotice = useCallback(() => setNotice(null), []);
-  const clearFilters = useCallback(() => {
-    setSearchInput('');
-    setSelectedManagers([]);
-    setSelectedCategory(null);
-    setPreferences((current) => ({
-      ...current,
-      verifiedFilter: 'all',
-      searchAllPacks: false,
-    }));
-  }, [setSearchInput, setPreferences]);
 
   const renderResult = (item: TaskView) => {
     const snippet = item.snippet;
     if (item.kind === 'snippet' && snippet) {
-      return (
+      return preferences.view === 'list' ? (
+        <SnippetListRow
+          key={item.id}
+          snippet={snippet}
+          onEdit={() => editSnippet(snippet)}
+          onDelete={() => deleteSnippet(snippet.id)}
+        />
+      ) : (
         <SnippetCard
           key={item.id}
           snippet={snippet}
@@ -287,7 +289,7 @@ export default function App() {
   };
 
   const filterBar = (
-    <div className="flex flex-col gap-2">
+    <div className="flex min-w-0 max-w-full flex-col gap-2">
       <FilterChips
         managers={result.availableManagers}
         counts={result.managerCounts}
@@ -296,7 +298,7 @@ export default function App() {
         onToggle={toggleManager}
         onClear={clearManagers}
       />
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <div className="flex min-w-0 max-w-full flex-wrap items-center gap-x-4 gap-y-2">
         <VerifiedFilter
           value={preferences.verifiedFilter}
           onChange={setVerificationFilter}
@@ -314,7 +316,7 @@ export default function App() {
             Clear filters
           </button>
         )}
-        <div className="ml-auto flex flex-wrap items-center gap-2">
+        <div className="ml-auto flex min-w-0 max-w-full flex-wrap items-center gap-2">
           <SpeedInfo ordering={activeOrdering} />
           <SegmentedControl value={preferences.view} onChange={setViewMode} />
         </div>
@@ -325,12 +327,6 @@ export default function App() {
   const sidebarTop = (
     <div className="mb-5 border-b border-line pb-4">
       <PackSwitcher packs={packs} activePackId={activePackId} onSelect={selectPack} />
-      <Switch
-        checked={preferences.searchAllPacks}
-        onChange={toggleSearchAllPacks}
-        label="Search all packs"
-        testId="search-all-packs"
-      />
     </div>
   );
 
@@ -345,11 +341,11 @@ export default function App() {
         onSelectCategory={selectCategory}
         activeNav={view === 'mine' ? 'my-commands' : view}
         onNavigate={navigate}
-        onLogoClick={goToBrowseWithClear}
+        onLogoClick={() => undefined}
         title={title}
         search={<SearchBar value={searchInput} onValueChange={setSearchInput} />}
         filters={filterBar}
-        viewSwitcher={<ViewSwitcher active={view} onNavigate={navigateView} />}
+        viewSwitcher={<ViewSwitcher active={view} onNavigate={navigateToView} />}
         panelCount={favoriteCount}
         panelOpenRequest={panelOpenRequest}
         onOpenPanel={openPanel}
@@ -357,16 +353,14 @@ export default function App() {
           <button
             type="button"
             data-testid="favorites-pill"
-            onClick={() => navigateView(view === 'favorites' ? 'browse' : 'favorites')}
+            onClick={() => navigateToView(view === 'favorites' ? 'browse' : 'favorites')}
             aria-pressed={view === 'favorites'}
             className={`hidden h-12 items-center gap-2 rounded-full px-5 text-chip font-semibold transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink panel:inline-flex ${
               view === 'favorites' ? 'bg-accent-soft text-ink' : 'bg-ink text-on-solid'
             }`}
           >
-            Favorites
-            <Badge tone="count" decorative>
-              {favoriteCount}
-            </Badge>
+            <span>Favorites</span>
+            <span className="tabular-nums">{favoriteCount}</span>
           </button>
         }
         aside={

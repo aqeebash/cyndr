@@ -1,0 +1,104 @@
+[
+  {
+    "id": "mobile-create-expo-app",
+    "category": "mobile-setup",
+    "title": "Create a new Expo app",
+    "description": "Scaffold a new React Native project with Expo.",
+    "tags": ["create", "expo", "react-native", "new", "init", "mobile"],
+    "aliases": ["create expo app", "new expo project", "expo init"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "expo",
+        "command": "npx create-expo-app@latest <name>",
+        "note": "Creates a new Expo project in a <name> directory."
+      }
+    ]
+  },
+  {
+    "id": "mobile-create-rn-app",
+    "category": "mobile-setup",
+    "title": "Create a new React Native app",
+    "description": "Scaffold a new React Native project with the React Native Community CLI.",
+    "tags": ["create", "react-native", "init", "new", "mobile", "cli"],
+    "aliases": ["react native init", "new react native project", "rn init"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "react-native-cli",
+        "command": "npx @react-native-community/cli@latest init <name>",
+        "note": "Creates a new React Native project. Requires the React Native environment setup."
+      }
+    ]
+  },
+  {
+    "id": "mobile-install-eas-cli",
+    "category": "mobile-setup",
+    "title": "Install EAS CLI",
+    "description": "Install the Expo Application Services CLI globally.",
+    "tags": ["eas", "install", "cli", "expo", "build"],
+    "aliases": ["install eas", "eas cli install", "setup eas"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "eas",
+        "command": "npm install -g eas-cli",
+        "note": "Installs or updates the EAS CLI globally."
+      }
+    ]
+  },
+  {
+    "id": "mobile-eas-login",
+    "category": "mobile-setup",
+    "title": "Log in to Expo",
+    "description": "Authenticate the EAS CLI with your Expo account.",
+    "tags": ["eas", "login", "auth", "expo", "account"],
+    "aliases": ["eas login", "expo login", "sign in expo"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "eas",
+        "command": "eas login",
+        "note": "Prompts for Expo account credentials."
+      }
+    ]
+  },
+  {
+    "id": "mobile-eas-configure",
+    "category": "mobile-setup",
+    "title": "Configure EAS build",
+    "description": "Generate EAS build configuration for an Expo or React Native project.",
+    "tags": ["eas", "configure", "build", "setup", "eas.json"],
+    "aliases": ["eas build configure", "configure eas", "setup eas build"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "eas",
+        "command": "eas build:configure",
+        "note": "Creates or updates eas.json for the project."
+      }
+    ]
+  },
+  {
+    "id": "mobile-expo-install",
+    "category": "mobile-setup",
+    "title": "Install an Expo-compatible package",
+    "description": "Install a package version compatible with your Expo SDK.",
+    "tags": ["install", "package", "expo", "dependency", "sdk"],
+    "aliases": ["expo install", "add expo package", "install expo dependency"],
+    "verified": true,
+    "verifiedOn": "2026-11-22",
+    "variants": [
+      {
+        "manager": "expo",
+        "command": "npx expo install <pkg>",
+        "note": "Installs a package version compatible with the installed Expo SDK."
+      }
+    ]
+  }
+]
