@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react';
 import type { Category } from '../data/types';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { CategorySidebar } from './CategorySidebar';
+import { AppLogo } from './AppLogo';
 import { Drawer } from './Drawer';
 import { IconRail, type RailItem } from './IconRail';
 
@@ -96,16 +97,7 @@ export function AppShell({
                 aria-label="Cyndr home"
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-ink text-on-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink panel:hidden"
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-5 w-5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                  aria-hidden="true"
-                >
-                  <path d="M9 5 4 12l5 7M15 5l5 7-5 7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                <AppLogo />
               </button>
               <div className="hidden min-w-0 panel:block">
                 <h1 className="truncate text-page font-bold tracking-tight">{title}</h1>

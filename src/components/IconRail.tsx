@@ -1,4 +1,5 @@
 import { Compass, SquareTerminal, Star, type LucideIcon } from 'lucide-react';
+import { AppLogo } from './AppLogo';
 
 export type RailItem = 'browse' | 'favorites' | 'my-commands';
 
@@ -28,9 +29,7 @@ export function IconRail({ active, onNavigate, onLogoClick }: IconRailProps) {
         onClick={onLogoClick}
         className="flex h-10 w-10 items-center justify-center rounded-2xl bg-ink text-on-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-          <path d="M9 5 4 12l5 7M15 5l5 7-5 7" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        <AppLogo />
       </button>
 
       <div className="flex flex-col gap-2">
