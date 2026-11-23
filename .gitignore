@@ -1,5 +1,6 @@
 node_modules
 dist
 coverage
+share
 *.local
 .DS_Store
