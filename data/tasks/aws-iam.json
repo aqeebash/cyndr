@@ -6,8 +6,15 @@
     "description": "Shows the account and ARN of the credentials in use.",
     "tags": ["aws", "iam", "sts", "identity"],
     "aliases": ["aws whoami", "current caller identity"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "aws",
@@ -26,8 +33,18 @@
     "description": "Prints the IAM user names in the current account.",
     "tags": ["aws", "iam", "users", "list"],
     "aliases": ["show iam users"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": [
+      "https://docs.aws.amazon.com/cli/latest/reference/iam/list-users.html",
+      "https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html"
+    ],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.aws.amazon.com/cli/latest/reference/iam/list-users.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "aws",
@@ -46,8 +63,18 @@
     "description": "Prints the IAM role names in the current account.",
     "tags": ["aws", "iam", "roles", "list"],
     "aliases": ["show iam roles"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": [
+      "https://docs.aws.amazon.com/cli/latest/reference/iam/list-roles.html",
+      "https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html"
+    ],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.aws.amazon.com/cli/latest/reference/iam/list-roles.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "aws",
