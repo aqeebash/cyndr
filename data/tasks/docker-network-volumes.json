@@ -1,0 +1,206 @@
+[
+  {
+    "id": "docker-network-create",
+    "category": "docker-network-volumes",
+    "title": "Create a Docker network",
+    "description": "Creates a custom bridge network with a subnet and gateway.",
+    "tags": ["docker", "network", "create", "--driver", "--subnet", "--gateway"],
+    "aliases": ["create network", "docker network create"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker network create --driver bridge --subnet <cidr> --gateway <ip> <network>",
+        "note": "bridge is the default driver."
+      }
+    ]
+  },
+  {
+    "id": "docker-network-list",
+    "category": "docker-network-volumes",
+    "title": "List Docker networks",
+    "description": "Shows custom networks in a template-based table.",
+    "tags": ["docker", "network", "ls", "--filter", "--format"],
+    "aliases": ["docker network ls", "list networks"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker network ls --filter type=custom --format json",
+        "note": "type=custom excludes the built-in bridge, host and none networks."
+      }
+    ]
+  },
+  {
+    "id": "docker-network-inspect",
+    "category": "docker-network-volumes",
+    "title": "Inspect a Docker network",
+    "description": "Prints network configuration and connected containers as JSON.",
+    "tags": ["docker", "network", "inspect", "--format"],
+    "aliases": ["network details", "docker network inspect"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker network inspect --format json <network>",
+        "note": "Use a Go template to pick individual fields such as the subnet."
+      }
+    ]
+  },
+  {
+    "id": "docker-network-connect",
+    "category": "docker-network-volumes",
+    "title": "Connect a container to a network",
+    "description": "Attaches a running container to a network with an alias and IP.",
+    "tags": ["docker", "network", "connect", "--alias", "--ip"],
+    "aliases": ["attach network", "docker network connect"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker network connect --alias <alias> --ip <ip> <network> <container>",
+        "note": "A container can belong to several networks at once."
+      }
+    ]
+  },
+  {
+    "id": "docker-network-disconnect",
+    "category": "docker-network-volumes",
+    "title": "Disconnect a container from a network",
+    "description": "Detaches a container, optionally without confirmation.",
+    "tags": ["docker", "network", "disconnect", "--force"],
+    "aliases": ["detach network"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker network disconnect --force <network> <container>",
+        "note": "--force skips the confirmation prompt."
+      }
+    ]
+  },
+  {
+    "id": "docker-network-rm",
+    "category": "docker-network-volumes",
+    "title": "Remove a Docker network",
+    "description": "Deletes an unused network.",
+    "tags": ["docker", "network", "rm", "remove"],
+    "aliases": ["delete network"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker network rm <network>",
+        "note": "Disconnect attached containers before removing the network."
+      }
+    ]
+  },
+  {
+    "id": "docker-network-prune",
+    "category": "docker-network-volumes",
+    "title": "Prune unused networks",
+    "description": "Removes networks that are not used by any container.",
+    "tags": ["docker", "network", "prune", "--filter", "--force"],
+    "aliases": ["clean networks"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker network prune --force --filter 'until=24h'",
+        "note": "Prune filters also support label."
+      }
+    ]
+  },
+  {
+    "id": "docker-volume-create",
+    "category": "docker-network-volumes",
+    "title": "Create a Docker volume",
+    "description": "Creates a named volume with a driver and labels.",
+    "tags": ["docker", "volume", "create", "--driver", "--label"],
+    "aliases": ["create volume", "docker volume create"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker volume create --driver local --label <key>=<value> <volume>",
+        "note": "local is the default driver; labels help when filtering for prune."
+      }
+    ]
+  },
+  {
+    "id": "docker-volume-list",
+    "category": "docker-network-volumes",
+    "title": "List Docker volumes",
+    "description": "Shows volumes that are no longer referenced by containers.",
+    "tags": ["docker", "volume", "ls", "--filter", "--format"],
+    "aliases": ["docker volume ls", "list volumes"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker volume ls --filter dangling=true --format json",
+        "note": "dangling=true finds volumes not referenced by any container."
+      }
+    ]
+  },
+  {
+    "id": "docker-volume-inspect",
+    "category": "docker-network-volumes",
+    "title": "Inspect a Docker volume",
+    "description": "Prints a volume's mount point on the host.",
+    "tags": ["docker", "volume", "inspect", "--format"],
+    "aliases": ["volume details"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker volume inspect --format '{{.Mountpoint}}' <volume>",
+        "note": "Use --format json for all metadata."
+      }
+    ]
+  },
+  {
+    "id": "docker-volume-rm",
+    "category": "docker-network-volumes",
+    "title": "Remove a Docker volume",
+    "description": "Deletes a volume and optionally skips confirmation.",
+    "tags": ["docker", "volume", "rm", "--force"],
+    "aliases": ["delete volume"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker volume rm --force <volume>",
+        "note": "Volumes attached to containers cannot be removed."
+      }
+    ]
+  },
+  {
+    "id": "docker-volume-prune",
+    "category": "docker-network-volumes",
+    "title": "Prune unused volumes",
+    "description": "Removes anonymous volumes and optionally named ones too.",
+    "tags": ["docker", "volume", "prune", "--all", "--filter"],
+    "aliases": ["clean volumes"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker volume prune --all --force --filter 'label=<key>=<value>'",
+        "note": "Without --all only anonymous volumes are removed; filters also support until."
+      }
+    ]
+  }
+]

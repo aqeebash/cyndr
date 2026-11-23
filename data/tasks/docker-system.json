@@ -1,0 +1,189 @@
+[
+  {
+    "id": "docker-login",
+    "category": "docker-system",
+    "title": "Log in to a registry",
+    "description": "Authenticates to a registry using a password read from standard input.",
+    "tags": ["docker", "login", "registry", "--password-stdin"],
+    "aliases": ["docker login", "registry auth"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker login --username <user> --password-stdin <registry>",
+        "note": "Pipe the token or password on STDIN so it is not stored in shell history."
+      }
+    ]
+  },
+  {
+    "id": "docker-logout",
+    "category": "docker-system",
+    "title": "Log out of a registry",
+    "description": "Removes stored credentials for a registry.",
+    "tags": ["docker", "logout", "registry"],
+    "aliases": ["docker logout"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker logout <registry>",
+        "note": "Omit the registry to log out of the default registry."
+      }
+    ]
+  },
+  {
+    "id": "docker-search",
+    "category": "docker-system",
+    "title": "Search Docker Hub",
+    "description": "Searches for images with star and official-image filters.",
+    "tags": ["docker", "search", "--filter", "--limit"],
+    "aliases": ["find image", "docker hub search"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker search --filter stars=100 --filter is-official=true --limit 10 <term>",
+        "note": "Supported filters include stars and is-official; --format and --no-trunc change output."
+      }
+    ]
+  },
+  {
+    "id": "docker-info",
+    "category": "docker-system",
+    "title": "Show Docker system information",
+    "description": "Prints daemon, host and driver details as JSON.",
+    "tags": ["docker", "info", "--format", "json"],
+    "aliases": ["docker info", "daemon info"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker info --format json",
+        "note": "Use --format with a Go template to select individual fields."
+      }
+    ]
+  },
+  {
+    "id": "docker-version",
+    "category": "docker-system",
+    "title": "Show client and server versions",
+    "description": "Prints the Docker client and server version separately.",
+    "tags": ["docker", "version", "--format"],
+    "aliases": ["docker version"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker version --format '{{.Server.Version}}'",
+        "note": "docker --version shows only the CLI version."
+      }
+    ]
+  },
+  {
+    "id": "docker-system-df",
+    "category": "docker-system",
+    "title": "Show Docker disk usage",
+    "description": "Reports disk usage for images, containers, volumes and build cache.",
+    "tags": ["docker", "system", "df", "--verbose", "disk"],
+    "aliases": ["docker system df", "disk usage"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker system df --verbose",
+        "note": "--verbose adds per-item details."
+      }
+    ]
+  },
+  {
+    "id": "docker-system-prune",
+    "category": "docker-system",
+    "title": "Prune all unused Docker data",
+    "description": "Removes stopped containers, unused networks, images and optionally volumes.",
+    "tags": ["docker", "system", "prune", "--all", "--volumes", "--filter"],
+    "aliases": ["docker prune", "clean everything"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker system prune --all --volumes --force --filter 'label=<key>=<value>'",
+        "note": "--volumes removes unused volumes; filters also support until."
+      }
+    ]
+  },
+  {
+    "id": "docker-context-list",
+    "category": "docker-system",
+    "title": "List Docker contexts",
+    "description": "Shows available contexts and which one is active.",
+    "tags": ["docker", "context", "ls", "--quiet"],
+    "aliases": ["docker context ls"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker context ls --quiet",
+        "note": "--quiet prints only context names."
+      }
+    ]
+  },
+  {
+    "id": "docker-context-use",
+    "category": "docker-system",
+    "title": "Switch Docker context",
+    "description": "Sets the default context for subsequent Docker commands.",
+    "tags": ["docker", "context", "use"],
+    "aliases": ["docker context use", "switch daemon"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker context use <name>",
+        "note": "Use the global --context <name> flag to override the default for one command."
+      }
+    ]
+  },
+  {
+    "id": "docker-context-create",
+    "category": "docker-system",
+    "title": "Create a Docker context",
+    "description": "Defines a context pointing at a remote Docker endpoint.",
+    "tags": ["docker", "context", "create", "--docker"],
+    "aliases": ["docker context create", "remote daemon"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker context create --docker host=<endpoint> <name>",
+        "note": "Switch to the new context with docker context use."
+      }
+    ]
+  },
+  {
+    "id": "docker-events",
+    "category": "docker-system",
+    "title": "Stream Docker events",
+    "description": "Follows daemon events filtered by type, event and time.",
+    "tags": ["docker", "events", "--filter", "--since", "--format"],
+    "aliases": ["docker system events", "watch events"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker system events --filter 'type=container' --filter 'event=start' --since 10m --format json",
+        "note": "Filters with the same key are ORed; different keys are ANDed."
+      }
+    ]
+  }
+]

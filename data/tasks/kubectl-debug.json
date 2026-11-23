@@ -1,0 +1,189 @@
+[
+  {
+    "id": "kube-logs-follow",
+    "category": "kubectl-debug",
+    "title": "Follow pod logs",
+    "description": "Streams recent log lines from a pod with timestamps.",
+    "tags": ["kubectl", "logs", "-f", "--tail", "--timestamps"],
+    "aliases": ["tail pod logs", "kubectl logs -f"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl logs -f <pod> --tail=100 --timestamps",
+        "note": "Use --since or --until to limit the time window."
+      }
+    ]
+  },
+  {
+    "id": "kube-logs-previous",
+    "category": "kubectl-debug",
+    "title": "Read logs from a crashed container",
+    "description": "Shows logs from the previous instance of a container.",
+    "tags": ["kubectl", "logs", "--previous", "-c", "crash"],
+    "aliases": ["previous logs", "crashed container logs"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl logs --previous <pod> -c <container>",
+        "note": "-p is the short form of --previous; -c selects a container in multi-container pods."
+      }
+    ]
+  },
+  {
+    "id": "kube-exec-shell",
+    "category": "kubectl-debug",
+    "title": "Open a shell in a container",
+    "description": "Starts an interactive shell in a chosen container of a pod.",
+    "tags": ["kubectl", "exec", "-it", "-c", "shell"],
+    "aliases": ["kubectl exec", "exec into pod"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl exec -it <pod> -c <container> -- sh",
+        "note": "The -- separator before the remote command is required."
+      }
+    ]
+  },
+  {
+    "id": "kube-attach",
+    "category": "kubectl-debug",
+    "title": "Attach to a running container",
+    "description": "Connects to the main process of a container instead of starting a new one.",
+    "tags": ["kubectl", "attach", "-it", "-c"],
+    "aliases": ["kubectl attach"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl attach -it <pod> -c <container>",
+        "note": "Detach with ctrl-p,ctrl-q by default."
+      }
+    ]
+  },
+  {
+    "id": "kube-port-forward",
+    "category": "kubectl-debug",
+    "title": "Forward a local port to a pod",
+    "description": "Makes a pod port available on localhost.",
+    "tags": ["kubectl", "port-forward", "8080:80", "local"],
+    "aliases": ["port forward", "kubectl port-forward"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl port-forward pod/<pod> 8080:80",
+        "note": "Also accepts deployment/<deployment> or service/<service>; --address sets the bind address."
+      }
+    ]
+  },
+  {
+    "id": "kube-cp",
+    "category": "kubectl-debug",
+    "title": "Copy a file from a pod",
+    "description": "Copies a file out of a container to the local filesystem.",
+    "tags": ["kubectl", "cp", "copy", "pod"],
+    "aliases": ["copy from pod", "kubectl cp"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl cp <namespace>/<pod>:/remote/path ./local-file -c <container>",
+        "note": "The container image must contain tar."
+      }
+    ]
+  },
+  {
+    "id": "kube-auth-can-i",
+    "category": "kubectl-debug",
+    "title": "Check if an identity can do an action",
+    "description": "Checks permissions for a user or service account via RBAC.",
+    "tags": ["kubectl", "auth", "can-i", "--as", "rbac"],
+    "aliases": ["can i", "check permissions"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl auth can-i get pods --as=system:serviceaccount:<namespace>:<name> -n <namespace>",
+        "note": "-q gives exit-code-only output; --list enumerates allowed actions."
+      }
+    ]
+  },
+  {
+    "id": "kube-events",
+    "category": "kubectl-debug",
+    "title": "Watch events for a pod",
+    "description": "Streams cluster events related to one resource.",
+    "tags": ["kubectl", "events", "--for", "--watch", "--types"],
+    "aliases": ["kubectl events", "watch events"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl events --for pod/<pod> --watch",
+        "note": "--types=Warning,Normal filters events by type."
+      }
+    ]
+  },
+  {
+    "id": "kube-top-pods",
+    "category": "kubectl-debug",
+    "title": "Show pod resource usage",
+    "description": "Reports CPU and memory usage across pods in every namespace.",
+    "tags": ["kubectl", "top", "pod", "-A", "--sort-by"],
+    "aliases": ["pod metrics", "kubectl top pod"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl top pod -A --sort-by=memory",
+        "note": "Metrics may lag a few minutes and require a metrics server."
+      }
+    ]
+  },
+  {
+    "id": "kube-top-nodes",
+    "category": "kubectl-debug",
+    "title": "Show node resource usage",
+    "description": "Reports CPU and memory usage for cluster nodes.",
+    "tags": ["kubectl", "top", "node"],
+    "aliases": ["node metrics", "kubectl top node"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl top node",
+        "note": "Requires the metrics server to be installed in the cluster."
+      }
+    ]
+  },
+  {
+    "id": "kube-debug-ephemeral",
+    "category": "kubectl-debug",
+    "title": "Debug a pod with an ephemeral container",
+    "description": "Attaches a temporary container to a running pod for troubleshooting.",
+    "tags": ["kubectl", "debug", "-it", "--image", "ephemeral"],
+    "aliases": ["ephemeral container", "kubectl debug"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl debug <pod> -it --image=busybox",
+        "note": "Use kubectl debug node/<node> -it --image=busybox for node debugging."
+      }
+    ]
+  }
+]

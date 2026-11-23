@@ -491,5 +491,82 @@
     "packs": [
       "mobile"
     ]
+  },
+  {
+    "id": "docker",
+    "name": "Docker CLI",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 1,
+    "website": "https://docs.docker.com/reference/cli/docker/",
+    "packs": [
+      "docker"
+    ]
+  },
+  {
+    "id": "docker-compose",
+    "name": "Docker Compose",
+    "kind": "tool",
+    "runner": "docker compose run",
+    "speedRank": 2,
+    "website": "https://docs.docker.com/reference/cli/docker/compose/",
+    "packs": [
+      "docker"
+    ]
+  },
+  {
+    "id": "docker-buildx",
+    "name": "Docker Buildx",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 3,
+    "website": "https://docs.docker.com/reference/cli/docker/buildx/",
+    "packs": [
+      "docker"
+    ]
+  },
+  {
+    "id": "kubectl",
+    "name": "kubectl",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 1,
+    "website": "https://kubernetes.io/docs/reference/kubectl/",
+    "packs": [
+      "kubernetes"
+    ]
+  },
+  {
+    "id": "helm",
+    "name": "Helm",
+    "kind": "package-manager",
+    "runner": null,
+    "speedRank": 2,
+    "website": "https://helm.sh/docs/helm/",
+    "packs": [
+      "kubernetes"
+    ]
+  },
+  {
+    "id": "kind",
+    "name": "kind",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 3,
+    "website": "https://kind.sigs.k8s.io/docs/user/quick-start/",
+    "packs": [
+      "kubernetes"
+    ]
+  },
+  {
+    "id": "minikube",
+    "name": "minikube",
+    "kind": "tool",
+    "runner": "minikube kubectl --",
+    "speedRank": 4,
+    "website": "https://minikube.sigs.k8s.io/docs/commands/",
+    "packs": [
+      "kubernetes"
+    ]
   }
 ]

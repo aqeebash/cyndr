@@ -1,0 +1,376 @@
+[
+  {
+    "id": "docker-run-detached",
+    "category": "docker-containers",
+    "title": "Run a detached service container",
+    "description": "Starts a background container with a name, port, environment, volume, network and restart policy.",
+    "tags": ["docker", "run", "-d", "--name", "-p", "-e", "-v", "--restart"],
+    "aliases": ["docker run", "start container", "publish port"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker run -d --name <name> -p <host-port>:<container-port> -e <key>=<value> -v <volume>:<path> --network <network> --restart unless-stopped <image>:<tag>",
+        "note": "Use --rm instead of --restart when the container should be removed when it stops."
+      }
+    ]
+  },
+  {
+    "id": "docker-run-interactive",
+    "category": "docker-containers",
+    "title": "Run an interactive container",
+    "description": "Starts a container with a TTY, an init process and an overridden entrypoint.",
+    "tags": ["docker", "run", "-it", "--init", "--entrypoint", "--workdir", "--user"],
+    "aliases": ["interactive shell", "docker run -it"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker run -it --init --entrypoint <command> --workdir <path> --user <user> <image>:<tag>",
+        "note": "-i keeps STDIN open, -t allocates a TTY and --init reaps orphaned processes."
+      }
+    ]
+  },
+  {
+    "id": "docker-run-limits",
+    "category": "docker-containers",
+    "title": "Run with CPU and memory limits",
+    "description": "Caps the CPU, memory and process count available to a container.",
+    "tags": ["docker", "run", "--cpus", "--memory", "--pids-limit"],
+    "aliases": ["resource limits", "container memory"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker run --cpus <n> --memory <size> --pids-limit <n> <image>:<tag>",
+        "note": "--cpus limits CPU time, --memory sets a hard memory cap and --pids-limit caps the process count."
+      }
+    ]
+  },
+  {
+    "id": "docker-run-auto-remove",
+    "category": "docker-containers",
+    "title": "Run a one-off container that removes itself",
+    "description": "Runs a command in a container and deletes the container when it exits.",
+    "tags": ["docker", "run", "--rm"],
+    "aliases": ["one shot container", "docker run rm"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker run --rm <image>:<tag> <command>",
+        "note": "--rm is incompatible with a restart policy."
+      }
+    ]
+  },
+  {
+    "id": "docker-container-list",
+    "category": "docker-containers",
+    "title": "List and filter containers",
+    "description": "Lists stopped containers matching a status filter in a compact table.",
+    "tags": ["docker", "ps", "--all", "--filter", "--format"],
+    "aliases": ["docker ps", "list containers"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker ps --all --filter 'status=exited' --format 'table {{.ID}}\\t{{.Names}}\\t{{.Status}}'",
+        "note": "Without --all only running containers appear; --quiet prints IDs only."
+      }
+    ]
+  },
+  {
+    "id": "docker-container-start",
+    "category": "docker-containers",
+    "title": "Start a container attached",
+    "description": "Starts a stopped container and attaches to its input and output.",
+    "tags": ["docker", "start", "--attach", "--interactive"],
+    "aliases": ["docker start", "restart stopped container"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker start --attach --interactive <container>",
+        "note": "Omit the flags to start the container in the background."
+      }
+    ]
+  },
+  {
+    "id": "docker-container-stop",
+    "category": "docker-containers",
+    "title": "Stop a container gracefully",
+    "description": "Sends a termination signal and waits before killing the container.",
+    "tags": ["docker", "stop", "--signal", "--timeout"],
+    "aliases": ["docker stop", "halt container"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker stop --signal SIGTERM --timeout 10 <container>",
+        "note": "Docker sends SIGKILL after the timeout if the container is still running."
+      }
+    ]
+  },
+  {
+    "id": "docker-container-restart",
+    "category": "docker-containers",
+    "title": "Restart a container",
+    "description": "Stops and starts a container with a custom timeout.",
+    "tags": ["docker", "restart", "--timeout"],
+    "aliases": ["docker restart"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker restart --timeout 5 <container>",
+        "note": "The timeout is the seconds to wait before killing the container."
+      }
+    ]
+  },
+  {
+    "id": "docker-exec",
+    "category": "docker-containers",
+    "title": "Run a command in a running container",
+    "description": "Executes a command inside a container with a TTY and an alternate user and directory.",
+    "tags": ["docker", "exec", "-it", "--user", "--workdir", "--env"],
+    "aliases": ["docker exec", "exec into container"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker exec -it --user <user> --workdir <path> --env <key>=<value> <container> <command>",
+        "note": "The command must be executable; use sh -c for shell syntax."
+      }
+    ]
+  },
+  {
+    "id": "docker-logs-follow",
+    "category": "docker-containers",
+    "title": "Follow container logs",
+    "description": "Streams recent log lines with timestamps from a container.",
+    "tags": ["docker", "logs", "--follow", "--tail", "--timestamps", "--since"],
+    "aliases": ["tail logs", "docker logs -f"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker logs --follow --tail 100 --timestamps --since 10m <container>",
+        "note": "Also supports --until and --details."
+      }
+    ]
+  },
+  {
+    "id": "docker-cp-to-container",
+    "category": "docker-containers",
+    "title": "Copy a file into a container",
+    "description": "Copies a local file or directory into a container filesystem.",
+    "tags": ["docker", "cp", "copy"],
+    "aliases": ["docker cp", "copy into container"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker cp <path> <container>:<path>",
+        "note": "Use --archive to preserve UID/GID and --follow-link to copy symlink targets."
+      }
+    ]
+  },
+  {
+    "id": "docker-cp-from-container",
+    "category": "docker-containers",
+    "title": "Copy a file out of a container",
+    "description": "Copies a file or directory from a container to the host.",
+    "tags": ["docker", "cp", "copy"],
+    "aliases": ["copy from container"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker cp <container>:<path> <path>",
+        "note": "Use --quiet to suppress progress output."
+      }
+    ]
+  },
+  {
+    "id": "docker-container-inspect",
+    "category": "docker-containers",
+    "title": "Inspect a container",
+    "description": "Prints container details as JSON including filesystem size.",
+    "tags": ["docker", "inspect", "--format", "--size"],
+    "aliases": ["container details", "docker inspect"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker container inspect --format json --size <container>",
+        "note": "--size reports total rootfs and writable layer sizes."
+      }
+    ]
+  },
+  {
+    "id": "docker-container-stats",
+    "category": "docker-containers",
+    "title": "Show a one-off resource snapshot",
+    "description": "Prints CPU and memory usage once instead of streaming continuously.",
+    "tags": ["docker", "stats", "--no-stream", "--format"],
+    "aliases": ["container stats", "docker stats"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker stats --no-stream --format 'table {{.Name}}\\t{{.CPUPerc}}\\t{{.MemUsage}}' <container>",
+        "note": "Omit --no-stream to keep refreshing until interrupted."
+      }
+    ]
+  },
+  {
+    "id": "docker-container-top",
+    "category": "docker-containers",
+    "title": "Show processes in a container",
+    "description": "Lists the running processes inside a container.",
+    "tags": ["docker", "top", "processes"],
+    "aliases": ["docker top", "container ps"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker top <container>",
+        "note": "The output uses the host's ps format."
+      }
+    ]
+  },
+  {
+    "id": "docker-container-port",
+    "category": "docker-containers",
+    "title": "Show published port mappings",
+    "description": "Prints the host mapping for a container's private port.",
+    "tags": ["docker", "port", "networking"],
+    "aliases": ["docker port", "mapped ports"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker port <container> <private-port>/tcp",
+        "note": "Omit the port to show all published mappings."
+      }
+    ]
+  },
+  {
+    "id": "docker-container-pause",
+    "category": "docker-containers",
+    "title": "Pause a container",
+    "description": "Suspends all processes in a container.",
+    "tags": ["docker", "pause"],
+    "aliases": ["docker pause", "freeze container"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker pause <container>",
+        "note": "Resume it with docker unpause."
+      }
+    ]
+  },
+  {
+    "id": "docker-container-unpause",
+    "category": "docker-containers",
+    "title": "Unpause a container",
+    "description": "Resumes processes in a paused container.",
+    "tags": ["docker", "unpause"],
+    "aliases": ["docker unpause", "resume container"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker unpause <container>",
+        "note": "Only paused containers can be unpaused."
+      }
+    ]
+  },
+  {
+    "id": "docker-container-wait",
+    "category": "docker-containers",
+    "title": "Wait for a container to stop",
+    "description": "Blocks until a container stops and prints its exit code.",
+    "tags": ["docker", "wait", "exit code"],
+    "aliases": ["docker wait"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker wait <container>",
+        "note": "Multiple containers can be passed and their exit codes are printed in order."
+      }
+    ]
+  },
+  {
+    "id": "docker-container-rm",
+    "category": "docker-containers",
+    "title": "Remove a container",
+    "description": "Deletes a stopped container and optionally its anonymous volumes.",
+    "tags": ["docker", "rm", "--force", "--volumes"],
+    "aliases": ["docker rm", "delete container"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker rm --force --volumes <container>",
+        "note": "--force stops and removes a running container; --volumes removes attached anonymous volumes."
+      }
+    ]
+  },
+  {
+    "id": "docker-container-prune",
+    "category": "docker-containers",
+    "title": "Prune stopped containers",
+    "description": "Removes all stopped containers with a filter and no confirmation prompt.",
+    "tags": ["docker", "prune", "cleanup", "--filter"],
+    "aliases": ["clean containers", "docker container prune"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker container prune --force --filter 'until=24h'",
+        "note": "Prune filters also support label."
+      }
+    ]
+  },
+  {
+    "id": "docker-container-update",
+    "category": "docker-containers",
+    "title": "Update container resource limits",
+    "description": "Changes CPU, memory and restart policy of a running container.",
+    "tags": ["docker", "update", "--cpus", "--memory", "--restart"],
+    "aliases": ["docker update", "change container limits"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker container update --cpus <n> --memory <size> --restart on-failure:3 <container>",
+        "note": "Not supported for Windows containers or containers started with --rm."
+      }
+    ]
+  }
+]

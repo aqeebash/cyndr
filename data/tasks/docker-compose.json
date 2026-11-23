@@ -1,0 +1,274 @@
+[
+  {
+    "id": "docker-compose-up",
+    "category": "docker-compose",
+    "title": "Start services with Compose",
+    "description": "Brings up services in detached mode with a file, project name and profile.",
+    "tags": ["docker", "compose", "up", "-d", "--build", "--force-recreate", "--profile"],
+    "aliases": ["docker compose up", "start stack", "compose profile"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-compose",
+        "command": "docker compose -f <path> -p <name> --profile <profile> up -d --build --force-recreate --no-deps <service>",
+        "note": "-f, -p and --profile are global Compose flags and must come before up."
+      }
+    ]
+  },
+  {
+    "id": "docker-compose-down",
+    "category": "docker-compose",
+    "title": "Stop and remove a Compose project",
+    "description": "Removes containers, networks and optionally volumes from a Compose project.",
+    "tags": ["docker", "compose", "down", "--volumes", "--remove-orphans"],
+    "aliases": ["docker compose down", "tear down stack"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-compose",
+        "command": "docker compose -f <path> -p <name> down --volumes --remove-orphans",
+        "note": "--volumes removes declared and anonymous volumes; external resources are never removed."
+      }
+    ]
+  },
+  {
+    "id": "docker-compose-ps",
+    "category": "docker-compose",
+    "title": "List Compose service containers",
+    "description": "Shows containers for a project with status filtering and JSON output.",
+    "tags": ["docker", "compose", "ps", "--all", "--status", "--format"],
+    "aliases": ["compose ps", "list services"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-compose",
+        "command": "docker compose -f <path> ps --all --format json --status running <service>",
+        "note": "ps also supports --services, --quiet and --filter status=<status>."
+      }
+    ]
+  },
+  {
+    "id": "docker-compose-images",
+    "category": "docker-compose",
+    "title": "List images used by services",
+    "description": "Prints the images used by the services in a Compose project.",
+    "tags": ["docker", "compose", "images", "--format"],
+    "aliases": ["compose images"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-compose",
+        "command": "docker compose -f <path> images --format json <service>",
+        "note": "Omit the service to list images for every service in the project."
+      }
+    ]
+  },
+  {
+    "id": "docker-compose-logs",
+    "category": "docker-compose",
+    "title": "Follow Compose service logs",
+    "description": "Streams the last log lines from a service.",
+    "tags": ["docker", "compose", "logs", "--follow", "--tail", "--timestamps"],
+    "aliases": ["compose logs", "tail service logs"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-compose",
+        "command": "docker compose -f <path> logs --follow --tail 100 <service>",
+        "note": "Logs also support --since, --until and --timestamps."
+      }
+    ]
+  },
+  {
+    "id": "docker-compose-top",
+    "category": "docker-compose",
+    "title": "Show processes in Compose services",
+    "description": "Lists the processes running inside a service's containers.",
+    "tags": ["docker", "compose", "top", "processes"],
+    "aliases": ["compose top"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-compose",
+        "command": "docker compose -f <path> top <service>",
+        "note": "Omit the service to show processes for all services."
+      }
+    ]
+  },
+  {
+    "id": "docker-compose-exec",
+    "category": "docker-compose",
+    "title": "Exec into a Compose service",
+    "description": "Runs a command in a service container without allocating a TTY.",
+    "tags": ["docker", "compose", "exec", "-T", "--user", "--workdir"],
+    "aliases": ["compose exec", "exec service"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-compose",
+        "command": "docker compose -f <path> exec -T --user <user> --workdir <path> <service> <command>",
+        "note": "exec allocates a TTY by default; -T disables it."
+      }
+    ]
+  },
+  {
+    "id": "docker-compose-run",
+    "category": "docker-compose",
+    "title": "Run a one-off Compose command",
+    "description": "Starts a new container for a service and removes it when finished.",
+    "tags": ["docker", "compose", "run", "--rm", "--no-deps"],
+    "aliases": ["compose run", "one-off service"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-compose",
+        "command": "docker compose -f <path> run --rm --no-deps <service> <command>",
+        "note": "--no-deps skips starting linked services."
+      }
+    ]
+  },
+  {
+    "id": "docker-compose-pull",
+    "category": "docker-compose",
+    "title": "Pull Compose service images",
+    "description": "Downloads service images using a chosen pull policy.",
+    "tags": ["docker", "compose", "pull", "--policy", "--include-deps"],
+    "aliases": ["compose pull", "pull service images"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-compose",
+        "command": "docker compose -f <path> pull --include-deps --policy always <service>",
+        "note": "--policy accepts missing or always; --include-deps also pulls dependency images."
+      }
+    ]
+  },
+  {
+    "id": "docker-compose-build",
+    "category": "docker-compose",
+    "title": "Build Compose service images",
+    "description": "Builds service images from their Dockerfile definitions.",
+    "tags": ["docker", "compose", "build", "--no-cache", "--build-arg"],
+    "aliases": ["compose build", "build services"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-compose",
+        "command": "docker compose -f <path> build --no-cache --build-arg <key>=<value> <service>",
+        "note": "build also supports --push, --pull and --quiet."
+      }
+    ]
+  },
+  {
+    "id": "docker-compose-config",
+    "category": "docker-compose",
+    "title": "Validate a Compose file",
+    "description": "Parses the Compose file and reports errors without starting services.",
+    "tags": ["docker", "compose", "config", "--quiet", "--format"],
+    "aliases": ["compose config", "validate compose"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-compose",
+        "command": "docker compose -f <path> config --quiet",
+        "note": "Use --format json, --services or --images to print the resolved configuration."
+      }
+    ]
+  },
+  {
+    "id": "docker-compose-restart",
+    "category": "docker-compose",
+    "title": "Restart Compose services",
+    "description": "Restarts service containers with a custom timeout.",
+    "tags": ["docker", "compose", "restart", "--no-deps", "--timeout"],
+    "aliases": ["compose restart"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-compose",
+        "command": "docker compose -f <path> restart --no-deps --timeout 10 <service>",
+        "note": "Restart does not pick up configuration changes; recreate with up instead."
+      }
+    ]
+  },
+  {
+    "id": "docker-compose-stop",
+    "category": "docker-compose",
+    "title": "Stop Compose services",
+    "description": "Stops service containers without removing them.",
+    "tags": ["docker", "compose", "stop", "--timeout"],
+    "aliases": ["compose stop"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-compose",
+        "command": "docker compose -f <path> stop --timeout 10 <service>",
+        "note": "Start them again with docker compose start."
+      }
+    ]
+  },
+  {
+    "id": "docker-compose-start-wait",
+    "category": "docker-compose",
+    "title": "Start stopped services and wait",
+    "description": "Starts existing service containers and waits until they are running.",
+    "tags": ["docker", "compose", "start", "--wait"],
+    "aliases": ["compose start"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-compose",
+        "command": "docker compose -f <path> start --wait <service>",
+        "note": "--wait implies detached mode."
+      }
+    ]
+  },
+  {
+    "id": "docker-compose-wait",
+    "category": "docker-compose",
+    "title": "Block until services stop",
+    "description": "Waits for the first service container to stop and prints its exit code.",
+    "tags": ["docker", "compose", "wait"],
+    "aliases": ["compose wait"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-compose",
+        "command": "docker compose -f <path> wait <service>",
+        "note": "Use this in scripts to react when a service exits."
+      }
+    ]
+  },
+  {
+    "id": "docker-compose-version",
+    "category": "docker-compose",
+    "title": "Show the Compose version",
+    "description": "Prints the installed Docker Compose version in short form.",
+    "tags": ["docker", "compose", "version", "--short"],
+    "aliases": ["compose version"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-compose",
+        "command": "docker compose version --short",
+        "note": "--format pretty|json is also documented."
+      }
+    ]
+  }
+]

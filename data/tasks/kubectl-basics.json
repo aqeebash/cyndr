@@ -1,0 +1,172 @@
+[
+  {
+    "id": "kube-get-pods",
+    "category": "kubectl-basics",
+    "title": "List pods across namespaces",
+    "description": "Shows pods in every namespace with node and IP columns.",
+    "tags": ["kubectl", "k8s", "get", "pods", "-A", "-o", "wide"],
+    "aliases": ["get pods", "list pods", "kubectl get po"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl get pods -A -o wide",
+        "note": "-n <namespace> scopes the list; -o yaml|json|name changes the output format."
+      }
+    ]
+  },
+  {
+    "id": "kube-get-filtered",
+    "category": "kubectl-basics",
+    "title": "Filter and watch resources",
+    "description": "Lists running pods with a label selector and watch mode.",
+    "tags": ["kubectl", "get", "--field-selector", "-l", "-w", "--show-labels", "--sort-by"],
+    "aliases": ["label selector", "watch pods"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl get pods -l app=<name> --field-selector=status.phase=Running --show-labels --sort-by=.metadata.name -w",
+        "note": "--show-labels adds a LABELS column and -w streams updates."
+      }
+    ]
+  },
+  {
+    "id": "kube-get-all",
+    "category": "kubectl-basics",
+    "title": "List common resources in a namespace",
+    "description": "Shows the main workload and service resources in one namespace.",
+    "tags": ["kubectl", "get", "all", "namespace"],
+    "aliases": ["kubectl get all", "list resources"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl get all -n <namespace>",
+        "note": "all is a resource alias; custom resources are not included."
+      }
+    ]
+  },
+  {
+    "id": "kube-get-yaml",
+    "category": "kubectl-basics",
+    "title": "Dump a resource as YAML",
+    "description": "Prints the live definition of a pod for inspection or backup.",
+    "tags": ["kubectl", "get", "-o", "yaml", "json"],
+    "aliases": ["kubectl get pod yaml", "export resource"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl get pod <pod> -o yaml",
+        "note": "Works with any resource type, for example deployment/<deployment> or service/<service>."
+      }
+    ]
+  },
+  {
+    "id": "kube-describe",
+    "category": "kubectl-basics",
+    "title": "Describe a resource",
+    "description": "Shows detailed status and related events for a resource.",
+    "tags": ["kubectl", "describe", "events", "pod"],
+    "aliases": ["kubectl describe", "resource details"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl describe pod <pod>",
+        "note": "Also accepts -f <file> or a label selector instead of a resource name."
+      }
+    ]
+  },
+  {
+    "id": "kube-explain",
+    "category": "kubectl-basics",
+    "title": "Explain an API field",
+    "description": "Prints documentation for a field in the Kubernetes API.",
+    "tags": ["kubectl", "explain", "api", "--recursive"],
+    "aliases": ["kubectl explain", "field docs"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl explain pods.spec.containers --recursive",
+        "note": "Use --api-version=<group/version> to pin a specific API version."
+      }
+    ]
+  },
+  {
+    "id": "kube-api-resources",
+    "category": "kubectl-basics",
+    "title": "List available API resources",
+    "description": "Shows resource kinds, short names and API groups.",
+    "tags": ["kubectl", "api-resources", "-o", "wide"],
+    "aliases": ["list api resources"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl api-resources -o wide",
+        "note": "Use --namespaced=false or --api-group=<group> to narrow the list."
+      }
+    ]
+  },
+  {
+    "id": "kube-api-versions",
+    "category": "kubectl-basics",
+    "title": "List available API versions",
+    "description": "Prints the API versions served by the cluster.",
+    "tags": ["kubectl", "api-versions"],
+    "aliases": ["list api versions"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl api-versions",
+        "note": "Useful when writing manifests with the correct apiVersion."
+      }
+    ]
+  },
+  {
+    "id": "kube-cluster-info",
+    "category": "kubectl-basics",
+    "title": "Check cluster connectivity",
+    "description": "Verifies that kubectl can reach the cluster control plane.",
+    "tags": ["kubectl", "cluster-info", "version"],
+    "aliases": ["check cluster", "kubectl version"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl cluster-info",
+        "note": "cluster-info dump prints full diagnostics; kubectl version shows client and server versions."
+      }
+    ]
+  },
+  {
+    "id": "kube-config-contexts",
+    "category": "kubectl-basics",
+    "title": "List kubeconfig contexts",
+    "description": "Shows configured clusters, users and the active context.",
+    "tags": ["kubectl", "config", "get-contexts", "context"],
+    "aliases": ["list contexts", "kubectl contexts"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl config get-contexts",
+        "note": "Switch with kubectl config use-context <name>; show the current one with current-context."
+      }
+    ]
+  }
+]

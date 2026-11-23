@@ -12,7 +12,7 @@ export default defineConfig({
       // Tauri bundles all assets locally; SW registration is handled in main.tsx
       // and skipped entirely when running inside the desktop webview.
       injectRegister: null,
-      includeAssets: ['icons/icon.svg'],
+      includeAssets: ['icons/icon-192.png'],
       manifest: {
         name: 'Cyndr',
         short_name: 'Cyndr',

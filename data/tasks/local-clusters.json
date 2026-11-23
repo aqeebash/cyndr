@@ -1,0 +1,291 @@
+[
+  {
+    "id": "kind-create-cluster",
+    "category": "local-clusters",
+    "title": "Create a kind cluster",
+    "description": "Starts a local Kubernetes cluster using Docker containers as nodes.",
+    "tags": ["kind", "create", "cluster", "--name", "--config", "--wait"],
+    "aliases": ["kind create", "local cluster"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kind",
+        "command": "kind create cluster --name <name> --config <file> --wait 5m",
+        "note": "--wait takes a duration such as 30s or 5m; --image selects the node image."
+      }
+    ]
+  },
+  {
+    "id": "kind-delete-cluster",
+    "category": "local-clusters",
+    "title": "Delete a kind cluster",
+    "description": "Removes a local cluster and its node containers.",
+    "tags": ["kind", "delete", "cluster", "--name"],
+    "aliases": ["kind delete", "remove cluster"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kind",
+        "command": "kind delete cluster --name <name>",
+        "note": "Deleting a cluster that does not exist is a no-op."
+      }
+    ]
+  },
+  {
+    "id": "kind-get-clusters",
+    "category": "local-clusters",
+    "title": "List kind clusters",
+    "description": "Shows the names of local kind clusters.",
+    "tags": ["kind", "get", "clusters"],
+    "aliases": ["kind get clusters"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kind",
+        "command": "kind get clusters",
+        "note": "Use kubectl config use-context kind-<name> to switch contexts."
+      }
+    ]
+  },
+  {
+    "id": "kind-get-nodes",
+    "category": "local-clusters",
+    "title": "List kind nodes",
+    "description": "Shows the node containers belonging to a kind cluster.",
+    "tags": ["kind", "get", "nodes", "--name"],
+    "aliases": ["kind get nodes"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kind",
+        "command": "kind get nodes --name <name>",
+        "note": "--name selects a non-default cluster context."
+      }
+    ]
+  },
+  {
+    "id": "kind-load-image",
+    "category": "local-clusters",
+    "title": "Load an image into kind",
+    "description": "Makes a locally built image available to a kind cluster.",
+    "tags": ["kind", "load", "docker-image", "--name"],
+    "aliases": ["kind load", "load image into kind"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kind",
+        "command": "kind load docker-image <image> --name <name>",
+        "note": "Avoid :latest tags or set imagePullPolicy: IfNotPresent in the manifest."
+      }
+    ]
+  },
+  {
+    "id": "kind-export-logs",
+    "category": "local-clusters",
+    "title": "Export kind cluster logs",
+    "description": "Copies node and cluster logs to a local directory.",
+    "tags": ["kind", "export", "logs", "--name"],
+    "aliases": ["kind export logs"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kind",
+        "command": "kind export logs <path> --name <name>",
+        "note": "The path is optional; without it logs go to a temporary directory."
+      }
+    ]
+  },
+  {
+    "id": "minikube-start",
+    "category": "local-clusters",
+    "title": "Start minikube",
+    "description": "Starts a local cluster with a driver, Kubernetes version and resource limits.",
+    "tags": ["minikube", "start", "--driver", "--kubernetes-version", "--cpus", "--memory"],
+    "aliases": ["minikube start", "local minikube"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "minikube",
+        "command": "minikube start --driver=<driver> --kubernetes-version=<version> --cpus=2 --memory=4096m",
+        "note": "--addons=<list> enables addons at startup."
+      }
+    ]
+  },
+  {
+    "id": "minikube-stop",
+    "category": "local-clusters",
+    "title": "Stop minikube",
+    "description": "Stops the local cluster without deleting it.",
+    "tags": ["minikube", "stop"],
+    "aliases": ["minikube stop"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "minikube",
+        "command": "minikube stop",
+        "note": "Start it again with minikube start."
+      }
+    ]
+  },
+  {
+    "id": "minikube-delete",
+    "category": "local-clusters",
+    "title": "Delete minikube",
+    "description": "Removes the local cluster VM and its files.",
+    "tags": ["minikube", "delete", "cleanup"],
+    "aliases": ["minikube delete"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "minikube",
+        "command": "minikube delete",
+        "note": "This removes all cluster state and images."
+      }
+    ]
+  },
+  {
+    "id": "minikube-status",
+    "category": "local-clusters",
+    "title": "Check minikube status",
+    "description": "Reports VM, cluster and Kubernetes component status.",
+    "tags": ["minikube", "status"],
+    "aliases": ["minikube status"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "minikube",
+        "command": "minikube status",
+        "note": "Use this first when a local cluster stops responding."
+      }
+    ]
+  },
+  {
+    "id": "minikube-dashboard",
+    "category": "local-clusters",
+    "title": "Open the minikube dashboard",
+    "description": "Launches the Kubernetes dashboard for the local cluster.",
+    "tags": ["minikube", "dashboard", "--url"],
+    "aliases": ["minikube dashboard"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "minikube",
+        "command": "minikube dashboard --url",
+        "note": "--url prints the URL instead of opening a browser."
+      }
+    ]
+  },
+  {
+    "id": "minikube-image-load",
+    "category": "local-clusters",
+    "title": "Load an image into minikube",
+    "description": "Makes a host image available inside the minikube cluster.",
+    "tags": ["minikube", "image", "load"],
+    "aliases": ["load image into minikube"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "minikube",
+        "command": "minikube image load <image>",
+        "note": "Accepts an image name, an archive or - for standard input."
+      }
+    ]
+  },
+  {
+    "id": "minikube-service",
+    "category": "local-clusters",
+    "title": "Get a minikube service URL",
+    "description": "Prints the URL of a service exposed by minikube.",
+    "tags": ["minikube", "service", "--url"],
+    "aliases": ["minikube service"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "minikube",
+        "command": "minikube service <service> --url",
+        "note": "Use minikube service list to see all exposed services."
+      }
+    ]
+  },
+  {
+    "id": "minikube-kubectl",
+    "category": "local-clusters",
+    "title": "Run version-matched kubectl",
+    "description": "Runs the kubectl version bundled with minikube.",
+    "tags": ["minikube", "kubectl", "--", "get", "pods"],
+    "aliases": ["minikube kubectl --"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "minikube",
+        "command": "minikube kubectl -- get pods -A",
+        "note": "The -- separator before kubectl arguments is required."
+      }
+    ]
+  },
+  {
+    "id": "minikube-addons-list",
+    "category": "local-clusters",
+    "title": "List minikube addons",
+    "description": "Shows which addons are enabled in the local cluster.",
+    "tags": ["minikube", "addons", "list", "enable"],
+    "aliases": ["minikube addons"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "minikube",
+        "command": "minikube addons list",
+        "note": "Enable one with minikube addons enable <addon>."
+      }
+    ]
+  },
+  {
+    "id": "minikube-ssh",
+    "category": "local-clusters",
+    "title": "SSH into the minikube node",
+    "description": "Opens a shell on the local cluster node.",
+    "tags": ["minikube", "ssh", "node"],
+    "aliases": ["minikube ssh"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "minikube",
+        "command": "minikube ssh",
+        "note": "minikube ip prints the node IP address."
+      }
+    ]
+  },
+  {
+    "id": "minikube-logs",
+    "category": "local-clusters",
+    "title": "Follow minikube logs",
+    "description": "Streams logs from the local cluster.",
+    "tags": ["minikube", "logs", "-f"],
+    "aliases": ["minikube logs"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "minikube",
+        "command": "minikube logs -f",
+        "note": "-f follows new log output until interrupted."
+      }
+    ]
+  }
+]

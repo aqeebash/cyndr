@@ -1,0 +1,172 @@
+[
+  {
+    "id": "kube-create-namespace",
+    "category": "kubectl-config",
+    "title": "Create a namespace",
+    "description": "Creates a namespace to isolate cluster resources.",
+    "tags": ["kubectl", "create", "namespace"],
+    "aliases": ["new namespace", "kubectl create namespace"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl create namespace <namespace>",
+        "note": "--dry-run=client -o yaml prints the object instead of creating it."
+      }
+    ]
+  },
+  {
+    "id": "kube-set-namespace",
+    "category": "kubectl-config",
+    "title": "Set the default namespace",
+    "description": "Changes the default namespace for the current kubeconfig context.",
+    "tags": ["kubectl", "config", "set-context", "--current", "--namespace"],
+    "aliases": ["switch namespace", "default namespace"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl config set-context --current --namespace=<namespace>",
+        "note": "The change is stored in the kubeconfig for that context."
+      }
+    ]
+  },
+  {
+    "id": "kube-create-configmap",
+    "category": "kubectl-config",
+    "title": "Create a ConfigMap from literals",
+    "description": "Stores non-secret configuration values as key-value pairs.",
+    "tags": ["kubectl", "configmap", "--from-literal", "--from-file"],
+    "aliases": ["kubectl create configmap", "config map"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl create configmap <name> --from-literal=<key>=<value>",
+        "note": "Use --from-file=[key=]<path> to load values from files or directories."
+      }
+    ]
+  },
+  {
+    "id": "kube-create-secret",
+    "category": "kubectl-config",
+    "title": "Create a Secret from literals",
+    "description": "Stores sensitive key-value data in a generic Secret.",
+    "tags": ["kubectl", "secret", "--from-literal", "generic"],
+    "aliases": ["kubectl create secret", "generic secret"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl create secret generic <name> --from-literal=<key>=<value>",
+        "note": "--from-file=[key=]<source> reads secret values from files."
+      }
+    ]
+  },
+  {
+    "id": "kube-read-secret",
+    "category": "kubectl-config",
+    "title": "Read a Secret value",
+    "description": "Prints and decodes one value from a Secret.",
+    "tags": ["kubectl", "secret", "jsonpath", "base64"],
+    "aliases": ["decode secret", "get secret value"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl get secret <name> -o jsonpath='{.data.<key>}' | base64 --decode",
+        "note": "Secret data is base64-encoded, not encrypted; protect access with RBAC."
+      }
+    ]
+  },
+  {
+    "id": "kube-create-serviceaccount",
+    "category": "kubectl-config",
+    "title": "Create a service account",
+    "description": "Creates an identity for pods or automation to call the API.",
+    "tags": ["kubectl", "serviceaccount", "identity"],
+    "aliases": ["create sa", "service account"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl create serviceaccount <name>",
+        "note": "Bind permissions with a rolebinding or clusterrolebinding."
+      }
+    ]
+  },
+  {
+    "id": "kube-create-role",
+    "category": "kubectl-config",
+    "title": "Create a namespaced role",
+    "description": "Grants verbs on resources within one namespace.",
+    "tags": ["kubectl", "role", "rbac", "--verb", "--resource"],
+    "aliases": ["create role", "rbac role"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl create role <name> --verb=get,list,watch --resource=pods",
+        "note": "Bind it with kubectl create rolebinding."
+      }
+    ]
+  },
+  {
+    "id": "kube-create-rolebinding",
+    "category": "kubectl-config",
+    "title": "Bind a role to a service account",
+    "description": "Grants a namespaced role to a service account in that namespace.",
+    "tags": ["kubectl", "rolebinding", "--role", "--serviceaccount", "rbac"],
+    "aliases": ["create rolebinding", "bind role"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl create rolebinding <name> --role=<name> --serviceaccount=<namespace>:<name>",
+        "note": "The binding may reference a --clusterrole instead of a namespaced role."
+      }
+    ]
+  },
+  {
+    "id": "kube-create-clusterrole",
+    "category": "kubectl-config",
+    "title": "Create a cluster role",
+    "description": "Grants verbs on cluster-scoped or cross-namespace resources.",
+    "tags": ["kubectl", "clusterrole", "rbac", "--verb", "--resource"],
+    "aliases": ["create clusterrole", "cluster role"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl create clusterrole <name> --verb=get,list --resource=pods",
+        "note": "Bind it with kubectl create clusterrolebinding."
+      }
+    ]
+  },
+  {
+    "id": "kube-create-clusterrolebinding",
+    "category": "kubectl-config",
+    "title": "Bind a cluster role to a user",
+    "description": "Grants a cluster role to a user, group or service account.",
+    "tags": ["kubectl", "clusterrolebinding", "--clusterrole", "--user", "rbac"],
+    "aliases": ["create clusterrolebinding", "bind cluster role"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl create clusterrolebinding <name> --clusterrole=<name> --user=<user>",
+        "note": "Also supports --group and --serviceaccount=<namespace>:<name>."
+      }
+    ]
+  }
+]

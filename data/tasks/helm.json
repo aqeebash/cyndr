@@ -1,0 +1,444 @@
+[
+  {
+    "id": "helm-repo-add",
+    "category": "helm",
+    "title": "Add a chart repository",
+    "description": "Registers a chart repository under a local name.",
+    "tags": ["helm", "repo", "add", "chart"],
+    "aliases": ["helm repo add", "add helm repo"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm repo add <name> <url>",
+        "note": "Run helm repo update after adding to refresh the local index."
+      }
+    ]
+  },
+  {
+    "id": "helm-repo-update",
+    "category": "helm",
+    "title": "Update chart repositories",
+    "description": "Refreshes the locally cached chart indexes.",
+    "tags": ["helm", "repo", "update"],
+    "aliases": ["helm repo update"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm repo update",
+        "note": "Search results use these cached indexes until they are updated."
+      }
+    ]
+  },
+  {
+    "id": "helm-repo-list",
+    "category": "helm",
+    "title": "List chart repositories",
+    "description": "Shows the configured chart repository names and URLs.",
+    "tags": ["helm", "repo", "list"],
+    "aliases": ["helm repo list"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm repo list",
+        "note": "Remove one with helm repo remove <name>."
+      }
+    ]
+  },
+  {
+    "id": "helm-repo-remove",
+    "category": "helm",
+    "title": "Remove a chart repository",
+    "description": "Deletes a chart repository from the local configuration.",
+    "tags": ["helm", "repo", "remove"],
+    "aliases": ["helm repo remove"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm repo remove <name>",
+        "note": "Already-installed releases are unaffected."
+      }
+    ]
+  },
+  {
+    "id": "helm-search-repo",
+    "category": "helm",
+    "title": "Search cached charts",
+    "description": "Finds charts by keyword in the local repository indexes.",
+    "tags": ["helm", "search", "repo", "chart"],
+    "aliases": ["helm search", "find chart"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm search repo <keyword>",
+        "note": "Run helm repo update first to search freshly indexed charts."
+      }
+    ]
+  },
+  {
+    "id": "helm-install",
+    "category": "helm",
+    "title": "Install a chart",
+    "description": "Installs a chart as a release with values, namespace and wait options.",
+    "tags": ["helm", "install", "--set", "-f", "--version", "--create-namespace", "--wait"],
+    "aliases": ["helm install", "deploy chart"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm install <release> <chart> --namespace <namespace> --create-namespace --version <version> --set <key>=<value> -f values.yaml --wait --timeout 5m",
+        "note": "--set and -f can repeat, with the rightmost value winning; --dry-run --debug previews manifests."
+      }
+    ]
+  },
+  {
+    "id": "helm-install-rollback",
+    "category": "helm",
+    "title": "Roll back a failed install",
+    "description": "Installs a chart and rolls back automatically on failure.",
+    "tags": ["helm", "install", "--rollback-on-failure", "--wait"],
+    "aliases": ["atomic install", "helm rollback on failure"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm install <release> <chart> --wait --rollback-on-failure",
+        "note": "Current Helm docs expose --rollback-on-failure for this behavior."
+      }
+    ]
+  },
+  {
+    "id": "helm-upgrade",
+    "category": "helm",
+    "title": "Upgrade a release",
+    "description": "Upgrades a release or creates it if it does not exist.",
+    "tags": ["helm", "upgrade", "--install", "--reuse-values", "--set"],
+    "aliases": ["helm upgrade", "update release"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm upgrade <release> <chart> --install --reuse-values --set <key>=<value>",
+        "note": "--install creates a missing release; --reset-values discards previously set values."
+      }
+    ]
+  },
+  {
+    "id": "helm-uninstall",
+    "category": "helm",
+    "title": "Uninstall a release but keep history",
+    "description": "Removes a release's resources while retaining its revision history.",
+    "tags": ["helm", "uninstall", "--keep-history", "--wait"],
+    "aliases": ["helm uninstall", "delete release"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm uninstall <release> --keep-history",
+        "note": "--cascade=foreground --wait waits for resources with finalizers."
+      }
+    ]
+  },
+  {
+    "id": "helm-list",
+    "category": "helm",
+    "title": "List Helm releases",
+    "description": "Shows releases across all namespaces.",
+    "tags": ["helm", "list", "-A", "releases"],
+    "aliases": ["helm ls", "list releases"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm list -A",
+        "note": "Use -n <namespace> to list releases in one namespace."
+      }
+    ]
+  },
+  {
+    "id": "helm-status",
+    "category": "helm",
+    "title": "Show release status",
+    "description": "Prints the current state and last deployed manifest of a release.",
+    "tags": ["helm", "status", "release"],
+    "aliases": ["helm status"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm status <release>",
+        "note": "Use helm get manifest <release> to inspect the rendered manifests."
+      }
+    ]
+  },
+  {
+    "id": "helm-history",
+    "category": "helm",
+    "title": "Show release history",
+    "description": "Lists the revisions of a release.",
+    "tags": ["helm", "history", "revisions"],
+    "aliases": ["helm history"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm history <release>",
+        "note": "Use a revision number from this list with helm rollback."
+      }
+    ]
+  },
+  {
+    "id": "helm-rollback",
+    "category": "helm",
+    "title": "Roll back a release",
+    "description": "Restores a release to an earlier revision.",
+    "tags": ["helm", "rollback", "revision"],
+    "aliases": ["helm rollback"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm rollback <release> <revision>",
+        "note": "Omit the revision to roll back one step."
+      }
+    ]
+  },
+  {
+    "id": "helm-template",
+    "category": "helm",
+    "title": "Render a chart locally",
+    "description": "Renders chart templates without installing anything in the cluster.",
+    "tags": ["helm", "template", "--set", "-f", "render"],
+    "aliases": ["helm template", "render chart"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm template <release> <chart> -f values.yaml --set <key>=<value>",
+        "note": "No cluster connection is required by default."
+      }
+    ]
+  },
+  {
+    "id": "helm-lint",
+    "category": "helm",
+    "title": "Lint a chart",
+    "description": "Checks a chart for formatting and template errors.",
+    "tags": ["helm", "lint", "--strict", "validate"],
+    "aliases": ["helm lint", "check chart"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm lint <path> --strict",
+        "note": "--set, -f and --with-subcharts are also supported."
+      }
+    ]
+  },
+  {
+    "id": "helm-show-values",
+    "category": "helm",
+    "title": "Show default chart values",
+    "description": "Prints the values.yaml shipped with a chart.",
+    "tags": ["helm", "show", "values", "chart"],
+    "aliases": ["helm show values"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm show values <chart>",
+        "note": "Also available: helm show chart and helm show readme."
+      }
+    ]
+  },
+  {
+    "id": "helm-show-chart",
+    "category": "helm",
+    "title": "Show chart metadata",
+    "description": "Prints the Chart.yaml metadata for a chart.",
+    "tags": ["helm", "show", "chart", "metadata"],
+    "aliases": ["helm show chart"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm show chart <chart>",
+        "note": "Use helm show readme <chart> for the chart's README."
+      }
+    ]
+  },
+  {
+    "id": "helm-get-values",
+    "category": "helm",
+    "title": "Show values used by a release",
+    "description": "Prints the values currently applied to a release.",
+    "tags": ["helm", "get", "values", "-a"],
+    "aliases": ["helm get values"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm get values <release> -a",
+        "note": "-a includes values supplied by the chart defaults."
+      }
+    ]
+  },
+  {
+    "id": "helm-get-manifest",
+    "category": "helm",
+    "title": "Show a release manifest",
+    "description": "Prints the Kubernetes manifests rendered for a release.",
+    "tags": ["helm", "get", "manifest", "release"],
+    "aliases": ["helm get manifest"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm get manifest <release>",
+        "note": "Use helm get notes <release> to show the release notes."
+      }
+    ]
+  },
+  {
+    "id": "helm-get-notes",
+    "category": "helm",
+    "title": "Show release notes",
+    "description": "Prints the notes template rendered for a release.",
+    "tags": ["helm", "get", "notes"],
+    "aliases": ["helm get notes"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm get notes <release>",
+        "note": "Often contains next steps and how to access the app."
+      }
+    ]
+  },
+  {
+    "id": "helm-create",
+    "category": "helm",
+    "title": "Scaffold a new chart",
+    "description": "Creates the standard directory structure for a chart.",
+    "tags": ["helm", "create", "scaffold", "chart"],
+    "aliases": ["helm create"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm create <name>",
+        "note": "The generated chart includes a values.yaml and a sample template."
+      }
+    ]
+  },
+  {
+    "id": "helm-dependency-update",
+    "category": "helm",
+    "title": "Update chart dependencies",
+    "description": "Downloads dependencies listed in Chart.yaml into charts/.",
+    "tags": ["helm", "dependency", "update", "charts"],
+    "aliases": ["helm dependency update", "helm dep update"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm dependency update <chart>",
+        "note": "helm dependency build uses an existing Chart.lock instead."
+      }
+    ]
+  },
+  {
+    "id": "helm-dependency-build",
+    "category": "helm",
+    "title": "Build chart dependencies from the lockfile",
+    "description": "Rebuilds charts/ from Chart.lock without refreshing the index.",
+    "tags": ["helm", "dependency", "build", "lockfile"],
+    "aliases": ["helm dependency build"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm dependency build <chart>",
+        "note": "Use helm dependency update when Chart.yaml changed."
+      }
+    ]
+  },
+  {
+    "id": "helm-package",
+    "category": "helm",
+    "title": "Package a chart",
+    "description": "Creates a versioned chart archive from a chart directory.",
+    "tags": ["helm", "package", "--version", "tgz"],
+    "aliases": ["helm package"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm package <chart> --version <version>",
+        "note": "The output is a .tgz archive that can be pushed to a chart repository."
+      }
+    ]
+  },
+  {
+    "id": "helm-pull",
+    "category": "helm",
+    "title": "Download a chart archive",
+    "description": "Pulls a chart from a repository into the current directory.",
+    "tags": ["helm", "pull", "--untar", "chart"],
+    "aliases": ["helm pull"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm pull <chart> --untar",
+        "note": "Without --untar the chart stays a .tgz archive."
+      }
+    ]
+  },
+  {
+    "id": "helm-push",
+    "category": "helm",
+    "title": "Push a chart to a remote",
+    "description": "Uploads a packaged chart to a chart repository remote.",
+    "tags": ["helm", "push", "registry", "chart"],
+    "aliases": ["helm push"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "helm",
+        "command": "helm push <chart.tgz> <remote>",
+        "note": "Package the chart first with helm package."
+      }
+    ]
+  }
+]

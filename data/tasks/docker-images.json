@@ -1,0 +1,240 @@
+[
+  {
+    "id": "docker-image-build",
+    "category": "docker-images",
+    "title": "Build and tag an image",
+    "description": "Builds an image from a Dockerfile and tags it for local use.",
+    "tags": ["docker", "image", "build", "dockerfile", "-t", "-f"],
+    "aliases": ["docker build", "build image", "dockerfile build"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker build -t <image>:<tag> -f <path> .",
+        "note": "-t tags the image and -f selects the Dockerfile; add --build-arg, --target or --no-cache as needed."
+      }
+    ]
+  },
+  {
+    "id": "docker-image-build-flags",
+    "category": "docker-images",
+    "title": "Build an image with build flags",
+    "description": "Builds with a target stage, build argument, platform and no cache.",
+    "tags": ["docker", "image", "build", "--build-arg", "--target", "--platform", "--no-cache"],
+    "aliases": ["build args", "build stage", "no cache build"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-buildx",
+        "command": "docker buildx build -t <image>:<tag> -f <path> --build-arg <key>=<value> --target <stage> --no-cache --platform <platform> .",
+        "note": "Buildx accepts the same Dockerfile flags and can build for a target platform."
+      }
+    ]
+  },
+  {
+    "id": "docker-image-build-push-multiplatform",
+    "category": "docker-images",
+    "title": "Build and push a multi-platform image",
+    "description": "Pushes an amd64 plus arm64 image with registry cache and a build secret.",
+    "tags": ["docker", "buildx", "multi-platform", "--push", "--cache-from", "--cache-to", "--secret"],
+    "aliases": ["multiarch build", "build and push", "registry cache"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-buildx",
+        "command": "docker buildx build --builder <builder> --platform linux/amd64,linux/arm64 --push -t <registry>/<namespace>/<image>:<tag> --cache-from type=registry,ref=<image>:buildcache --cache-to type=registry,ref=<image>:buildcache,mode=max --secret id=<id>,src=<path> --progress plain .",
+        "note": "Multi-platform output needs a builder such as docker-container; --push sends the result straight to the registry."
+      }
+    ]
+  },
+  {
+    "id": "docker-image-build-load",
+    "category": "docker-images",
+    "title": "Build and load an image locally",
+    "description": "Builds a single-platform image and loads it into the local Docker image store.",
+    "tags": ["docker", "buildx", "--load", "--output"],
+    "aliases": ["build load", "local image build"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-buildx",
+        "command": "docker buildx build --load -t <image>:<tag> .",
+        "note": "--load works for single-platform builds; --output=type=docker|oci|local|tar exports other formats."
+      }
+    ]
+  },
+  {
+    "id": "docker-image-pull",
+    "category": "docker-images",
+    "title": "Pull an image for a platform",
+    "description": "Downloads an image for a specific platform without progress output.",
+    "tags": ["docker", "pull", "--platform", "--quiet", "--all-tags"],
+    "aliases": ["docker pull", "download image"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker pull --platform <platform> --quiet <image>:<tag>",
+        "note": "Use --all-tags to pull every tag in a repository."
+      }
+    ]
+  },
+  {
+    "id": "docker-image-tag",
+    "category": "docker-images",
+    "title": "Tag an image for a registry",
+    "description": "Adds a registry-qualified tag to an existing local image.",
+    "tags": ["docker", "tag", "registry"],
+    "aliases": ["docker tag", "rename image"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker tag <image>:<tag> <registry>/<namespace>/<image>:<tag>",
+        "note": "Tagging does not copy the image; it adds another name for the same layers."
+      }
+    ]
+  },
+  {
+    "id": "docker-image-push",
+    "category": "docker-images",
+    "title": "Push all tags of an image",
+    "description": "Uploads every tag of an image repository to the registry.",
+    "tags": ["docker", "push", "--all-tags", "registry"],
+    "aliases": ["docker push", "upload image"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker push --all-tags <registry>/<namespace>/<image>",
+        "note": "push also accepts --platform to send a single-platform manifest and --quiet to reduce output."
+      }
+    ]
+  },
+  {
+    "id": "docker-image-list",
+    "category": "docker-images",
+    "title": "List images with digests",
+    "description": "Shows all images with digests and a custom tabular format.",
+    "tags": ["docker", "images", "ls", "--format", "--digests"],
+    "aliases": ["docker images", "list docker images"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker image ls --all --digests --format 'table {{.Repository}}\\t{{.Tag}}\\t{{.Digest}}\\t{{.Size}}'",
+        "note": "--all includes intermediate images; --quiet prints IDs only."
+      }
+    ]
+  },
+  {
+    "id": "docker-image-inspect",
+    "category": "docker-images",
+    "title": "Inspect an image",
+    "description": "Prints an image's metadata as JSON for a chosen platform.",
+    "tags": ["docker", "inspect", "--format", "--platform"],
+    "aliases": ["image details", "docker image inspect"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker image inspect --format json --platform <platform> <image>:<tag>",
+        "note": "--format accepts json or a Go template; --platform selects one variant of a multi-platform image."
+      }
+    ]
+  },
+  {
+    "id": "docker-image-history",
+    "category": "docker-images",
+    "title": "Show image layer history",
+    "description": "Displays the layers that make up an image without truncating commands.",
+    "tags": ["docker", "history", "--no-trunc", "--format"],
+    "aliases": ["image layers", "docker history"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker image history --no-trunc --platform <platform> --format 'table {{.ID}}\\t{{.CreatedBy}}\\t{{.Size}}' <image>",
+        "note": "--quiet prints only layer IDs."
+      }
+    ]
+  },
+  {
+    "id": "docker-image-save",
+    "category": "docker-images",
+    "title": "Save an image to an archive",
+    "description": "Exports an image as a tar archive that can be moved to another host.",
+    "tags": ["docker", "save", "export", "tar"],
+    "aliases": ["docker save", "export image"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker image save --platform <platform> -o <path>.tar <image>:<tag>",
+        "note": "The archive includes tags and layers and can be loaded with docker image load."
+      }
+    ]
+  },
+  {
+    "id": "docker-image-load",
+    "category": "docker-images",
+    "title": "Load an image from an archive",
+    "description": "Imports an image and its tags from a tar archive.",
+    "tags": ["docker", "load", "import", "tar"],
+    "aliases": ["docker load", "import image"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker image load --input <path>.tar --platform <platform> --quiet",
+        "note": "Compressed archives are accepted; --quiet suppresses progress output."
+      }
+    ]
+  },
+  {
+    "id": "docker-image-rm",
+    "category": "docker-images",
+    "title": "Remove an image",
+    "description": "Deletes a local image and can force removal of images in use.",
+    "tags": ["docker", "rmi", "remove", "--force"],
+    "aliases": ["docker rmi", "delete image"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker image rm --force --platform <platform> <image>:<tag>",
+        "note": "rmi is the short form; --no-prune keeps untagged parent layers."
+      }
+    ]
+  },
+  {
+    "id": "docker-image-prune",
+    "category": "docker-images",
+    "title": "Prune unused images",
+    "description": "Removes dangling or unused images with a filter and no confirmation prompt.",
+    "tags": ["docker", "prune", "cleanup", "--filter"],
+    "aliases": ["clean images", "docker image prune"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker",
+        "command": "docker image prune --all --force --filter 'until=24h'",
+        "note": "--all includes unused images, not just dangling ones; filters also support label."
+      }
+    ]
+  }
+]

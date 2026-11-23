@@ -77,5 +77,17 @@
     "name": "React Native & Expo",
     "description": "React Native CLI, Expo, and EAS commands for mobile app development.",
     "ordering": "listed"
+  },
+  {
+    "id": "docker",
+    "name": "Docker",
+    "description": "Docker CLI, Compose, Buildx, images, containers, networks and volumes.",
+    "ordering": "listed"
+  },
+  {
+    "id": "kubernetes",
+    "name": "Kubernetes",
+    "description": "kubectl, Helm, kind and minikube commands for clusters and workloads.",
+    "ordering": "listed"
   }
 ]

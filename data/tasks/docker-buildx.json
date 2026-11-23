@@ -1,0 +1,172 @@
+[
+  {
+    "id": "docker-buildx-version",
+    "category": "docker-buildx",
+    "title": "Show the Buildx version",
+    "description": "Prints the installed Docker Buildx version.",
+    "tags": ["docker", "buildx", "version"],
+    "aliases": ["buildx version"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-buildx",
+        "command": "docker buildx version",
+        "note": "Buildx ships with Docker Desktop and Docker Engine."
+      }
+    ]
+  },
+  {
+    "id": "docker-buildx-builder-create",
+    "category": "docker-buildx",
+    "title": "Create and select a builder",
+    "description": "Creates a docker-container builder for multiple platforms and selects it.",
+    "tags": ["docker", "buildx", "builder", "create", "--driver", "--bootstrap", "--use"],
+    "aliases": ["create builder", "buildx create"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-buildx",
+        "command": "docker buildx create --name <builder> --driver docker-container --platform linux/amd64,linux/arm64 --bootstrap --use",
+        "note": "--use switches to the new builder immediately."
+      }
+    ]
+  },
+  {
+    "id": "docker-buildx-builder-use",
+    "category": "docker-buildx",
+    "title": "Switch the active builder",
+    "description": "Selects an existing builder for subsequent builds.",
+    "tags": ["docker", "buildx", "builder", "use"],
+    "aliases": ["buildx use", "select builder"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-buildx",
+        "command": "docker buildx use <builder>",
+        "note": "Use --default to set the builder for the current context."
+      }
+    ]
+  },
+  {
+    "id": "docker-buildx-builder-list",
+    "category": "docker-buildx",
+    "title": "List Buildx builders",
+    "description": "Shows available builders with their driver endpoint and platforms.",
+    "tags": ["docker", "buildx", "builder", "ls", "--format"],
+    "aliases": ["buildx ls", "list builders"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-buildx",
+        "command": "docker buildx ls --format 'table {{.Name}}\\t{{.DriverEndpoint}}\\t{{.Platforms}}'",
+        "note": "The active builder is marked in the output."
+      }
+    ]
+  },
+  {
+    "id": "docker-buildx-builder-inspect",
+    "category": "docker-buildx",
+    "title": "Inspect a Buildx builder",
+    "description": "Shows builder details and bootstraps it if needed.",
+    "tags": ["docker", "buildx", "builder", "inspect", "--bootstrap"],
+    "aliases": ["buildx inspect"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-buildx",
+        "command": "docker buildx inspect --bootstrap <builder>",
+        "note": "--bootstrap starts a docker-container builder before inspection."
+      }
+    ]
+  },
+  {
+    "id": "docker-buildx-builder-rm",
+    "category": "docker-buildx",
+    "title": "Remove a Buildx builder",
+    "description": "Deletes a builder, optionally without confirmation.",
+    "tags": ["docker", "buildx", "builder", "rm", "--force"],
+    "aliases": ["buildx rm", "delete builder"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-buildx",
+        "command": "docker buildx rm --force <builder>",
+        "note": "The currently active builder can be removed with --force."
+      }
+    ]
+  },
+  {
+    "id": "docker-buildx-du",
+    "category": "docker-buildx",
+    "title": "Show Buildx disk usage",
+    "description": "Reports disk usage of the current builder's build cache.",
+    "tags": ["docker", "buildx", "du", "cache", "--verbose"],
+    "aliases": ["buildx du", "cache size"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-buildx",
+        "command": "docker buildx du --verbose",
+        "note": "--verbose includes per-record cache details."
+      }
+    ]
+  },
+  {
+    "id": "docker-buildx-prune",
+    "category": "docker-buildx",
+    "title": "Prune the Buildx cache",
+    "description": "Removes unused build cache records with a filter.",
+    "tags": ["docker", "buildx", "prune", "cache", "--filter"],
+    "aliases": ["buildx prune", "clean build cache"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-buildx",
+        "command": "docker buildx prune --all --force --filter 'until=24h'",
+        "note": "Filters include until, id, type and description."
+      }
+    ]
+  },
+  {
+    "id": "docker-buildx-bake",
+    "category": "docker-buildx",
+    "title": "Preview a Bake definition",
+    "description": "Prints the resolved build definition for a Bake target.",
+    "tags": ["docker", "buildx", "bake", "--print", "-f"],
+    "aliases": ["buildx bake", "docker-bake"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-buildx",
+        "command": "docker buildx bake -f <path> --print <target>",
+        "note": "bake also supports --push, --load, --no-cache, --progress, --set and --list."
+      }
+    ]
+  },
+  {
+    "id": "docker-buildx-imagetools-inspect",
+    "category": "docker-buildx",
+    "title": "Inspect a registry image manifest",
+    "description": "Shows the manifest list and platforms for an image in a registry.",
+    "tags": ["docker", "buildx", "imagetools", "inspect", "--raw"],
+    "aliases": ["imagetools inspect", "manifest inspect"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "docker-buildx",
+        "command": "docker buildx imagetools inspect --raw <image>:<tag>",
+        "note": "--format '{{json .Manifest}}' and '{{json .Image}}' print structured details."
+      }
+    ]
+  }
+]

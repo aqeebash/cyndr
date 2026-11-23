@@ -1,0 +1,461 @@
+[
+  {
+    "id": "kube-apply-file",
+    "category": "kubectl-workloads",
+    "title": "Apply a manifest",
+    "description": "Creates or updates resources defined in a YAML or JSON manifest.",
+    "tags": ["kubectl", "apply", "-f", "manifest"],
+    "aliases": ["kubectl apply", "deploy manifest"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl apply -f <file>",
+        "note": "-f accepts files, directories or URLs."
+      }
+    ]
+  },
+  {
+    "id": "kube-apply-kustomize",
+    "category": "kubectl-workloads",
+    "title": "Apply a kustomization",
+    "description": "Applies the resources built from a kustomization directory.",
+    "tags": ["kubectl", "apply", "-k", "kustomize"],
+    "aliases": ["kubectl apply -k", "kustomize apply"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl apply -k <path>",
+        "note": "-k points at a directory containing kustomization.yaml."
+      }
+    ]
+  },
+  {
+    "id": "kube-apply-dry-run",
+    "category": "kubectl-workloads",
+    "title": "Preview an apply client-side",
+    "description": "Prints the object that would be sent without contacting the API server.",
+    "tags": ["kubectl", "apply", "--dry-run=client", "-o", "yaml"],
+    "aliases": ["dry run apply", "preview manifest"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl apply --dry-run=client -f <file> -o yaml",
+        "note": "Client-side dry run prints the object without contacting the API server."
+      }
+    ]
+  },
+  {
+    "id": "kube-apply-prune",
+    "category": "kubectl-workloads",
+    "title": "Prune resources removed from a manifest",
+    "description": "Deletes resources labeled by the manifest that no longer appear in it.",
+    "tags": ["kubectl", "apply", "--prune", "-l"],
+    "aliases": ["prune resources", "apply prune"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl apply --prune -f <file> -l app=<name>",
+        "note": "--prune is alpha and must be paired with -l or --all."
+      }
+    ]
+  },
+  {
+    "id": "kube-create-deployment",
+    "category": "kubectl-workloads",
+    "title": "Create a deployment",
+    "description": "Creates a deployment from an image with a replica count.",
+    "tags": ["kubectl", "create", "deployment", "--image", "--replicas"],
+    "aliases": ["kubectl create deployment", "new deployment"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl create deployment <deployment> --image=<image> --replicas=3",
+        "note": "--port=<port> sets containerPort; --save-config enables a later apply."
+      }
+    ]
+  },
+  {
+    "id": "kube-run-pod",
+    "category": "kubectl-workloads",
+    "title": "Run a one-off pod",
+    "description": "Starts a pod from an image with a port, labels and a restart policy.",
+    "tags": ["kubectl", "run", "--image", "--port", "--restart", "--labels"],
+    "aliases": ["kubectl run", "create pod"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl run <name> --image=<image> --port=80 --restart=Never --labels=app=<name>",
+        "note": "--restart accepts Always, OnFailure or Never; -it makes the pod interactive."
+      }
+    ]
+  },
+  {
+    "id": "kube-delete-file",
+    "category": "kubectl-workloads",
+    "title": "Delete resources from a manifest",
+    "description": "Removes resources named in a manifest file.",
+    "tags": ["kubectl", "delete", "-f", "manifest"],
+    "aliases": ["kubectl delete -f"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl delete -f <file>",
+        "note": "--cascade=background|orphan|foreground chooses how dependents are deleted; -k also works."
+      }
+    ]
+  },
+  {
+    "id": "kube-delete-force",
+    "category": "kubectl-workloads",
+    "title": "Force-delete a stuck pod",
+    "description": "Deletes a pod immediately without waiting for graceful termination.",
+    "tags": ["kubectl", "delete", "pod", "--grace-period=0", "--force"],
+    "aliases": ["force delete pod"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl delete pod <pod> --grace-period=0 --force",
+        "note": "This bypasses graceful shutdown and can leave processes running."
+      }
+    ]
+  },
+  {
+    "id": "kube-edit",
+    "category": "kubectl-workloads",
+    "title": "Edit a live resource",
+    "description": "Opens a live resource in the configured editor and applies changes on save.",
+    "tags": ["kubectl", "edit", "deployment", "editor"],
+    "aliases": ["kubectl edit"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl edit deployment/<deployment>",
+        "note": "Uses KUBE_EDITOR or EDITOR; -o json switches the edit format."
+      }
+    ]
+  },
+  {
+    "id": "kube-patch-json",
+    "category": "kubectl-workloads",
+    "title": "Patch a resource with JSON",
+    "description": "Applies a JSON patch to a deployment without editing the whole object.",
+    "tags": ["kubectl", "patch", "--type=json", "-p"],
+    "aliases": ["json patch", "kubectl patch"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl patch deployment <deployment> --type='json' -p='[{\"op\":\"replace\",\"path\":\"/spec/replicas\",\"value\":3}]'",
+        "note": "The default is a strategic merge patch; --patch-file <file> reads the patch from disk."
+      }
+    ]
+  },
+  {
+    "id": "kube-set-image",
+    "category": "kubectl-workloads",
+    "title": "Update a container image",
+    "description": "Changes the image used by a named container in a deployment.",
+    "tags": ["kubectl", "set", "image", "deployment"],
+    "aliases": ["change image", "kubectl set image"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl set image deployment/<deployment> <container>=<image>",
+        "note": "Use *=<image> to update all containers in the resource."
+      }
+    ]
+  },
+  {
+    "id": "kube-scale",
+    "category": "kubectl-workloads",
+    "title": "Scale a deployment",
+    "description": "Sets the number of replicas for a deployment.",
+    "tags": ["kubectl", "scale", "--replicas", "deployment"],
+    "aliases": ["kubectl scale", "change replicas"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl scale deployment/<deployment> --replicas=3",
+        "note": "--current-replicas=2 adds a precondition before scaling."
+      }
+    ]
+  },
+  {
+    "id": "kube-autoscale",
+    "category": "kubectl-workloads",
+    "title": "Autoscale a deployment",
+    "description": "Creates a horizontal pod autoscaler with CPU utilization target.",
+    "tags": ["kubectl", "autoscale", "--min", "--max", "--cpu"],
+    "aliases": ["hpa", "horizontal autoscaler"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl autoscale deployment <deployment> --min=2 --max=10 --cpu=80%",
+        "note": "The autoscaler keeps replica count between --min and --max using the --cpu target."
+      }
+    ]
+  },
+  {
+    "id": "kube-rollout-status",
+    "category": "kubectl-workloads",
+    "title": "Watch a rollout",
+    "description": "Waits for a deployment rollout to complete with a timeout.",
+    "tags": ["kubectl", "rollout", "status", "--timeout"],
+    "aliases": ["rollout status", "watch deployment"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl rollout status deployment/<deployment> --timeout=2m",
+        "note": "Watch mode is the default; --timeout accepts Go duration strings."
+      }
+    ]
+  },
+  {
+    "id": "kube-rollout-history",
+    "category": "kubectl-workloads",
+    "title": "Show rollout history",
+    "description": "Lists the revisions of a deployment's rollout history.",
+    "tags": ["kubectl", "rollout", "history"],
+    "aliases": ["deployment revisions"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl rollout history deployment/<deployment>",
+        "note": "Use the revision numbers from this output with rollout undo --to-revision."
+      }
+    ]
+  },
+  {
+    "id": "kube-rollout-undo",
+    "category": "kubectl-workloads",
+    "title": "Roll back a deployment",
+    "description": "Reverts a deployment to a specific or previous revision.",
+    "tags": ["kubectl", "rollout", "undo", "--to-revision"],
+    "aliases": ["rollback deployment"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl rollout undo deployment/<deployment> --to-revision=3",
+        "note": "Omit --to-revision to roll back to the previous revision."
+      }
+    ]
+  },
+  {
+    "id": "kube-rollout-restart",
+    "category": "kubectl-workloads",
+    "title": "Restart a rollout",
+    "description": "Triggers a new rollout by restarting the pods of a deployment.",
+    "tags": ["kubectl", "rollout", "restart"],
+    "aliases": ["restart deployment"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl rollout restart deployment/<deployment>",
+        "note": "Use rollout pause and rollout resume to control an in-progress rollout."
+      }
+    ]
+  },
+  {
+    "id": "kube-rollout-pause",
+    "category": "kubectl-workloads",
+    "title": "Pause a rollout",
+    "description": "Suspends further rollout updates for a deployment.",
+    "tags": ["kubectl", "rollout", "pause"],
+    "aliases": ["pause rollout"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl rollout pause deployment/<deployment>",
+        "note": "Resume it with kubectl rollout resume."
+      }
+    ]
+  },
+  {
+    "id": "kube-rollout-resume",
+    "category": "kubectl-workloads",
+    "title": "Resume a rollout",
+    "description": "Continues a deployment rollout that was paused.",
+    "tags": ["kubectl", "rollout", "resume"],
+    "aliases": ["resume rollout"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl rollout resume deployment/<deployment>",
+        "note": "Only paused rollouts can be resumed."
+      }
+    ]
+  },
+  {
+    "id": "kube-wait",
+    "category": "kubectl-workloads",
+    "title": "Wait for a condition",
+    "description": "Blocks until a resource reaches a condition or the timeout expires.",
+    "tags": ["kubectl", "wait", "--for", "--timeout", "condition"],
+    "aliases": ["wait for ready", "kubectl wait"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl wait --for=condition=available --timeout=2m deployment/<deployment>",
+        "note": "--for=condition=Ready works for pods; the default timeout is 30s."
+      }
+    ]
+  },
+  {
+    "id": "kube-label",
+    "category": "kubectl-workloads",
+    "title": "Label a resource",
+    "description": "Adds or overwrites a label on a resource.",
+    "tags": ["kubectl", "label", "--overwrite"],
+    "aliases": ["add label", "kubectl label"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl label pod <pod> app=<name> --overwrite",
+        "note": "Append - to a key to remove that label."
+      }
+    ]
+  },
+  {
+    "id": "kube-annotate",
+    "category": "kubectl-workloads",
+    "title": "Annotate a resource",
+    "description": "Adds or overwrites an annotation with arbitrary metadata.",
+    "tags": ["kubectl", "annotate", "--overwrite"],
+    "aliases": ["add annotation", "kubectl annotate"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl annotate pod <pod> <key>=<value> --overwrite",
+        "note": "Annotations are not used for selecting objects, unlike labels."
+      }
+    ]
+  },
+  {
+    "id": "kube-drain",
+    "category": "kubectl-workloads",
+    "title": "Drain a node",
+    "description": "Evacuates pods from a node before maintenance.",
+    "tags": ["kubectl", "drain", "--ignore-daemonsets", "--delete-emptydir-data"],
+    "aliases": ["evacuate node", "kubectl drain"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl drain <node> --ignore-daemonsets --delete-emptydir-data",
+        "note": "Draining also cordons the node; uncordon it afterwards."
+      }
+    ]
+  },
+  {
+    "id": "kube-cordon",
+    "category": "kubectl-workloads",
+    "title": "Cordon a node",
+    "description": "Marks a node unschedulable without evicting existing pods.",
+    "tags": ["kubectl", "cordon", "node"],
+    "aliases": ["unschedulable node"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl cordon <node>",
+        "note": "Restore scheduling with kubectl uncordon <node>."
+      }
+    ]
+  },
+  {
+    "id": "kube-uncordon",
+    "category": "kubectl-workloads",
+    "title": "Uncordon a node",
+    "description": "Makes a cordoned node schedulable again.",
+    "tags": ["kubectl", "uncordon", "node"],
+    "aliases": ["resume scheduling"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl uncordon <node>",
+        "note": "Existing pods are not moved back automatically."
+      }
+    ]
+  },
+  {
+    "id": "kube-taint",
+    "category": "kubectl-workloads",
+    "title": "Taint a node",
+    "description": "Adds a taint that repels pods without a matching toleration.",
+    "tags": ["kubectl", "taint", "NoSchedule", "node"],
+    "aliases": ["node taint", "kubectl taint"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl taint nodes <node> <key>=<value>:NoSchedule",
+        "note": "NoSchedule prevents new pods from scheduling on the node without a matching toleration."
+      }
+    ]
+  },
+  {
+    "id": "kube-diff",
+    "category": "kubectl-workloads",
+    "title": "Diff a manifest before applying",
+    "description": "Shows the differences between a manifest and the live resources.",
+    "tags": ["kubectl", "diff", "-f", "manifest"],
+    "aliases": ["manifest diff", "kubectl diff"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "kubectl",
+        "command": "kubectl diff -f <file>",
+        "note": "Output is always YAML; exit code 1 means differences were found."
+      }
+    ]
+  }
+]

@@ -342,5 +342,101 @@
     "icon": "upload",
     "order": 43,
     "pack": "mobile"
+  },
+  {
+    "id": "docker-images",
+    "name": "Docker: images",
+    "description": "Build, pull, tag, push, inspect and prune images.",
+    "icon": "container",
+    "order": 44,
+    "pack": "docker"
+  },
+  {
+    "id": "docker-containers",
+    "name": "Docker: containers",
+    "description": "Run, inspect, exec into, monitor and remove containers.",
+    "icon": "ship",
+    "order": 45,
+    "pack": "docker"
+  },
+  {
+    "id": "docker-compose",
+    "name": "Docker: Compose",
+    "description": "Start, stop, inspect and debug multi-container projects.",
+    "icon": "layers-3",
+    "order": 46,
+    "pack": "docker"
+  },
+  {
+    "id": "docker-buildx",
+    "name": "Docker: Buildx",
+    "description": "Build multi-platform images, manage builders and caches.",
+    "icon": "boxes",
+    "order": 47,
+    "pack": "docker"
+  },
+  {
+    "id": "docker-system",
+    "name": "Docker: registry & system",
+    "description": "Registry login, system info, disk usage, contexts and events.",
+    "icon": "settings",
+    "order": 48,
+    "pack": "docker"
+  },
+  {
+    "id": "docker-network-volumes",
+    "name": "Docker: networks & volumes",
+    "description": "Create, inspect, connect and prune networks and volumes.",
+    "icon": "network",
+    "order": 49,
+    "pack": "docker"
+  },
+  {
+    "id": "kubectl-basics",
+    "name": "Kubernetes: kubectl basics",
+    "description": "Get, describe, explain and inspect cluster resources.",
+    "icon": "terminal",
+    "order": 50,
+    "pack": "kubernetes"
+  },
+  {
+    "id": "kubectl-workloads",
+    "name": "Kubernetes: workloads",
+    "description": "Apply manifests, scale deployments and manage rollouts.",
+    "icon": "workflow",
+    "order": 51,
+    "pack": "kubernetes"
+  },
+  {
+    "id": "kubectl-debug",
+    "name": "Kubernetes: debug",
+    "description": "Logs, exec, port-forward, events and resource usage.",
+    "icon": "wrench",
+    "order": 52,
+    "pack": "kubernetes"
+  },
+  {
+    "id": "kubectl-config",
+    "name": "Kubernetes: config & RBAC",
+    "description": "Namespaces, contexts, ConfigMaps, Secrets and roles.",
+    "icon": "shield-check",
+    "order": 53,
+    "pack": "kubernetes"
+  },
+  {
+    "id": "helm",
+    "name": "Kubernetes: Helm",
+    "description": "Repositories, releases, templates and chart packaging.",
+    "icon": "ship-wheel",
+    "order": 54,
+    "pack": "kubernetes"
+  },
+  {
+    "id": "local-clusters",
+    "name": "Kubernetes: local clusters",
+    "description": "Create and manage kind and minikube clusters.",
+    "icon": "hard-drive",
+    "order": 55,
+    "pack": "kubernetes"
   }
 ]
