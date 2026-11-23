@@ -1,0 +1,312 @@
+[
+  {
+    "id": "bundle-init",
+    "category": "ruby-bundler",
+    "title": "Create a Gemfile",
+    "description": "Generate a new Gemfile in the current directory.",
+    "tags": [
+      "ruby",
+      "bundle",
+      "gemfile",
+      "init"
+    ],
+    "aliases": [
+      "bundle init",
+      "new gemfile"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/bundle/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "bundler",
+        "command": "bundle init",
+        "note": "Creates a starter Gemfile."
+      }
+    ]
+  },
+  {
+    "id": "bundle-install",
+    "category": "ruby-bundler",
+    "title": "Install gems from the Gemfile",
+    "description": "Install all dependencies listed in the Gemfile and lockfile.",
+    "tags": [
+      "ruby",
+      "bundle",
+      "install",
+      "dependencies"
+    ],
+    "aliases": [
+      "bundle install",
+      "bundle up"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/bundle/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "bundler",
+        "command": "bundle install",
+        "note": "Resolves and installs the Gemfile dependencies."
+      }
+    ]
+  },
+  {
+    "id": "bundle-add",
+    "category": "ruby-bundler",
+    "title": "Add a gem to the Gemfile",
+    "description": "Add a gem to the Gemfile and install it.",
+    "tags": [
+      "ruby",
+      "bundle",
+      "add",
+      "gemfile"
+    ],
+    "aliases": [
+      "bundle add",
+      "add ruby gem"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/bundle/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "bundler",
+        "command": "bundle add <gem>",
+        "note": "Adds the gem and updates the lockfile."
+      }
+    ]
+  },
+  {
+    "id": "bundle-update",
+    "category": "ruby-bundler",
+    "title": "Update bundled gems",
+    "description": "Update dependencies and refresh the lockfile.",
+    "tags": [
+      "ruby",
+      "bundle",
+      "update",
+      "upgrade"
+    ],
+    "aliases": [
+      "bundle update",
+      "update gems"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/bundle/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "bundler",
+        "command": "bundle update <gem>",
+        "note": "Updates the named gem and its dependencies."
+      }
+    ]
+  },
+  {
+    "id": "bundle-exec",
+    "category": "ruby-bundler",
+    "title": "Run a command in the bundle",
+    "description": "Run an executable with only the gems from the Gemfile available.",
+    "tags": [
+      "ruby",
+      "bundle",
+      "exec",
+      "run"
+    ],
+    "aliases": [
+      "bundle exec",
+      "run in bundle"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/bundle/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "bundler",
+        "command": "bundle exec <command>",
+        "note": "Runs the command in the bundled environment."
+      }
+    ]
+  },
+  {
+    "id": "bundle-lock",
+    "category": "ruby-bundler",
+    "title": "Generate or update the lockfile",
+    "description": "Write Gemfile.lock without installing gems.",
+    "tags": [
+      "ruby",
+      "bundle",
+      "lock",
+      "lockfile"
+    ],
+    "aliases": [
+      "bundle lock",
+      "update lockfile"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/bundle/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "bundler",
+        "command": "bundle lock",
+        "note": "Updates Gemfile.lock only."
+      }
+    ]
+  },
+  {
+    "id": "bundle-check",
+    "category": "ruby-bundler",
+    "title": "Check whether dependencies are installed",
+    "description": "Verify that the Gemfile dependencies are satisfied locally.",
+    "tags": [
+      "ruby",
+      "bundle",
+      "check",
+      "verify"
+    ],
+    "aliases": [
+      "bundle check",
+      "check bundle"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/bundle/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "bundler",
+        "command": "bundle check",
+        "note": "Reports missing or satisfied dependencies."
+      }
+    ]
+  },
+  {
+    "id": "bundle-config",
+    "category": "ruby-bundler",
+    "title": "View or set Bundler configuration",
+    "description": "Inspect or change Bundler settings for the project.",
+    "tags": [
+      "ruby",
+      "bundle",
+      "config",
+      "settings"
+    ],
+    "aliases": [
+      "bundle config",
+      "bundler settings"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/bundle/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "bundler",
+        "command": "bundle config",
+        "note": "Lists the current Bundler configuration."
+      }
+    ]
+  },
+  {
+    "id": "bundle-show",
+    "category": "ruby-bundler",
+    "title": "Show where a gem is installed",
+    "description": "Print the installation path of a bundled gem.",
+    "tags": [
+      "ruby",
+      "bundle",
+      "show",
+      "path"
+    ],
+    "aliases": [
+      "bundle show",
+      "where is gem"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/bundle/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "bundler",
+        "command": "bundle show <gem>",
+        "note": "Prints the gem's install path."
+      }
+    ]
+  },
+  {
+    "id": "bundle-clean",
+    "category": "ruby-bundler",
+    "title": "Remove unused gems",
+    "description": "Delete gems that are no longer part of the bundle.",
+    "tags": [
+      "ruby",
+      "bundle",
+      "clean",
+      "remove"
+    ],
+    "aliases": [
+      "bundle clean",
+      "clean gems"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/bundle/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "bundler",
+        "command": "bundle clean",
+        "note": "Removes unused gems from the bundle."
+      }
+    ]
+  }
+]

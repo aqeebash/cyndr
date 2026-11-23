@@ -1,0 +1,165 @@
+[
+  {
+    "id": "electron-run",
+    "category": "electron-develop",
+    "title": "Run an Electron app",
+    "description": "Launch the current directory as an Electron application.",
+    "tags": [
+      "electron",
+      "run",
+      "start",
+      "dev"
+    ],
+    "aliases": [
+      "run electron app",
+      "npx electron ."
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://electronjs.org/docs/latest/tutorial/tutorial-first-app",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "electron",
+        "command": "electron .",
+        "note": "Runs a locally installed Electron binary."
+      },
+      {
+        "manager": "npm",
+        "command": "npx electron .",
+        "note": "Runs Electron through npm's runner."
+      }
+    ]
+  },
+  {
+    "id": "electron-forge-start",
+    "category": "electron-develop",
+    "title": "Start an app with Electron Forge",
+    "description": "Launch the app in development mode through Forge.",
+    "tags": [
+      "electron",
+      "forge",
+      "start",
+      "dev"
+    ],
+    "aliases": [
+      "electron-forge start",
+      "forge start"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.electronforge.io/cli",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm start",
+        "note": "Uses the generated start script."
+      },
+      {
+        "manager": "electron-forge",
+        "command": "npx electron-forge start",
+        "note": "Runs the Forge CLI directly."
+      }
+    ]
+  },
+  {
+    "id": "electron-forge-start-logging",
+    "category": "electron-develop",
+    "title": "Start Forge with advanced logging",
+    "description": "Enable Electron's internal logging while developing.",
+    "tags": [
+      "electron",
+      "forge",
+      "start",
+      "logging"
+    ],
+    "aliases": [
+      "electron-forge start logging"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.electronforge.io/cli",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "electron-forge",
+        "command": "npx electron-forge start --enable-logging",
+        "note": "Enables advanced internal logging."
+      }
+    ]
+  },
+  {
+    "id": "electron-forge-start-node",
+    "category": "electron-develop",
+    "title": "Start an Electron app as a Node script",
+    "description": "Run the app without the Electron GUI for Node-style debugging.",
+    "tags": [
+      "electron",
+      "forge",
+      "start",
+      "node"
+    ],
+    "aliases": [
+      "electron-forge start node"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.electronforge.io/cli",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "electron-forge",
+        "command": "npx electron-forge start --run-as-node",
+        "note": "Runs the app under Node.js."
+      }
+    ]
+  },
+  {
+    "id": "electron-forge-start-inspect",
+    "category": "electron-develop",
+    "title": "Start Forge in inspect mode",
+    "description": "Enable remote inspection of the Electron main process.",
+    "tags": [
+      "electron",
+      "forge",
+      "start",
+      "inspect",
+      "debug"
+    ],
+    "aliases": [
+      "electron-forge inspect"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.electronforge.io/cli",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "electron-forge",
+        "command": "npx electron-forge start --inspect-electron",
+        "note": "Triggers Electron inspect mode."
+      }
+    ]
+  }
+]

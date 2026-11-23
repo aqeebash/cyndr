@@ -1,0 +1,402 @@
+[
+  {
+    "id": "rails-server",
+    "category": "rails-develop",
+    "title": "Start the Rails server",
+    "description": "Boot the app with the bundled Puma server.",
+    "tags": [
+      "rails",
+      "server",
+      "run",
+      "puma"
+    ],
+    "aliases": [
+      "rails server",
+      "run rails app"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails server",
+        "note": "Starts the server on port 3000 by default."
+      }
+    ]
+  },
+  {
+    "id": "rails-server-port",
+    "category": "rails-develop",
+    "title": "Run Rails on another port",
+    "description": "Start the development server on a custom port.",
+    "tags": [
+      "rails",
+      "server",
+      "port"
+    ],
+    "aliases": [
+      "rails server port",
+      "change rails port"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails server -p <port>",
+        "note": "Listens on the given port instead of 3000."
+      }
+    ]
+  },
+  {
+    "id": "rails-server-env",
+    "category": "rails-develop",
+    "title": "Run Rails in a specific environment",
+    "description": "Start the server with a chosen Rails environment and port.",
+    "tags": [
+      "rails",
+      "server",
+      "environment",
+      "production"
+    ],
+    "aliases": [
+      "rails server environment"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails server -e <environment> -p <port>",
+        "note": "Sets both the environment and the port."
+      }
+    ]
+  },
+  {
+    "id": "rails-console",
+    "category": "rails-develop",
+    "title": "Open the Rails console",
+    "description": "Load the full application environment in an interactive IRB shell.",
+    "tags": [
+      "rails",
+      "console",
+      "irb",
+      "shell"
+    ],
+    "aliases": [
+      "rails console",
+      "rails c"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails console",
+        "note": "Starts an IRB session with the app loaded."
+      }
+    ]
+  },
+  {
+    "id": "rails-console-sandbox",
+    "category": "rails-develop",
+    "title": "Open a sandboxed Rails console",
+    "description": "Use a console whose database changes roll back on exit.",
+    "tags": [
+      "rails",
+      "console",
+      "sandbox",
+      "safe"
+    ],
+    "aliases": [
+      "rails console sandbox"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails console --sandbox",
+        "note": "Wraps database operations in a rollback transaction."
+      }
+    ]
+  },
+  {
+    "id": "rails-runner",
+    "category": "rails-develop",
+    "title": "Run Ruby code in the Rails environment",
+    "description": "Execute a one-off Ruby snippet with the app loaded.",
+    "tags": [
+      "rails",
+      "runner",
+      "ruby",
+      "script"
+    ],
+    "aliases": [
+      "rails runner",
+      "run rails code"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails runner '<code>'",
+        "note": "Runs the snippet inside the Rails application."
+      }
+    ]
+  },
+  {
+    "id": "rails-dbconsole",
+    "category": "rails-develop",
+    "title": "Open the database console",
+    "description": "Start the command-line client for the configured database.",
+    "tags": [
+      "rails",
+      "dbconsole",
+      "database",
+      "psql"
+    ],
+    "aliases": [
+      "rails dbconsole",
+      "rails db"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails dbconsole",
+        "note": "Uses config/database.yml to connect."
+      }
+    ]
+  },
+  {
+    "id": "rails-routes",
+    "category": "rails-develop",
+    "title": "List Rails routes",
+    "description": "Show every route with its verb, path and controller action.",
+    "tags": [
+      "rails",
+      "routes",
+      "routing",
+      "inspect"
+    ],
+    "aliases": [
+      "rails routes",
+      "list routes"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails routes",
+        "note": "Prints the application's route table."
+      }
+    ]
+  },
+  {
+    "id": "rails-routes-grep",
+    "category": "rails-develop",
+    "title": "Filter Rails routes",
+    "description": "Narrow the route list by controller or search pattern.",
+    "tags": [
+      "rails",
+      "routes",
+      "filter",
+      "grep"
+    ],
+    "aliases": [
+      "rails routes grep",
+      "filter routes"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails routes -g <pattern>",
+        "note": "Matches routes by name, path or controller action."
+      }
+    ]
+  },
+  {
+    "id": "rails-about",
+    "category": "rails-develop",
+    "title": "Show Rails environment details",
+    "description": "Print framework versions, database adapter and application paths.",
+    "tags": [
+      "rails",
+      "about",
+      "environment",
+      "versions"
+    ],
+    "aliases": [
+      "rails about",
+      "rails environment"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails about",
+        "note": "Prints a summary of the app's environment."
+      }
+    ]
+  },
+  {
+    "id": "rails-boot",
+    "category": "rails-develop",
+    "title": "Boot the Rails app without starting it",
+    "description": "Load the application and exit, useful for isolating boot problems.",
+    "tags": [
+      "rails",
+      "boot",
+      "debug",
+      "startup"
+    ],
+    "aliases": [
+      "rails boot",
+      "test rails boot"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails boot",
+        "note": "Boots the app and exits immediately."
+      }
+    ]
+  },
+  {
+    "id": "rails-middleware",
+    "category": "rails-develop",
+    "title": "List the middleware stack",
+    "description": "Show the Rack middleware in the order requests pass through it.",
+    "tags": [
+      "rails",
+      "middleware",
+      "rack",
+      "inspect"
+    ],
+    "aliases": [
+      "rails middleware",
+      "list middleware"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails middleware",
+        "note": "Prints the app's Rack middleware stack."
+      }
+    ]
+  },
+  {
+    "id": "rails-stats",
+    "category": "rails-develop",
+    "title": "Show Rails code statistics",
+    "description": "Report lines of code, classes and methods by component.",
+    "tags": [
+      "rails",
+      "stats",
+      "lines",
+      "code"
+    ],
+    "aliases": [
+      "rails stats",
+      "code statistics"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails stats",
+        "note": "Prints per-component code statistics."
+      }
+    ]
+  }
+]

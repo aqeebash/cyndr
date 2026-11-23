@@ -934,5 +934,125 @@
     "icon": "hammer",
     "order": 117,
     "pack": "make"
+  },
+  {
+    "id": "tauri-setup",
+    "name": "Tauri: setup & create",
+    "description": "Install the CLI, scaffold or initialize a project, check the environment",
+    "icon": "download",
+    "order": 118,
+    "pack": "tauri"
+  },
+  {
+    "id": "tauri-develop",
+    "name": "Tauri: develop & build",
+    "description": "Dev server, release builds, bundles and mobile targets",
+    "icon": "play",
+    "order": 119,
+    "pack": "tauri"
+  },
+  {
+    "id": "tauri-plugins",
+    "name": "Tauri: plugins & signing",
+    "description": "Plugins, icons, signing keys, permissions and migration",
+    "icon": "wrench",
+    "order": 120,
+    "pack": "tauri"
+  },
+  {
+    "id": "electron-setup",
+    "name": "Electron: install & create",
+    "description": "Install Electron and Forge, scaffold or import an app",
+    "icon": "download",
+    "order": 121,
+    "pack": "electron"
+  },
+  {
+    "id": "electron-develop",
+    "name": "Electron: develop & run",
+    "description": "Run an app locally with Electron or Forge",
+    "icon": "play",
+    "order": 122,
+    "pack": "electron"
+  },
+  {
+    "id": "electron-build",
+    "name": "Electron: package & release",
+    "description": "Package, make and publish distributables",
+    "icon": "upload",
+    "order": 123,
+    "pack": "electron"
+  },
+  {
+    "id": "ruby-run",
+    "name": "Ruby: run & inspect",
+    "description": "Interpreter, inline code, IRB and documentation",
+    "icon": "terminal",
+    "order": 124,
+    "pack": "ruby"
+  },
+  {
+    "id": "ruby-gems",
+    "name": "Ruby: gems",
+    "description": "Install, list, update, build and publish gems",
+    "icon": "boxes",
+    "order": 125,
+    "pack": "ruby"
+  },
+  {
+    "id": "ruby-bundler",
+    "name": "Ruby: Bundler",
+    "description": "Gemfiles, installs, updates and bundle execution",
+    "icon": "package-plus",
+    "order": 126,
+    "pack": "ruby"
+  },
+  {
+    "id": "ruby-rake",
+    "name": "Ruby: Rake",
+    "description": "List and run Rake tasks",
+    "icon": "hammer",
+    "order": 127,
+    "pack": "ruby"
+  },
+  {
+    "id": "rails-setup",
+    "name": "Rails: setup & create",
+    "description": "Install Rails and create new applications",
+    "icon": "download",
+    "order": 128,
+    "pack": "rails"
+  },
+  {
+    "id": "rails-develop",
+    "name": "Rails: develop & inspect",
+    "description": "Server, console, runner and application inspection",
+    "icon": "server",
+    "order": 129,
+    "pack": "rails"
+  },
+  {
+    "id": "rails-generate",
+    "name": "Rails: generators",
+    "description": "Generate models, controllers, resources and scaffolds",
+    "icon": "sparkles",
+    "order": 130,
+    "pack": "rails"
+  },
+  {
+    "id": "rails-database",
+    "name": "Rails: database",
+    "description": "Create, migrate, roll back and seed databases",
+    "icon": "hard-drive",
+    "order": 131,
+    "pack": "rails"
+  },
+  {
+    "id": "rails-test-assets",
+    "name": "Rails: tests & assets",
+    "description": "Tests, asset compilation, temp files and credentials",
+    "icon": "shield-check",
+    "order": 132,
+    "pack": "rails"
   }
 ]

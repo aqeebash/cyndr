@@ -1,0 +1,343 @@
+[
+  {
+    "id": "gem-install",
+    "category": "ruby-gems",
+    "title": "Install a gem",
+    "description": "Install a Ruby gem into the current gem environment.",
+    "tags": [
+      "ruby",
+      "gem",
+      "install",
+      "package"
+    ],
+    "aliases": [
+      "gem install",
+      "install ruby gem"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gem",
+        "command": "gem install <gem>",
+        "note": "Installs the latest version of the gem."
+      }
+    ]
+  },
+  {
+    "id": "gem-install-version",
+    "category": "ruby-gems",
+    "title": "Install a specific gem version",
+    "description": "Install one exact version of a Ruby gem.",
+    "tags": [
+      "ruby",
+      "gem",
+      "install",
+      "version"
+    ],
+    "aliases": [
+      "gem install version"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gem",
+        "command": "gem install <gem> -v <version>",
+        "note": "Pins the install to the requested version."
+      }
+    ]
+  },
+  {
+    "id": "gem-list",
+    "category": "ruby-gems",
+    "title": "List installed gems",
+    "description": "Show the gems available in the current gem environment.",
+    "tags": [
+      "ruby",
+      "gem",
+      "list",
+      "installed"
+    ],
+    "aliases": [
+      "gem list",
+      "list ruby gems"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gem",
+        "command": "gem list",
+        "note": "Lists locally installed gems."
+      }
+    ]
+  },
+  {
+    "id": "gem-uninstall",
+    "category": "ruby-gems",
+    "title": "Uninstall a gem",
+    "description": "Remove a gem from the current gem environment.",
+    "tags": [
+      "ruby",
+      "gem",
+      "uninstall",
+      "remove"
+    ],
+    "aliases": [
+      "gem uninstall",
+      "remove ruby gem"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gem",
+        "command": "gem uninstall <gem>",
+        "note": "Removes the named gem."
+      }
+    ]
+  },
+  {
+    "id": "gem-update",
+    "category": "ruby-gems",
+    "title": "Update installed gems",
+    "description": "Update gems to their latest available versions.",
+    "tags": [
+      "ruby",
+      "gem",
+      "update",
+      "upgrade"
+    ],
+    "aliases": [
+      "gem update",
+      "update gems"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gem",
+        "command": "gem update",
+        "note": "Updates all installed gems."
+      }
+    ]
+  },
+  {
+    "id": "gem-update-system",
+    "category": "ruby-gems",
+    "title": "Update RubyGems itself",
+    "description": "Upgrade the RubyGems package manager.",
+    "tags": [
+      "ruby",
+      "gem",
+      "update",
+      "rubygems"
+    ],
+    "aliases": [
+      "gem update system",
+      "upgrade rubygems"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gem",
+        "command": "gem update --system",
+        "note": "Updates RubyGems to the latest release."
+      }
+    ]
+  },
+  {
+    "id": "gem-env",
+    "category": "ruby-gems",
+    "title": "Show the gem environment",
+    "description": "Display gem paths, versions and configuration.",
+    "tags": [
+      "ruby",
+      "gem",
+      "env",
+      "environment"
+    ],
+    "aliases": [
+      "gem env",
+      "gem environment"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gem",
+        "command": "gem env",
+        "note": "Prints RubyGems environment information."
+      }
+    ]
+  },
+  {
+    "id": "gem-sources",
+    "category": "ruby-gems",
+    "title": "Manage gem sources",
+    "description": "List the gem repositories RubyGems fetches from.",
+    "tags": [
+      "ruby",
+      "gem",
+      "sources",
+      "repository"
+    ],
+    "aliases": [
+      "gem sources",
+      "list gem sources"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gem",
+        "command": "gem sources",
+        "note": "Lists configured gem sources."
+      }
+    ]
+  },
+  {
+    "id": "gem-search",
+    "category": "ruby-gems",
+    "title": "Search remote gems",
+    "description": "Find gems in the configured remote repositories.",
+    "tags": [
+      "ruby",
+      "gem",
+      "search",
+      "find"
+    ],
+    "aliases": [
+      "gem search",
+      "find ruby gem"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gem",
+        "command": "gem search <query>",
+        "note": "Searches remote gem repositories."
+      }
+    ]
+  },
+  {
+    "id": "gem-build",
+    "category": "ruby-gems",
+    "title": "Build a gem from a gemspec",
+    "description": "Package a gem specification into a .gem file.",
+    "tags": [
+      "ruby",
+      "gem",
+      "build",
+      "gemspec",
+      "package"
+    ],
+    "aliases": [
+      "gem build",
+      "build ruby gem"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gem",
+        "command": "gem build <gemspec>",
+        "note": "Builds a gem from the given gemspec."
+      }
+    ]
+  },
+  {
+    "id": "gem-push",
+    "category": "ruby-gems",
+    "title": "Publish a gem",
+    "description": "Push a built .gem file to a gem host.",
+    "tags": [
+      "ruby",
+      "gem",
+      "push",
+      "publish"
+    ],
+    "aliases": [
+      "gem push",
+      "publish ruby gem"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubygems.org/command-reference/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gem",
+        "command": "gem push <gem-file>",
+        "note": "Publishes the gem to the configured host."
+      }
+    ]
+  }
+]

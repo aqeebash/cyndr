@@ -1,0 +1,188 @@
+[
+  {
+    "id": "rails-generate-model",
+    "category": "rails-generate",
+    "title": "Generate a Rails model",
+    "description": "Create a model, migration and tests in one step.",
+    "tags": [
+      "rails",
+      "generate",
+      "model",
+      "scaffold"
+    ],
+    "aliases": [
+      "rails generate model",
+      "rails g model"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails generate model <name> <field>:<type>",
+        "note": "Creates a model with a typed field and a migration."
+      }
+    ]
+  },
+  {
+    "id": "rails-generate-controller",
+    "category": "rails-generate",
+    "title": "Generate a Rails controller",
+    "description": "Create a controller, views and a test for the given actions.",
+    "tags": [
+      "rails",
+      "generate",
+      "controller",
+      "mvc"
+    ],
+    "aliases": [
+      "rails generate controller",
+      "rails g controller"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails generate controller <name> <action>",
+        "note": "Creates a controller with the named action."
+      }
+    ]
+  },
+  {
+    "id": "rails-generate-resource",
+    "category": "rails-generate",
+    "title": "Generate a Rails resource",
+    "description": "Create a model, migration, controller and routes without views.",
+    "tags": [
+      "rails",
+      "generate",
+      "resource",
+      "api"
+    ],
+    "aliases": [
+      "rails generate resource",
+      "rails g resource"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails generate resource <name> <field>:<type>",
+        "note": "Generates the CRUD backbone for a resource."
+      }
+    ]
+  },
+  {
+    "id": "rails-generate-scaffold",
+    "category": "rails-generate",
+    "title": "Generate a Rails scaffold",
+    "description": "Create a full CRUD resource with models, views, routes and tests.",
+    "tags": [
+      "rails",
+      "generate",
+      "scaffold",
+      "crud"
+    ],
+    "aliases": [
+      "rails generate scaffold",
+      "rails g scaffold"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails generate scaffold <name> <field>:<type>",
+        "note": "Generates the complete CRUD scaffold."
+      }
+    ]
+  },
+  {
+    "id": "rails-destroy",
+    "category": "rails-generate",
+    "title": "Undo generated Rails code",
+    "description": "Remove files created by a generator.",
+    "tags": [
+      "rails",
+      "destroy",
+      "undo",
+      "generate"
+    ],
+    "aliases": [
+      "rails destroy",
+      "rails d"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails destroy model <name>",
+        "note": "Reverses a matching generate command."
+      }
+    ]
+  },
+  {
+    "id": "rails-generate-help",
+    "category": "rails-generate",
+    "title": "List Rails generators",
+    "description": "Show the built-in generators and their options.",
+    "tags": [
+      "rails",
+      "generate",
+      "help",
+      "list"
+    ],
+    "aliases": [
+      "rails generate help",
+      "list generators"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails generate --help",
+        "note": "Lists available generators."
+      }
+    ]
+  }
+]

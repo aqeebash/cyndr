@@ -1,0 +1,260 @@
+[
+  {
+    "id": "electron-forge-package",
+    "category": "electron-build",
+    "title": "Package an Electron app",
+    "description": "Bundle the app into a platform-specific executable folder.",
+    "tags": [
+      "electron",
+      "forge",
+      "package",
+      "bundle"
+    ],
+    "aliases": [
+      "electron-forge package",
+      "package electron app"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.electronforge.io/cli",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run package",
+        "note": "Uses the generated package script."
+      },
+      {
+        "manager": "electron-forge",
+        "command": "npx electron-forge package",
+        "note": "Runs the Forge CLI directly."
+      }
+    ]
+  },
+  {
+    "id": "electron-forge-package-arch",
+    "category": "electron-build",
+    "title": "Package for a specific architecture",
+    "description": "Target an architecture other than the host when packaging.",
+    "tags": [
+      "electron",
+      "forge",
+      "package",
+      "arch"
+    ],
+    "aliases": [
+      "electron-forge package arch"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.electronforge.io/cli",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "electron-forge",
+        "command": "npx electron-forge package --arch=<arch>",
+        "note": "Forces a target architecture for the bundle."
+      }
+    ]
+  },
+  {
+    "id": "electron-forge-make",
+    "category": "electron-build",
+    "title": "Make Electron distributables",
+    "description": "Create installers from the packaged app using the configured makers.",
+    "tags": [
+      "electron",
+      "forge",
+      "make",
+      "installer"
+    ],
+    "aliases": [
+      "electron-forge make",
+      "build electron installer"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.electronforge.io/cli",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run make",
+        "note": "Uses the generated make script."
+      },
+      {
+        "manager": "electron-forge",
+        "command": "npx electron-forge make",
+        "note": "Runs the Forge CLI directly."
+      }
+    ]
+  },
+  {
+    "id": "electron-forge-make-targets",
+    "category": "electron-build",
+    "title": "Make with specific makers",
+    "description": "Override the configured makers for one build.",
+    "tags": [
+      "electron",
+      "forge",
+      "make",
+      "targets"
+    ],
+    "aliases": [
+      "electron-forge make targets"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.electronforge.io/cli",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "electron-forge",
+        "command": "npx electron-forge make --targets=<makers>",
+        "note": "Passes a comma-separated list of maker modules."
+      }
+    ]
+  },
+  {
+    "id": "electron-forge-make-skip-package",
+    "category": "electron-build",
+    "title": "Make without repackaging",
+    "description": "Reuse an existing packaged bundle when running makers again.",
+    "tags": [
+      "electron",
+      "forge",
+      "make",
+      "skip package"
+    ],
+    "aliases": [
+      "electron-forge skip package"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.electronforge.io/cli",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "electron-forge",
+        "command": "npx electron-forge make --skip-package",
+        "note": "Skips the package step of the pipeline."
+      }
+    ]
+  },
+  {
+    "id": "electron-forge-publish",
+    "category": "electron-build",
+    "title": "Publish an Electron app",
+    "description": "Package, make and publish to the configured Forge targets.",
+    "tags": [
+      "electron",
+      "forge",
+      "publish",
+      "release"
+    ],
+    "aliases": [
+      "electron-forge publish",
+      "release electron app"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.electronforge.io/cli",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run publish",
+        "note": "Uses the generated publish script."
+      },
+      {
+        "manager": "electron-forge",
+        "command": "npx electron-forge publish",
+        "note": "Runs the Forge CLI directly."
+      }
+    ]
+  },
+  {
+    "id": "electron-forge-publish-dry-run",
+    "category": "electron-build",
+    "title": "Run a publish dry run",
+    "description": "Save artifacts locally without uploading them.",
+    "tags": [
+      "electron",
+      "forge",
+      "publish",
+      "dry run"
+    ],
+    "aliases": [
+      "electron-forge dry run"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.electronforge.io/cli",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "electron-forge",
+        "command": "npx electron-forge publish --dry-run",
+        "note": "Verifies artifacts without publishing."
+      }
+    ]
+  },
+  {
+    "id": "electron-forge-publish-from-dry-run",
+    "category": "electron-build",
+    "title": "Publish saved dry-run artifacts",
+    "description": "Upload artifacts produced by an earlier dry run.",
+    "tags": [
+      "electron",
+      "forge",
+      "publish",
+      "dry run"
+    ],
+    "aliases": [
+      "electron-forge from dry run"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.electronforge.io/cli",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "electron-forge",
+        "command": "npx electron-forge publish --from-dry-run",
+        "note": "Reuses the saved dry-run state."
+      }
+    ]
+  }
+]

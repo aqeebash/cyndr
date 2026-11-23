@@ -1,0 +1,219 @@
+[
+  {
+    "id": "rails-test",
+    "category": "rails-test-assets",
+    "title": "Run Rails tests",
+    "description": "Run the application's test suite, excluding system tests.",
+    "tags": [
+      "rails",
+      "test",
+      "tests",
+      "unit"
+    ],
+    "aliases": [
+      "rails test",
+      "run rails tests"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails test",
+        "note": "Runs non-system tests."
+      }
+    ]
+  },
+  {
+    "id": "rails-test-system",
+    "category": "rails-test-assets",
+    "title": "Run Rails system tests",
+    "description": "Run only the browser-driven system tests.",
+    "tags": [
+      "rails",
+      "test",
+      "system",
+      "browser"
+    ],
+    "aliases": [
+      "rails test:system",
+      "run system tests"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails test:system",
+        "note": "Runs the system test suite."
+      }
+    ]
+  },
+  {
+    "id": "rails-assets-precompile",
+    "category": "rails-test-assets",
+    "title": "Precompile Rails assets",
+    "description": "Compile all assets from the configured asset paths.",
+    "tags": [
+      "rails",
+      "assets",
+      "precompile",
+      "build"
+    ],
+    "aliases": [
+      "rails assets:precompile",
+      "build assets"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails assets:precompile",
+        "note": "Compiles assets for deployment."
+      }
+    ]
+  },
+  {
+    "id": "rails-assets-clobber",
+    "category": "rails-test-assets",
+    "title": "Remove compiled Rails assets",
+    "description": "Delete the compiled asset output directory.",
+    "tags": [
+      "rails",
+      "assets",
+      "clobber",
+      "clean"
+    ],
+    "aliases": [
+      "rails assets:clobber",
+      "clear assets"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails assets:clobber",
+        "note": "Removes the compiled assets completely."
+      }
+    ]
+  },
+  {
+    "id": "rails-tmp-clear",
+    "category": "rails-test-assets",
+    "title": "Clear Rails temporary files",
+    "description": "Remove cached files, sockets and screenshots from tmp.",
+    "tags": [
+      "rails",
+      "tmp",
+      "cache",
+      "clean"
+    ],
+    "aliases": [
+      "rails tmp:clear",
+      "clear rails tmp"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails tmp:clear",
+        "note": "Clears all temporary files."
+      }
+    ]
+  },
+  {
+    "id": "rails-secret",
+    "category": "rails-test-assets",
+    "title": "Generate a Rails secret",
+    "description": "Create a cryptographically secure random string.",
+    "tags": [
+      "rails",
+      "secret",
+      "key",
+      "security"
+    ],
+    "aliases": [
+      "rails secret",
+      "generate secret"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails secret",
+        "note": "Prints a secure random value."
+      }
+    ]
+  },
+  {
+    "id": "rails-credentials",
+    "category": "rails-test-assets",
+    "title": "Edit Rails credentials",
+    "description": "Open the encrypted credentials file for editing.",
+    "tags": [
+      "rails",
+      "credentials",
+      "secrets",
+      "security"
+    ],
+    "aliases": [
+      "rails credentials:edit",
+      "edit credentials"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails credentials:edit",
+        "note": "Opens config/credentials.yml.enc for editing."
+      }
+    ]
+  }
+]

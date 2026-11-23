@@ -1,0 +1,176 @@
+[
+  {
+    "id": "ruby-version",
+    "category": "ruby-run",
+    "title": "Check the Ruby version",
+    "description": "Print the version of the active Ruby interpreter.",
+    "tags": [
+      "ruby",
+      "version",
+      "check"
+    ],
+    "aliases": [
+      "ruby -v",
+      "check ruby version"
+    ],
+    "verified": false,
+    "verification": {
+      "status": "unverified",
+      "method": "none",
+      "notes": "Not yet matched to an official command-line reference."
+    },
+    "variants": [
+      {
+        "manager": "ruby",
+        "command": "ruby -v",
+        "note": "Prints the interpreter version."
+      }
+    ]
+  },
+  {
+    "id": "ruby-run-script",
+    "category": "ruby-run",
+    "title": "Run a Ruby script",
+    "description": "Execute a Ruby source file with the active interpreter.",
+    "tags": [
+      "ruby",
+      "run",
+      "script"
+    ],
+    "aliases": [
+      "run ruby file",
+      "ruby script"
+    ],
+    "verified": false,
+    "verification": {
+      "status": "unverified",
+      "method": "none",
+      "notes": "Not yet matched to an official command-line reference."
+    },
+    "variants": [
+      {
+        "manager": "ruby",
+        "command": "ruby <path>",
+        "note": "Runs the given Ruby file."
+      }
+    ]
+  },
+  {
+    "id": "ruby-run-code",
+    "category": "ruby-run",
+    "title": "Run Ruby code inline",
+    "description": "Execute a short piece of Ruby code without creating a file.",
+    "tags": [
+      "ruby",
+      "run",
+      "inline",
+      "eval"
+    ],
+    "aliases": [
+      "ruby -e",
+      "inline ruby"
+    ],
+    "verified": false,
+    "verification": {
+      "status": "unverified",
+      "method": "none",
+      "notes": "Not yet matched to an official command-line reference."
+    },
+    "variants": [
+      {
+        "manager": "ruby",
+        "command": "ruby -e '<code>'",
+        "note": "Runs the code string passed after -e."
+      }
+    ]
+  },
+  {
+    "id": "ruby-check-syntax",
+    "category": "ruby-run",
+    "title": "Check Ruby syntax",
+    "description": "Parse a Ruby file without executing it.",
+    "tags": [
+      "ruby",
+      "syntax",
+      "check",
+      "lint"
+    ],
+    "aliases": [
+      "ruby -c",
+      "check ruby syntax"
+    ],
+    "verified": false,
+    "verification": {
+      "status": "unverified",
+      "method": "none",
+      "notes": "Not yet matched to an official command-line reference."
+    },
+    "variants": [
+      {
+        "manager": "ruby",
+        "command": "ruby -c <path>",
+        "note": "Checks syntax and exits without running the file."
+      }
+    ]
+  },
+  {
+    "id": "ruby-irb",
+    "category": "ruby-run",
+    "title": "Open the Interactive Ruby shell",
+    "description": "Start an IRB session to evaluate Ruby expressions interactively.",
+    "tags": [
+      "ruby",
+      "irb",
+      "repl",
+      "interactive"
+    ],
+    "aliases": [
+      "irb",
+      "interactive ruby"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.ruby-lang.org/en/documentation/quickstart/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "irb",
+        "command": "irb",
+        "note": "Opens the Interactive Ruby prompt."
+      }
+    ]
+  },
+  {
+    "id": "ruby-ri",
+    "category": "ruby-run",
+    "title": "Read Ruby documentation",
+    "description": "Look up documentation for a Ruby class or method with ri.",
+    "tags": [
+      "ruby",
+      "ri",
+      "docs",
+      "lookup"
+    ],
+    "aliases": [
+      "ri",
+      "ruby docs"
+    ],
+    "verified": false,
+    "verification": {
+      "status": "unverified",
+      "method": "none",
+      "notes": "Not yet matched to an official command-line reference."
+    },
+    "variants": [
+      {
+        "manager": "ruby",
+        "command": "ri <class>",
+        "note": "Prints documentation for the given class or method."
+      }
+    ]
+  }
+]

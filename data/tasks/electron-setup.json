@@ -1,0 +1,191 @@
+[
+  {
+    "id": "electron-install",
+    "category": "electron-setup",
+    "title": "Install Electron",
+    "description": "Add Electron to a project as a development dependency.",
+    "tags": [
+      "electron",
+      "install",
+      "setup"
+    ],
+    "aliases": [
+      "install electron",
+      "electron install"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://electronjs.org/docs/latest/tutorial/installation",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install --save-dev electron",
+        "note": "Installs Electron with npm."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm add -D electron",
+        "note": "Installs Electron with pnpm."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn add -D electron",
+        "note": "Installs Electron with Yarn."
+      },
+      {
+        "manager": "bun",
+        "command": "bun add -D electron",
+        "note": "Installs Electron with Bun."
+      }
+    ]
+  },
+  {
+    "id": "electron-create-app",
+    "category": "electron-setup",
+    "title": "Create a new Electron app",
+    "description": "Scaffold a full Electron Forge project with create-electron-app.",
+    "tags": [
+      "electron",
+      "create",
+      "scaffold",
+      "forge"
+    ],
+    "aliases": [
+      "create electron app",
+      "new electron app"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://electronjs.org/docs/latest/tutorial/tutorial-first-app",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npx create-electron-app@latest <name>",
+        "note": "Uses the official scaffolding script."
+      }
+    ]
+  },
+  {
+    "id": "electron-install-forge",
+    "category": "electron-setup",
+    "title": "Install the Electron Forge CLI",
+    "description": "Add the Forge CLI to an existing Electron project.",
+    "tags": [
+      "electron",
+      "forge",
+      "install",
+      "cli"
+    ],
+    "aliases": [
+      "install electron forge",
+      "electron-forge cli"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.electronforge.io/cli",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install --save-dev @electron-forge/cli",
+        "note": "Installs Forge with npm."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm add -D @electron-forge/cli",
+        "note": "Installs Forge with pnpm."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn add -D @electron-forge/cli",
+        "note": "Installs Forge with Yarn."
+      },
+      {
+        "manager": "bun",
+        "command": "bun add -D @electron-forge/cli",
+        "note": "Installs Forge with Bun."
+      }
+    ]
+  },
+  {
+    "id": "electron-forge-init",
+    "category": "electron-setup",
+    "title": "Initialize an Electron Forge app",
+    "description": "Create a Forge-powered app with a specific template.",
+    "tags": [
+      "electron",
+      "forge",
+      "init",
+      "template"
+    ],
+    "aliases": [
+      "electron-forge init",
+      "forge init"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.electronforge.io/cli",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "electron-forge",
+        "command": "npx electron-forge init --template=<template>",
+        "note": "Creates a new app from a Forge template."
+      }
+    ]
+  },
+  {
+    "id": "electron-forge-import",
+    "category": "electron-setup",
+    "title": "Import an existing app into Forge",
+    "description": "Add the Forge configuration and dependencies to an existing Electron app.",
+    "tags": [
+      "electron",
+      "forge",
+      "import",
+      "existing"
+    ],
+    "aliases": [
+      "electron-forge import",
+      "import app to forge"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.electronforge.io/import-existing-project",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "electron-forge",
+        "command": "npx electron-forge import",
+        "note": "Runs the import command directly."
+      },
+      {
+        "manager": "npm",
+        "command": "npm exec --package=@electron-forge/cli -c \"electron-forge import\"",
+        "note": "Imports without installing the CLI globally."
+      }
+    ]
+  }
+]

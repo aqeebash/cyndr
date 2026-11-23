@@ -1,0 +1,312 @@
+[
+  {
+    "id": "rails-db-create",
+    "category": "rails-database",
+    "title": "Create the Rails database",
+    "description": "Create the database for the current environment.",
+    "tags": [
+      "rails",
+      "database",
+      "create",
+      "db"
+    ],
+    "aliases": [
+      "rails db:create",
+      "create database"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails db:create",
+        "note": "Creates databases from the configuration."
+      }
+    ]
+  },
+  {
+    "id": "rails-db-migrate",
+    "category": "rails-database",
+    "title": "Run Rails migrations",
+    "description": "Apply all pending migrations to the database.",
+    "tags": [
+      "rails",
+      "database",
+      "migrate",
+      "schema"
+    ],
+    "aliases": [
+      "rails db:migrate",
+      "run migrations"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails db:migrate",
+        "note": "Runs every migration that has not been applied."
+      }
+    ]
+  },
+  {
+    "id": "rails-db-rollback",
+    "category": "rails-database",
+    "title": "Roll back a migration",
+    "description": "Undo the most recent migration.",
+    "tags": [
+      "rails",
+      "database",
+      "rollback",
+      "undo"
+    ],
+    "aliases": [
+      "rails db:rollback",
+      "undo migration"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails db:rollback",
+        "note": "Rolls the schema back one version."
+      }
+    ]
+  },
+  {
+    "id": "rails-db-migrate-status",
+    "category": "rails-database",
+    "title": "Show migration status",
+    "description": "List which migrations are up and which are pending.",
+    "tags": [
+      "rails",
+      "database",
+      "migrate",
+      "status"
+    ],
+    "aliases": [
+      "rails db:migrate:status",
+      "migration status"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails db:migrate:status",
+        "note": "Prints the status of every migration."
+      }
+    ]
+  },
+  {
+    "id": "rails-db-migrate-down",
+    "category": "rails-database",
+    "title": "Run one migration down",
+    "description": "Run the down method of a specific migration version.",
+    "tags": [
+      "rails",
+      "database",
+      "migrate",
+      "down",
+      "version"
+    ],
+    "aliases": [
+      "rails db:migrate:down"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails db:migrate:down VERSION=<version>",
+        "note": "Reverts the named migration."
+      }
+    ]
+  },
+  {
+    "id": "rails-db-seed",
+    "category": "rails-database",
+    "title": "Load seed data",
+    "description": "Populate the database from db/seeds.rb.",
+    "tags": [
+      "rails",
+      "database",
+      "seed",
+      "fixtures"
+    ],
+    "aliases": [
+      "rails db:seed",
+      "seed database"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails db:seed",
+        "note": "Runs the seed file for the current environment."
+      }
+    ]
+  },
+  {
+    "id": "rails-db-setup",
+    "category": "rails-database",
+    "title": "Set up the database from scratch",
+    "description": "Create the database, load the schema and seed it.",
+    "tags": [
+      "rails",
+      "database",
+      "setup",
+      "schema"
+    ],
+    "aliases": [
+      "rails db:setup",
+      "setup database"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails db:setup",
+        "note": "Creates, loads and seeds without dropping existing data."
+      }
+    ]
+  },
+  {
+    "id": "rails-db-reset",
+    "category": "rails-database",
+    "title": "Reset the database",
+    "description": "Drop and recreate the database from the schema, then seed it.",
+    "tags": [
+      "rails",
+      "database",
+      "reset",
+      "drop"
+    ],
+    "aliases": [
+      "rails db:reset",
+      "reset database"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails db:reset",
+        "note": "Drops and recreates the current environment's databases."
+      }
+    ]
+  },
+  {
+    "id": "rails-db-schema-load",
+    "category": "rails-database",
+    "title": "Load the database schema",
+    "description": "Recreate the schema directly from schema.rb instead of replaying migrations.",
+    "tags": [
+      "rails",
+      "database",
+      "schema",
+      "load"
+    ],
+    "aliases": [
+      "rails db:schema:load",
+      "load schema"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails db:schema:load",
+        "note": "Loads the checked-in schema into the database."
+      }
+    ]
+  },
+  {
+    "id": "rails-db-version",
+    "category": "rails-database",
+    "title": "Show the database version",
+    "description": "Print the current schema version number.",
+    "tags": [
+      "rails",
+      "database",
+      "version",
+      "schema"
+    ],
+    "aliases": [
+      "rails db:version",
+      "database version"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails db:version",
+        "note": "Prints the active schema version."
+      }
+    ]
+  }
+]

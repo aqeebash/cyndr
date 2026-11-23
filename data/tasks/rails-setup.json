@@ -1,0 +1,186 @@
+[
+  {
+    "id": "rails-install",
+    "category": "rails-setup",
+    "title": "Install Rails",
+    "description": "Install the Rails framework gem.",
+    "tags": [
+      "rails",
+      "install",
+      "setup",
+      "gem"
+    ],
+    "aliases": [
+      "install rails",
+      "rails install"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gem",
+        "command": "gem install rails",
+        "note": "Installs the Rails gem."
+      }
+    ]
+  },
+  {
+    "id": "rails-version",
+    "category": "rails-setup",
+    "title": "Check the Rails version",
+    "description": "Print the installed Rails version.",
+    "tags": [
+      "rails",
+      "version",
+      "check"
+    ],
+    "aliases": [
+      "rails --version",
+      "check rails version"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/getting_started.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "rails --version",
+        "note": "Prints the Rails version."
+      }
+    ]
+  },
+  {
+    "id": "rails-new",
+    "category": "rails-setup",
+    "title": "Create a new Rails app",
+    "description": "Generate the full directory structure and starter code for a Rails app.",
+    "tags": [
+      "rails",
+      "new",
+      "create",
+      "scaffold"
+    ],
+    "aliases": [
+      "rails new",
+      "new rails app"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "rails new <name>",
+        "note": "Creates a new app with the default SQLite database."
+      }
+    ]
+  },
+  {
+    "id": "rails-new-database",
+    "category": "rails-setup",
+    "title": "Create a Rails app with PostgreSQL",
+    "description": "Choose a database other than the default SQLite.",
+    "tags": [
+      "rails",
+      "new",
+      "database",
+      "postgresql"
+    ],
+    "aliases": [
+      "rails new postgresql",
+      "new rails app database"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "rails new <name> --database=postgresql",
+        "note": "Configures PostgreSQL for the new app."
+      }
+    ]
+  },
+  {
+    "id": "rails-new-skip",
+    "category": "rails-setup",
+    "title": "Skip Rails defaults",
+    "description": "Create an app while skipping frameworks you do not need.",
+    "tags": [
+      "rails",
+      "new",
+      "skip",
+      "options"
+    ],
+    "aliases": [
+      "rails new skip",
+      "skip active storage"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "rails new <name> --skip-active-storage",
+        "note": "Skips Active Storage and dependent frameworks."
+      }
+    ]
+  },
+  {
+    "id": "rails-help",
+    "category": "rails-setup",
+    "title": "List Rails commands",
+    "description": "Show the available Rails commands and their descriptions.",
+    "tags": [
+      "rails",
+      "help",
+      "commands"
+    ],
+    "aliases": [
+      "rails --help",
+      "rails commands"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://guides.rubyonrails.org/command_line.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rails",
+        "command": "bin/rails --help",
+        "note": "Lists the commands available in this app."
+      }
+    ]
+  }
+]

@@ -1,0 +1,616 @@
+[
+  {
+    "id": "tauri-dev",
+    "category": "tauri-develop",
+    "title": "Run a Tauri app in development mode",
+    "description": "Compile the Rust side and open a window with hot reloading.",
+    "tags": [
+      "tauri",
+      "dev",
+      "run",
+      "hot reload"
+    ],
+    "aliases": [
+      "tauri dev",
+      "run tauri app"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri dev",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri dev",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri dev",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri dev",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri dev",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri dev",
+        "note": "Runs the globally installed Cargo-based CLI."
+      }
+    ]
+  },
+  {
+    "id": "tauri-build",
+    "category": "tauri-develop",
+    "title": "Build a Tauri release app and bundles",
+    "description": "Build in release mode and generate installers for the current platform.",
+    "tags": [
+      "tauri",
+      "build",
+      "release",
+      "bundle"
+    ],
+    "aliases": [
+      "tauri build",
+      "build desktop app"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri build",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri build",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri build",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri build",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri build",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri build",
+        "note": "Runs the globally installed Cargo-based CLI."
+      }
+    ]
+  },
+  {
+    "id": "tauri-build-debug",
+    "category": "tauri-develop",
+    "title": "Build a Tauri app in debug mode",
+    "description": "Build with debug symbols instead of release optimizations.",
+    "tags": [
+      "tauri",
+      "build",
+      "debug"
+    ],
+    "aliases": [
+      "tauri build debug"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri build --debug",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri build --debug",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri build --debug",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri build --debug",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri build --debug",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri build --debug",
+        "note": "Runs the globally installed Cargo-based CLI."
+      }
+    ]
+  },
+  {
+    "id": "tauri-build-target",
+    "category": "tauri-develop",
+    "title": "Build Tauri for a target triple",
+    "description": "Cross-compile the app for a specific Rust target or a universal macOS binary.",
+    "tags": [
+      "tauri",
+      "build",
+      "target",
+      "cross compile"
+    ],
+    "aliases": [
+      "tauri build target"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri build --target <target>",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri build --target <target>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri build --target <target>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri build --target <target>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri build --target <target>",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri build --target <target>",
+        "note": "Runs the globally installed Cargo-based CLI."
+      }
+    ]
+  },
+  {
+    "id": "tauri-bundle",
+    "category": "tauri-develop",
+    "title": "Generate bundles from an existing build",
+    "description": "Create installers from an app that has already been built.",
+    "tags": [
+      "tauri",
+      "bundle",
+      "installer",
+      "dmg"
+    ],
+    "aliases": [
+      "tauri bundle",
+      "make installer"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri bundle",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri bundle",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri bundle",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri bundle",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri bundle",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri bundle",
+        "note": "Runs the globally installed Cargo-based CLI."
+      }
+    ]
+  },
+  {
+    "id": "tauri-android-init",
+    "category": "tauri-develop",
+    "title": "Initialize the Android target",
+    "description": "Add the Android project and Rust toolchains to a Tauri app.",
+    "tags": [
+      "tauri",
+      "android",
+      "init",
+      "mobile"
+    ],
+    "aliases": [
+      "tauri android init"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri android init",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri android init",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri android init",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri android init",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri android init",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri android init",
+        "note": "Runs the globally installed Cargo-based CLI."
+      }
+    ]
+  },
+  {
+    "id": "tauri-android-dev",
+    "category": "tauri-develop",
+    "title": "Run a Tauri app on Android in development",
+    "description": "Launch the app on a connected Android device or emulator with hot reloading.",
+    "tags": [
+      "tauri",
+      "android",
+      "dev",
+      "mobile"
+    ],
+    "aliases": [
+      "tauri android dev"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri android dev",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri android dev",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri android dev",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri android dev",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri android dev",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri android dev",
+        "note": "Runs the globally installed Cargo-based CLI."
+      }
+    ]
+  },
+  {
+    "id": "tauri-android-build",
+    "category": "tauri-develop",
+    "title": "Build an Android APK or AAB",
+    "description": "Generate Android packages from the Tauri project.",
+    "tags": [
+      "tauri",
+      "android",
+      "build",
+      "apk",
+      "aab"
+    ],
+    "aliases": [
+      "tauri android build",
+      "build apk"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri android build --apk",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri android build --apk",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri android build --apk",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri android build --apk",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri android build --apk",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri android build --apk",
+        "note": "cargo tauri android build --aab"
+      }
+    ]
+  },
+  {
+    "id": "tauri-ios-init",
+    "category": "tauri-develop",
+    "title": "Initialize the iOS target",
+    "description": "Add the iOS project to a Tauri app; requires a macOS host.",
+    "tags": [
+      "tauri",
+      "ios",
+      "init",
+      "mobile"
+    ],
+    "aliases": [
+      "tauri ios init"
+    ],
+    "verified": true,
+    "notes": "All iOS commands require a macOS host.",
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri ios init",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri ios init",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri ios init",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri ios init",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri ios init",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri ios init",
+        "note": "cargo tauri ios init"
+      }
+    ]
+  },
+  {
+    "id": "tauri-ios-dev",
+    "category": "tauri-develop",
+    "title": "Run a Tauri app on iOS in development",
+    "description": "Launch the app on a connected iOS device or simulator with hot reloading.",
+    "tags": [
+      "tauri",
+      "ios",
+      "dev",
+      "mobile"
+    ],
+    "aliases": [
+      "tauri ios dev"
+    ],
+    "verified": true,
+    "notes": "All iOS commands require a macOS host.",
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri ios dev",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri ios dev",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri ios dev",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri ios dev",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri ios dev",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri ios dev",
+        "note": "cargo tauri ios dev"
+      }
+    ]
+  },
+  {
+    "id": "tauri-ios-build",
+    "category": "tauri-develop",
+    "title": "Build an iOS IPA",
+    "description": "Build the app in release mode and generate an IPA; requires a macOS host.",
+    "tags": [
+      "tauri",
+      "ios",
+      "build",
+      "ipa",
+      "mobile"
+    ],
+    "aliases": [
+      "tauri ios build",
+      "build ipa"
+    ],
+    "verified": true,
+    "notes": "All iOS commands require a macOS host.",
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri ios build",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri ios build",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri ios build",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri ios build",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri ios build",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri ios build",
+        "note": "cargo tauri ios build"
+      }
+    ]
+  }
+]

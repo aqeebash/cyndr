@@ -1,0 +1,218 @@
+[
+  {
+    "id": "rake-default",
+    "category": "ruby-rake",
+    "title": "Run the default Rake task",
+    "description": "Execute the task named default in the Rakefile.",
+    "tags": [
+      "ruby",
+      "rake",
+      "task",
+      "default"
+    ],
+    "aliases": [
+      "rake",
+      "run rake"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://ruby.github.io/rake/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rake",
+        "command": "rake",
+        "note": "Runs the default task when no task is named."
+      }
+    ]
+  },
+  {
+    "id": "rake-tasks",
+    "category": "ruby-rake",
+    "title": "List documented Rake tasks",
+    "description": "Show the main tasks that have descriptions in the Rakefile.",
+    "tags": [
+      "ruby",
+      "rake",
+      "list",
+      "tasks"
+    ],
+    "aliases": [
+      "rake -T",
+      "list rake tasks"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://ruby.github.io/rake/doc/command_line_usage_rdoc.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rake",
+        "command": "rake -T",
+        "note": "Lists tasks with comments."
+      }
+    ]
+  },
+  {
+    "id": "rake-task",
+    "category": "ruby-rake",
+    "title": "Run a named Rake task",
+    "description": "Execute one specific task from the Rakefile.",
+    "tags": [
+      "ruby",
+      "rake",
+      "run",
+      "task"
+    ],
+    "aliases": [
+      "rake task",
+      "run rake task"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://ruby.github.io/rake/doc/command_line_usage_rdoc.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rake",
+        "command": "rake <task>",
+        "note": "Runs the named task."
+      }
+    ]
+  },
+  {
+    "id": "rake-rakefile",
+    "category": "ruby-rake",
+    "title": "Use a specific Rakefile",
+    "description": "Point Rake at a Rakefile other than the default.",
+    "tags": [
+      "ruby",
+      "rake",
+      "rakefile",
+      "file"
+    ],
+    "aliases": [
+      "rake -f",
+      "custom rakefile"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://ruby.github.io/rake/doc/command_line_usage_rdoc.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rake",
+        "command": "rake -f <path> <task>",
+        "note": "Uses the given file as the Rakefile."
+      }
+    ]
+  },
+  {
+    "id": "rake-dry-run",
+    "category": "ruby-rake",
+    "title": "Preview a Rake task",
+    "description": "Print the tasks that would run without executing their actions.",
+    "tags": [
+      "ruby",
+      "rake",
+      "dry run",
+      "preview"
+    ],
+    "aliases": [
+      "rake -n",
+      "dry run rake"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://ruby.github.io/rake/doc/command_line_usage_rdoc.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rake",
+        "command": "rake -n <task>",
+        "note": "Performs a dry run of the task."
+      }
+    ]
+  },
+  {
+    "id": "rake-trace",
+    "category": "ruby-rake",
+    "title": "Trace a Rake task",
+    "description": "Enable invoke and execute tracing while running a task.",
+    "tags": [
+      "ruby",
+      "rake",
+      "trace",
+      "debug"
+    ],
+    "aliases": [
+      "rake -t",
+      "trace rake task"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://ruby.github.io/rake/doc/command_line_usage_rdoc.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rake",
+        "command": "rake -t <task>",
+        "note": "Turns on task tracing and full backtraces."
+      }
+    ]
+  },
+  {
+    "id": "rake-version",
+    "category": "ruby-rake",
+    "title": "Check the Rake version",
+    "description": "Print the installed Rake version and exit.",
+    "tags": [
+      "ruby",
+      "rake",
+      "version"
+    ],
+    "aliases": [
+      "rake -V",
+      "rake version"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://ruby.github.io/rake/doc/command_line_usage_rdoc.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "rake",
+        "command": "rake -V",
+        "note": "Displays the Rake version."
+      }
+    ]
+  }
+]

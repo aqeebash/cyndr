@@ -9,7 +9,9 @@
     "packs": [
       "js",
       "nextjs",
-      "node"
+      "node",
+      "tauri",
+      "electron"
     ]
   },
   {
@@ -22,7 +24,9 @@
     "packs": [
       "js",
       "nextjs",
-      "node"
+      "node",
+      "tauri",
+      "electron"
     ]
   },
   {
@@ -34,7 +38,9 @@
     "website": "https://yarnpkg.com/cli",
     "packs": [
       "js",
-      "nextjs"
+      "nextjs",
+      "tauri",
+      "electron"
     ]
   },
   {
@@ -46,7 +52,8 @@
     "website": "https://docs.deno.com",
     "packs": [
       "js",
-      "node"
+      "node",
+      "tauri"
     ]
   },
   {
@@ -58,7 +65,9 @@
     "website": "https://docs.npmjs.com/cli",
     "packs": [
       "js",
-      "nextjs"
+      "nextjs",
+      "tauri",
+      "electron"
     ]
   },
   {
@@ -247,7 +256,8 @@
     "speedRank": 1,
     "website": "https://doc.rust-lang.org/cargo/",
     "packs": [
-      "rust"
+      "rust",
+      "tauri"
     ]
   },
   {
@@ -812,6 +822,109 @@
     "website": "https://docs.openssl.org/master/man1/openssl/",
     "packs": [
       "network"
+    ]
+  },
+  {
+    "id": "tauri-cargo",
+    "name": "cargo tauri",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 2,
+    "website": "https://v2.tauri.app/reference/cli/",
+    "packs": [
+      "tauri"
+    ]
+  },
+  {
+    "id": "electron",
+    "name": "Electron",
+    "kind": "runtime",
+    "runner": "electron",
+    "speedRank": 1,
+    "website": "https://electronjs.org/docs/latest/",
+    "packs": [
+      "electron"
+    ]
+  },
+  {
+    "id": "electron-forge",
+    "name": "Electron Forge",
+    "kind": "tool",
+    "runner": "npx electron-forge",
+    "speedRank": 2,
+    "website": "https://www.electronforge.io/cli",
+    "packs": [
+      "electron"
+    ]
+  },
+  {
+    "id": "ruby",
+    "name": "Ruby",
+    "kind": "runtime",
+    "runner": null,
+    "speedRank": 1,
+    "website": "https://www.ruby-lang.org/en/documentation/",
+    "packs": [
+      "ruby",
+      "rails"
+    ]
+  },
+  {
+    "id": "irb",
+    "name": "IRB",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 2,
+    "website": "https://docs.ruby-lang.org/en/3.4/",
+    "packs": [
+      "ruby"
+    ]
+  },
+  {
+    "id": "gem",
+    "name": "RubyGems",
+    "kind": "package-manager",
+    "runner": null,
+    "speedRank": 1,
+    "website": "https://guides.rubygems.org/command-reference/",
+    "packs": [
+      "ruby",
+      "rails"
+    ]
+  },
+  {
+    "id": "bundler",
+    "name": "Bundler",
+    "kind": "package-manager",
+    "runner": "bundle exec",
+    "speedRank": 2,
+    "website": "https://bundler.io/",
+    "packs": [
+      "ruby",
+      "rails"
+    ]
+  },
+  {
+    "id": "rake",
+    "name": "Rake",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 3,
+    "website": "https://ruby.github.io/rake/",
+    "packs": [
+      "ruby",
+      "rails"
+    ]
+  },
+  {
+    "id": "rails",
+    "name": "Rails CLI",
+    "kind": "tool",
+    "runner": "bin/rails",
+    "speedRank": 1,
+    "website": "https://guides.rubyonrails.org/command_line.html",
+    "packs": [
+      "rails"
     ]
   }
 ]

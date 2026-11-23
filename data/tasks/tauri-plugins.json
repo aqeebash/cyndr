@@ -1,0 +1,557 @@
+[
+  {
+    "id": "tauri-add-plugin",
+    "category": "tauri-plugins",
+    "title": "Add a Tauri plugin",
+    "description": "Install and configure a Tauri plugin in the project.",
+    "tags": [
+      "tauri",
+      "plugin",
+      "add"
+    ],
+    "aliases": [
+      "tauri add plugin",
+      "add tauri plugin"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri add <plugin>",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri add <plugin>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri add <plugin>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri add <plugin>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri add <plugin>",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri add <plugin>",
+        "note": "Runs the globally installed Cargo-based CLI."
+      }
+    ]
+  },
+  {
+    "id": "tauri-remove-plugin",
+    "category": "tauri-plugins",
+    "title": "Remove a Tauri plugin",
+    "description": "Remove a plugin from the project configuration and dependencies.",
+    "tags": [
+      "tauri",
+      "plugin",
+      "remove"
+    ],
+    "aliases": [
+      "tauri remove plugin"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri remove <plugin>",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri remove <plugin>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri remove <plugin>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri remove <plugin>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri remove <plugin>",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri remove <plugin>",
+        "note": "Runs the globally installed Cargo-based CLI."
+      }
+    ]
+  },
+  {
+    "id": "tauri-plugin-new",
+    "category": "tauri-plugins",
+    "title": "Create a new Tauri plugin",
+    "description": "Scaffold a standalone Tauri plugin project.",
+    "tags": [
+      "tauri",
+      "plugin",
+      "new",
+      "scaffold"
+    ],
+    "aliases": [
+      "tauri plugin new",
+      "new tauri plugin"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri plugin new <name>",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri plugin new <name>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri plugin new <name>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri plugin new <name>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri plugin new <name>",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri plugin new <name>",
+        "note": "Runs the globally installed Cargo-based CLI."
+      }
+    ]
+  },
+  {
+    "id": "tauri-icons",
+    "category": "tauri-plugins",
+    "title": "Generate app icons",
+    "description": "Create all platform icons from a source PNG or SVG.",
+    "tags": [
+      "tauri",
+      "icon",
+      "icons",
+      "assets"
+    ],
+    "aliases": [
+      "tauri icon",
+      "generate tauri icons"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri icon <path>",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri icon <path>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri icon <path>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri icon <path>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri icon <path>",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri icon <path>",
+        "note": "Runs the globally installed Cargo-based CLI."
+      }
+    ]
+  },
+  {
+    "id": "tauri-signer-generate",
+    "category": "tauri-plugins",
+    "title": "Generate an updater signing key",
+    "description": "Create a new key pair for signing updater artifacts.",
+    "tags": [
+      "tauri",
+      "signer",
+      "key",
+      "updater"
+    ],
+    "aliases": [
+      "tauri signer generate",
+      "generate signing key"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri signer generate -w <path>",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri signer generate -w <path>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri signer generate -w <path>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri signer generate -w <path>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri signer generate -w <path>",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri signer generate -w <path>",
+        "note": "Runs the globally installed Cargo-based CLI."
+      }
+    ]
+  },
+  {
+    "id": "tauri-signer-sign",
+    "category": "tauri-plugins",
+    "title": "Sign a file",
+    "description": "Sign an updater artifact with an existing private key.",
+    "tags": [
+      "tauri",
+      "signer",
+      "sign",
+      "updater"
+    ],
+    "aliases": [
+      "tauri signer sign",
+      "sign file"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri signer sign <file> -f <key-path>",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri signer sign <file> -f <key-path>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri signer sign <file> -f <key-path>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri signer sign <file> -f <key-path>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri signer sign <file> -f <key-path>",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri signer sign <file> -f <key-path>",
+        "note": "Runs the globally installed Cargo-based CLI."
+      }
+    ]
+  },
+  {
+    "id": "tauri-completions",
+    "category": "tauri-plugins",
+    "title": "Generate shell completions",
+    "description": "Print or write Tauri CLI completions for a shell.",
+    "tags": [
+      "tauri",
+      "completions",
+      "shell"
+    ],
+    "aliases": [
+      "tauri completions",
+      "shell completions"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri completions --shell <shell>",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri completions --shell <shell>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri completions --shell <shell>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri completions --shell <shell>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri completions --shell <shell>",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri completions --shell <shell>",
+        "note": "Runs the globally installed Cargo-based CLI."
+      }
+    ]
+  },
+  {
+    "id": "tauri-permission-new",
+    "category": "tauri-plugins",
+    "title": "Create a permission file",
+    "description": "Define a new permission for an app or plugin.",
+    "tags": [
+      "tauri",
+      "permission",
+      "security"
+    ],
+    "aliases": [
+      "tauri permission new",
+      "new permission"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri permission new <identifier>",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri permission new <identifier>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri permission new <identifier>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri permission new <identifier>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri permission new <identifier>",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri permission new <identifier>",
+        "note": "Runs the globally installed Cargo-based CLI."
+      }
+    ]
+  },
+  {
+    "id": "tauri-capability-new",
+    "category": "tauri-plugins",
+    "title": "Create a capability file",
+    "description": "Scaffold a capability that groups permissions for a window.",
+    "tags": [
+      "tauri",
+      "capability",
+      "permission",
+      "security"
+    ],
+    "aliases": [
+      "tauri capability new",
+      "new capability"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri capability new <identifier>",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri capability new <identifier>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri capability new <identifier>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri capability new <identifier>",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri capability new <identifier>",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri capability new <identifier>",
+        "note": "Runs the globally installed Cargo-based CLI."
+      }
+    ]
+  },
+  {
+    "id": "tauri-migrate",
+    "category": "tauri-plugins",
+    "title": "Migrate from Tauri v1 to v2",
+    "description": "Update a v1 project to the v2 configuration format.",
+    "tags": [
+      "tauri",
+      "migrate",
+      "upgrade",
+      "v2"
+    ],
+    "aliases": [
+      "tauri migrate",
+      "upgrade tauri"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri migrate",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri migrate",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri migrate",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri migrate",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri migrate",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri migrate",
+        "note": "Runs the globally installed Cargo-based CLI."
+      }
+    ]
+  }
+]

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "tauri-install-cli",
+    "category": "tauri-setup",
+    "title": "Install the Tauri CLI",
+    "description": "Add the Tauri 2 CLI to a project as a development dependency.",
+    "tags": [
+      "tauri",
+      "cli",
+      "install",
+      "setup"
+    ],
+    "aliases": [
+      "install tauri cli",
+      "tauri install"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/start/create-project/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm install --save-dev @tauri-apps/cli@latest",
+        "note": "Installs the npm-distributed CLI."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm add -D @tauri-apps/cli@latest",
+        "note": "Installs the npm-distributed CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn add -D @tauri-apps/cli@latest",
+        "note": "Installs the npm-distributed CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun add -D @tauri-apps/cli@latest",
+        "note": "Installs the npm-distributed CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno add -D npm:@tauri-apps/cli@latest",
+        "note": "Installs the npm package through Deno."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo install tauri-cli --version \"^2.0.0\" --locked",
+        "note": "Installs the CLI globally from crates.io."
+      }
+    ]
+  },
+  {
+    "id": "tauri-create-project",
+    "category": "tauri-setup",
+    "title": "Create a new Tauri project",
+    "description": "Scaffold a new desktop app with the create-tauri-app templates.",
+    "tags": [
+      "tauri",
+      "create",
+      "scaffold",
+      "new"
+    ],
+    "aliases": [
+      "create tauri app",
+      "new tauri project"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/start/create-project/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm create tauri-app@latest",
+        "note": "Uses the npm initializer."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm create tauri-app",
+        "note": "Uses the pnpm initializer."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn create tauri-app",
+        "note": "Uses the Yarn initializer."
+      },
+      {
+        "manager": "bun",
+        "command": "bun create tauri-app",
+        "note": "Uses the Bun initializer."
+      },
+      {
+        "manager": "deno",
+        "command": "deno run -A npm:create-tauri-app",
+        "note": "Runs the initializer with Deno."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo create-tauri-app",
+        "note": "Requires `cargo install create-tauri-app --locked` first."
+      }
+    ]
+  },
+  {
+    "id": "tauri-init-existing",
+    "category": "tauri-setup",
+    "title": "Add Tauri to an existing frontend",
+    "description": "Initialize the Rust backend and Tauri configuration in an existing project.",
+    "tags": [
+      "tauri",
+      "init",
+      "existing",
+      "setup"
+    ],
+    "aliases": [
+      "tauri init",
+      "add tauri to project"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/start/create-project/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri init",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri init",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri init",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri init",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri init",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri init",
+        "note": "Runs the globally installed Cargo-based CLI."
+      }
+    ]
+  },
+  {
+    "id": "tauri-init-ci",
+    "category": "tauri-setup",
+    "title": "Initialize Tauri without prompts",
+    "description": "Run the Tauri initializer in non-interactive environments.",
+    "tags": [
+      "tauri",
+      "init",
+      "ci",
+      "noninteractive"
+    ],
+    "aliases": [
+      "tauri init ci",
+      "non interactive tauri init"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri init --ci",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri init --ci",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri init --ci",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri init --ci",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri init --ci",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri init --ci",
+        "note": "Runs the globally installed Cargo-based CLI."
+      }
+    ]
+  },
+  {
+    "id": "tauri-info",
+    "category": "tauri-setup",
+    "title": "Check the Tauri environment",
+    "description": "Print Rust, Node.js and project configuration details for debugging.",
+    "tags": [
+      "tauri",
+      "info",
+      "environment",
+      "diagnostics"
+    ],
+    "aliases": [
+      "tauri info",
+      "check tauri environment"
+    ],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://v2.tauri.app/reference/cli/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "npm",
+        "command": "npm run tauri info",
+        "note": "Runs the locally installed Tauri CLI through an npm script."
+      },
+      {
+        "manager": "pnpm",
+        "command": "pnpm tauri info",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "yarn",
+        "command": "yarn tauri info",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "bun",
+        "command": "bun tauri info",
+        "note": "Runs the locally installed Tauri CLI."
+      },
+      {
+        "manager": "deno",
+        "command": "deno task tauri info",
+        "note": "Runs the CLI through a Deno task."
+      },
+      {
+        "manager": "tauri-cargo",
+        "command": "cargo tauri info",
+        "note": "Runs the globally installed Cargo-based CLI."
+      }
+    ]
+  }
+]

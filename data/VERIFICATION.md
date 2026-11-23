@@ -190,3 +190,21 @@ Method: each command was compared against the official documentation page for it
 - `-ngl` accepted values for llama-cli beyond a number were not confirmed (server accepts number/auto/all).
 - `llama-server-chat` JSON body is the standard OpenAI shape; endpoint path confirmed, body not re-read in full.
 - Newly added language/shell commands were audited against official docs on 2026-11-22, but platform/version-specific behavior (especially Windows cmd quoting, PowerShell aliases, distro package managers) should get periodic spot checks when upstream docs change.
+
+## 2026-11-23 Tauri, Electron, Ruby and Rails packs
+
+Four new offline packs were added: `tauri` (26 commands), `electron` (18), `ruby` (34) and `rails` (42). Existing packs and command content were not changed; existing npm/pnpm/Yarn/Bun/Deno/Cargo managers were only extended with membership in the new packs.
+
+### Official docs checked
+
+| Pack | Official docs |
+|---|---|
+| Tauri | https://v2.tauri.app/reference/cli/ , https://v2.tauri.app/start/create-project/ |
+| Electron | https://electronjs.org/docs/latest/tutorial/installation , https://electronjs.org/docs/latest/tutorial/tutorial-first-app , https://electronjs.org/docs/latest/tutorial/tutorial-packaging , https://electronjs.org/docs/latest/tutorial/application-distribution |
+| Electron Forge | https://www.electronforge.io/cli , https://www.electronforge.io/import-existing-project |
+| RubyGems / Bundler | https://guides.rubygems.org/command-reference/ , https://guides.rubygems.org/command-reference/bundle/ |
+| Rake | https://ruby.github.io/rake/ , https://ruby.github.io/rake/doc/command_line_usage_rdoc.html |
+| Ruby / IRB | https://www.ruby-lang.org/en/documentation/quickstart/ |
+| Rails | https://guides.rubyonrails.org/command_line.html , https://guides.rubyonrails.org/getting_started.html |
+
+Every command confirmed in those references is marked `verified: true` with `verifiedOn: "2026-11-23"` and a `verified-docs` record. Five Ruby interpreter/ri tasks (`ruby-version`, `ruby-run-script`, `ruby-run-code`, `ruby-check-syntax`, `ruby-ri`) remain `verified: false` because a matching official command-line reference was not reached in this pass. Speed ranks are editorial ("typically faster"), never benchmarks.

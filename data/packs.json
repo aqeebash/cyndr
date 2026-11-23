@@ -410,5 +410,65 @@
       "Initial offline command pack."
     ],
     "commandCount": 6
+  },
+  {
+    "id": "tauri",
+    "name": "Tauri",
+    "description": "Tauri 2 CLI: setup, desktop and mobile builds, plugins and signing.",
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://v2.tauri.app/reference/cli/",
+    "changelog": [
+      "Initial offline command pack."
+    ],
+    "commandCount": 26
+  },
+  {
+    "id": "electron",
+    "name": "Electron",
+    "description": "Electron and Electron Forge: install, develop, package, make and publish.",
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://www.electronforge.io/cli",
+    "changelog": [
+      "Initial offline command pack."
+    ],
+    "commandCount": 18
+  },
+  {
+    "id": "ruby",
+    "name": "Ruby",
+    "description": "Ruby, RubyGems, Bundler and Rake commands.",
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://guides.rubygems.org/command-reference/",
+    "changelog": [
+      "Initial offline command pack."
+    ],
+    "commandCount": 34
+  },
+  {
+    "id": "rails",
+    "name": "Ruby on Rails",
+    "description": "Rails CLI: apps, generators, database, testing and assets.",
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://guides.rubyonrails.org/command_line.html",
+    "changelog": [
+      "Initial offline command pack."
+    ],
+    "commandCount": 42
   }
 ]
