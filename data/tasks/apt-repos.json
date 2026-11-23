@@ -6,7 +6,15 @@
     "description": "Registers a Launchpad PPA and updates apt package lists.",
     "tags": ["apt", "ubuntu", "ppa", "repository", "sources"],
     "aliases": ["add ppa", "add apt repository", "add-apt-repository"],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://manpages.ubuntu.com/manpages/jammy/man1/add-apt-repository.1.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://manpages.ubuntu.com/manpages/jammy/man1/add-apt-repository.1.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "apt",
@@ -15,15 +23,17 @@
         "note": "PPA support is Ubuntu-specific and add-apt-repository may need the software-properties-common package.",
         "safety": "modifying",
         "verification": {
-          "status": "unverified"
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://manpages.ubuntu.com/manpages/jammy/man1/add-apt-repository.1.html",
+          "verifiedOn": "2026-11-23"
         }
       }
     ],
-    "warnings": ["Only add repositories you trust; packages from a PPA can run with root privileges when installed."],
-    "safety": "modifying",
-    "verification": {
-      "status": "unverified"
-    }
+    "warnings": [
+      "Only add repositories you trust; packages from a PPA can run with root privileges when installed."
+    ],
+    "safety": "modifying"
   },
   {
     "id": "apt-keyring-add",
@@ -32,7 +42,18 @@
     "description": "Downloads an ASCII-armored key and stores it as a dedicated apt keyring.",
     "tags": ["apt", "keyring", "gpg", "repository", "signing key"],
     "aliases": ["add apt key", "add repository key", "apt keyring"],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": [
+      "https://manpages.ubuntu.com/manpages/jammy/man8/apt-key.8.html",
+      "https://manpages.ubuntu.com/manpages/jammy/man5/sources.list.5.html"
+    ],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://manpages.ubuntu.com/manpages/jammy/man8/apt-key.8.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "apt",
@@ -41,14 +62,16 @@
         "note": "Use a vendor-provided ASCII-armored key URL; this replaces the deprecated apt-key workflow.",
         "safety": "modifying",
         "verification": {
-          "status": "unverified"
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://manpages.ubuntu.com/manpages/jammy/man8/apt-key.8.html",
+          "verifiedOn": "2026-11-23"
         }
       }
     ],
-    "warnings": ["Verify the key fingerprint out of band; trusting the wrong key can allow attacker-supplied packages to install."],
-    "safety": "modifying",
-    "verification": {
-      "status": "unverified"
-    }
+    "warnings": [
+      "Verify the key fingerprint out of band; trusting the wrong key can allow attacker-supplied packages to install."
+    ],
+    "safety": "modifying"
   }
 ]
