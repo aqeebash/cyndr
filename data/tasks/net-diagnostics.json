@@ -67,8 +67,15 @@
     "description": "Shows the network hops between your machine and a remote host.",
     "tags": ["diagnostics", "traceroute", "routing", "hops"],
     "aliases": ["traceroute host", "network path"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://man.openbsd.org/traceroute"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://man.openbsd.org/traceroute",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "traceroute",
