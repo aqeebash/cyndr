@@ -6,8 +6,15 @@
     "description": "Runs the interactive AWS CLI configuration wizard for a named profile.",
     "tags": ["aws", "configure", "profile", "credentials"],
     "aliases": ["aws configure", "set aws profile"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://docs.aws.amazon.com/cli/latest/reference/configure/index.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.aws.amazon.com/cli/latest/reference/configure/index.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "aws",
@@ -26,8 +33,15 @@
     "description": "Lists the configuration values the AWS CLI is currently using.",
     "tags": ["aws", "configure", "list", "debug"],
     "aliases": ["aws config check", "show aws settings"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://docs.aws.amazon.com/cli/latest/reference/configure/index.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.aws.amazon.com/cli/latest/reference/configure/index.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "aws",
@@ -46,8 +60,15 @@
     "description": "Writes a default AWS Region into a named profile.",
     "tags": ["aws", "configure", "region", "settings"],
     "aliases": ["set aws region"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://docs.aws.amazon.com/cli/latest/reference/configure/index.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.aws.amazon.com/cli/latest/reference/configure/index.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "aws",
