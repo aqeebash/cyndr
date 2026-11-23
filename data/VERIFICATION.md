@@ -204,7 +204,8 @@ Four new offline packs were added: `tauri` (26 commands), `electron` (18), `ruby
 | Electron Forge | https://www.electronforge.io/cli , https://www.electronforge.io/import-existing-project |
 | RubyGems / Bundler | https://guides.rubygems.org/command-reference/ , https://guides.rubygems.org/command-reference/bundle/ |
 | Rake | https://ruby.github.io/rake/ , https://ruby.github.io/rake/doc/command_line_usage_rdoc.html |
-| Ruby / IRB | https://www.ruby-lang.org/en/documentation/quickstart/ |
+| Ruby / IRB | https://www.ruby-lang.org/en/documentation/quickstart/ , https://docs.ruby-lang.org/en/3.4/ruby/options_md.html |
+| Ruby `ri` | https://ruby.github.io/rdoc/RI_md.html |
 | Rails | https://guides.rubyonrails.org/command_line.html , https://guides.rubyonrails.org/getting_started.html |
 
-Every command confirmed in those references is marked `verified: true` with `verifiedOn: "2026-11-23"` and a `verified-docs` record. Five Ruby interpreter/ri tasks (`ruby-version`, `ruby-run-script`, `ruby-run-code`, `ruby-check-syntax`, `ruby-ri`) remain `verified: false` because a matching official command-line reference was not reached in this pass. Speed ranks are editorial ("typically faster"), never benchmarks.
+Every command in these packs is now marked `verified: true` with `verifiedOn: "2026-11-23"` and a `verified-docs` record. The Ruby options page confirms `ruby -v`, `ruby -e '<code>'`, `ruby -c <path>`, and script-file invocation (`ruby t.rb`); the RDoc `ri` page confirms `ri <name>` for class/module lookup. No commands were changed in this verification pass. Speed ranks are editorial ("typically faster"), never benchmarks.

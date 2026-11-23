@@ -13,11 +13,13 @@
       "ruby -v",
       "check ruby version"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-23",
     "verification": {
-      "status": "unverified",
-      "method": "none",
-      "notes": "Not yet matched to an official command-line reference."
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.ruby-lang.org/en/3.4/ruby/options_md.html",
+      "verifiedOn": "2026-11-23"
     },
     "variants": [
       {
@@ -41,11 +43,13 @@
       "run ruby file",
       "ruby script"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-23",
     "verification": {
-      "status": "unverified",
-      "method": "none",
-      "notes": "Not yet matched to an official command-line reference."
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.ruby-lang.org/en/3.4/ruby/options_md.html",
+      "verifiedOn": "2026-11-23"
     },
     "variants": [
       {
@@ -70,11 +74,13 @@
       "ruby -e",
       "inline ruby"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-23",
     "verification": {
-      "status": "unverified",
-      "method": "none",
-      "notes": "Not yet matched to an official command-line reference."
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.ruby-lang.org/en/3.4/ruby/options_md.html",
+      "verifiedOn": "2026-11-23"
     },
     "variants": [
       {
@@ -99,11 +105,13 @@
       "ruby -c",
       "check ruby syntax"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-23",
     "verification": {
-      "status": "unverified",
-      "method": "none",
-      "notes": "Not yet matched to an official command-line reference."
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.ruby-lang.org/en/3.4/ruby/options_md.html",
+      "verifiedOn": "2026-11-23"
     },
     "variants": [
       {
@@ -159,11 +167,13 @@
       "ri",
       "ruby docs"
     ],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-23",
     "verification": {
-      "status": "unverified",
-      "method": "none",
-      "notes": "Not yet matched to an official command-line reference."
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://ruby.github.io/rdoc/RI_md.html",
+      "verifiedOn": "2026-11-23"
     },
     "variants": [
       {
