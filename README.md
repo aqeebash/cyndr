@@ -32,6 +32,10 @@ The seed data was written from general knowledge and has **not** been checked ag
 1. PWA (installable from the browser, works offline after first load).
 2. Tauri 2 desktop installers (.dmg / .exe) built by GitHub Actions. Unsigned at first, so users click through the first-launch warning on macOS ("Open Anyway") and Windows (SmartScreen: "More info" then "Run anyway").
 
+## Release builds
+
+Push a tag matching `v*` (or trigger **Release** manually in the Actions tab) to build macOS (Apple Silicon and Intel) and Windows installers. The workflow creates a **draft** GitHub release containing the `.dmg` and `.exe` / `.msi` files; review it, then publish when ready. Each build is also uploaded as a workflow artifact.
+
 ## Desktop build
 
 The desktop app is the same Vite build wrapped in Tauri 2 (`src-tauri/`).
