@@ -6,8 +6,15 @@
     "description": "Lists objects in a bucket, optionally recursing into prefixes.",
     "tags": ["aws", "s3", "list", "objects"],
     "aliases": ["ls s3 bucket", "show bucket contents"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://docs.aws.amazon.com/cli/latest/reference/s3/ls.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.aws.amazon.com/cli/latest/reference/s3/ls.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "aws",
@@ -26,8 +33,15 @@
     "description": "Copies a local file into an S3 bucket under a chosen key.",
     "tags": ["aws", "s3", "upload", "copy"],
     "aliases": ["s3 put", "upload to bucket"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://docs.aws.amazon.com/cli/latest/reference/s3/cp.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.aws.amazon.com/cli/latest/reference/s3/cp.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "aws",
@@ -46,8 +60,15 @@
     "description": "Mirrors a local directory into a bucket prefix.",
     "tags": ["aws", "s3", "sync", "mirror"],
     "aliases": ["s3 mirror", "sync bucket"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "aws",
