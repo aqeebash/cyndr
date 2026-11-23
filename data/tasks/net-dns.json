@@ -68,8 +68,15 @@
     "description": "Shows the MX records that handle email for a domain.",
     "tags": ["dns", "dig", "nslookup", "mx", "email"],
     "aliases": ["dig MX", "mail exchanger lookup"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://bind9.readthedocs.io/en/latest/manpages.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://bind9.readthedocs.io/en/latest/manpages.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "dig",
@@ -96,8 +103,15 @@
     "description": "Finds the hostname associated with an IP address via PTR records.",
     "tags": ["dns", "dig", "nslookup", "ptr", "reverse"],
     "aliases": ["reverse dns", "PTR lookup"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://bind9.readthedocs.io/en/latest/manpages.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://bind9.readthedocs.io/en/latest/manpages.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "dig",
