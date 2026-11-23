@@ -6,8 +6,15 @@
     "description": "Streams new log events from a CloudWatch Logs group.",
     "tags": ["aws", "cloudwatch", "logs", "tail"],
     "aliases": ["follow cloudwatch logs", "logs tail"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://docs.aws.amazon.com/cli/latest/reference/logs/tail.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.aws.amazon.com/cli/latest/reference/logs/tail.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "aws",
@@ -26,8 +33,15 @@
     "description": "Searches a log group using a CloudWatch filter pattern.",
     "tags": ["aws", "cloudwatch", "logs", "filter"],
     "aliases": ["search cloudwatch logs"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://docs.aws.amazon.com/cli/latest/reference/logs/filter-log-events.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.aws.amazon.com/cli/latest/reference/logs/filter-log-events.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "aws",
@@ -46,8 +60,18 @@
     "description": "Shows the log groups available in the current Region.",
     "tags": ["aws", "cloudwatch", "logs", "list"],
     "aliases": ["show log groups"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": [
+      "https://docs.aws.amazon.com/cli/latest/reference/logs/describe-log-groups.html",
+      "https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html"
+    ],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.aws.amazon.com/cli/latest/reference/logs/describe-log-groups.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "aws",
