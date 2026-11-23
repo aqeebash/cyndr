@@ -6,8 +6,15 @@
     "description": "Prints the full details of a local X.509 certificate.",
     "tags": ["openssl", "certificate", "x509", "inspect"],
     "aliases": ["show certificate", "decode cert"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://docs.openssl.org/master/man1/openssl-x509/"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.openssl.org/master/man1/openssl-x509/",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "openssl",
@@ -26,8 +33,15 @@
     "description": "Checks a certificate against a trusted CA certificate.",
     "tags": ["openssl", "certificate", "verify", "ca"],
     "aliases": ["check certificate chain", "openssl verify"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://docs.openssl.org/master/man1/openssl-verify/"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.openssl.org/master/man1/openssl-verify/",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "openssl",
@@ -46,8 +60,15 @@
     "description": "Creates a new RSA private key with OpenSSL.",
     "tags": ["openssl", "key", "rsa", "generate"],
     "aliases": ["new private key", "genpkey"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://docs.openssl.org/master/man1/openssl-genpkey/"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.openssl.org/master/man1/openssl-genpkey/",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "openssl",
@@ -66,8 +87,15 @@
     "description": "Connects to a TLS service and displays its certificate details.",
     "tags": ["openssl", "tls", "ssl", "s_client", "remote"],
     "aliases": ["check remote cert", "openssl s_client"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://docs.openssl.org/master/man1/openssl-s_client/"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.openssl.org/master/man1/openssl-s_client/",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "openssl",
