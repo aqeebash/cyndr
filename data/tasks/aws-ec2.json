@@ -6,8 +6,18 @@
     "description": "Shows EC2 instance ids, types and states in a compact table.",
     "tags": ["aws", "ec2", "list", "instances"],
     "aliases": ["show instances", "ec2 describe"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": [
+      "https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instances.html",
+      "https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html"
+    ],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instances.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "aws",
@@ -26,8 +36,15 @@
     "description": "Starts a stopped EC2 instance.",
     "tags": ["aws", "ec2", "start", "power"],
     "aliases": ["power on instance"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://docs.aws.amazon.com/cli/latest/reference/ec2/start-instances.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.aws.amazon.com/cli/latest/reference/ec2/start-instances.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "aws",
@@ -46,8 +63,15 @@
     "description": "Stops a running EC2 instance without terminating it.",
     "tags": ["aws", "ec2", "stop", "power"],
     "aliases": ["power off instance"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://docs.aws.amazon.com/cli/latest/reference/ec2/stop-instances.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.aws.amazon.com/cli/latest/reference/ec2/stop-instances.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "aws",
