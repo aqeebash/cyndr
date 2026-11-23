@@ -40,9 +40,26 @@ describe('backup validation', () => {
   });
 
   it('rejects an unsupported version', () => {
-    const backup = { ...createBackup(DEFAULT_PREFERENCES, [], []), version: 3 };
+    const backup = { ...createBackup(DEFAULT_PREFERENCES, [], []), version: BACKUP_VERSION + 1 };
 
     expect(() => parseBackup(JSON.stringify(backup))).toThrow(/Unsupported backup version/);
+  });
+
+  it('migrates a v2 backup without losing user data', () => {
+    const legacy = {
+      version: 2,
+      preferences: DEFAULT_PREFERENCES,
+      favorites: ['task:install-frozen'],
+      snippets: [snippet('a', 'Legacy command')],
+    };
+    const migrated = parseBackup(JSON.stringify(legacy));
+
+    expect(migrated.version).toBe(BACKUP_VERSION);
+    expect(migrated.favorites).toEqual(legacy.favorites);
+    expect(migrated.snippets).toEqual(legacy.snippets);
+    expect(migrated.templates).toEqual([]);
+    expect(migrated.collections).toEqual([]);
+    expect(migrated.workflows).toEqual([]);
   });
 
   it('rejects invalid preferences, favorites and snippets', () => {

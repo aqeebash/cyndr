@@ -1,4 +1,7 @@
-import type { Category, Manager, Pack, PackOrdering, Task } from '../data/types';
+import type { Category, Flag, Manager, Pack, PackOrdering, Task } from '../data/types';
+
+/** Sentinel for searching and browsing every bundled pack at once. */
+export const ALL_PACKS_ID = 'all';
 
 /** The pack marked `default` in packs.json, falling back to the first one. */
 export function defaultPackId(packs: Pack[]): string {
@@ -7,16 +10,17 @@ export function defaultPackId(packs: Pack[]): string {
 
 /** Resolves a stored pack id to one that exists, falling back to the default pack. */
 export function resolvePackId(packs: Pack[], packId: string): string {
+  if (packId === ALL_PACKS_ID) return ALL_PACKS_ID;
   return packs.find((pack) => pack.id === packId)?.id ?? defaultPackId(packs);
 }
 
 export function categoriesInPack(categories: Category[], packId: string): Category[] {
-  if (!packId) return categories;
+  if (!packId || packId === ALL_PACKS_ID) return categories;
   return categories.filter((category) => category.pack === packId);
 }
 
 export function tasksInPack(tasks: Task[], categories: Category[], packId: string): Task[] {
-  if (!packId) return tasks;
+  if (!packId || packId === ALL_PACKS_ID) return tasks;
   const categoryIds = new Set(
     categories.filter((category) => category.pack === packId).map((category) => category.id),
   );
@@ -50,6 +54,67 @@ export function managerIdsInTasks(tasks: Task[]): string[] {
   }
 
   return ids;
+}
+
+export interface PackStats {
+  commandCount: number;
+  variantCount: number;
+  managerCount: number;
+  categoryCount: number;
+  verifiedCount: number;
+  flagCount: number;
+}
+
+/** Aggregate pack metadata from bundled data. Kept out of components so views stay presentational. */
+export function statsForPacks(
+  packs: Pack[],
+  tasks: Task[],
+  categories: Category[],
+  flags: Flag[] = [],
+): Record<string, PackStats> {
+  const stats: Record<string, PackStats> = Object.fromEntries(
+    packs.map((pack) => [
+      pack.id,
+      {
+        commandCount: 0,
+        variantCount: 0,
+        managerCount: 0,
+        categoryCount: 0,
+        verifiedCount: 0,
+        flagCount: 0,
+      },
+    ]),
+  );
+  const packIdByCategory = new Map(categories.map((category) => [category.id, category.pack]));
+  const managersByPack = new Map<string, Set<string>>();
+
+  for (const task of tasks) {
+    const packId = packIdByCategory.get(task.category);
+    if (!packId) continue;
+    const entry = stats[packId];
+    if (!entry) continue;
+
+    entry.commandCount += 1;
+    entry.variantCount += task.variants.length;
+    if (task.verified) entry.verifiedCount += 1;
+    const managerSet = managersByPack.get(packId) ?? new Set<string>();
+    for (const variant of task.variants) managerSet.add(variant.manager);
+    managersByPack.set(packId, managerSet);
+  }
+
+  for (const category of categories) {
+    const entry = stats[category.pack];
+    if (entry) entry.categoryCount += 1;
+  }
+  for (const flag of flags) {
+    const entry = stats[flag.pack];
+    if (entry) entry.flagCount += 1;
+  }
+  for (const pack of packs) {
+    stats[pack.id].managerCount = managersByPack.get(pack.id)?.size ?? 0;
+  }
+
+  return stats;
 }
 
 /** Chips are derived from visible tasks, never from every entry in managers.json. */

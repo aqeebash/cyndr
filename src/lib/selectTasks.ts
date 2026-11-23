@@ -1,7 +1,7 @@
 import type { Category, Manager, Pack, PackOrdering, Task, Variant } from '../data/types';
 import { search, searchSnippets } from '../search';
 import { sortVariants } from '../search/ranking';
-import { orderingForTask, packIdForTask } from './packs';
+import { ALL_PACKS_ID, orderingForTask, packIdForTask } from './packs';
 import type { VerifiedFilter } from './preferences';
 import { parseFavoriteKey } from './favorites';
 import { MY_COMMANDS_CATEGORY, type Snippet } from './snippets';
@@ -45,6 +45,8 @@ export interface SelectorInput {
   snippets: Snippet[];
   favorites: string[];
   preferredManagers?: string[];
+  /** Task ids the user has opened recently; a small ranking signal only. */
+  usage?: Record<string, number>;
 }
 
 export interface SelectorResult {
@@ -145,7 +147,7 @@ function applyVerified(views: TaskView[], filter: VerifiedFilter): TaskView[] {
 
 /** 3. Pack. Search is universal across packs; browsing stays scoped to the active pack. */
 function applyPack(views: TaskView[], packId: string, query: string): TaskView[] {
-  if (!packId || query.trim().length > 0) return views;
+  if (!packId || packId === ALL_PACKS_ID || query.trim().length > 0) return views;
   return views.filter((view) => view.kind === 'snippet' || view.packId === packId);
 }
 
@@ -178,6 +180,7 @@ function applySearch(
   views: TaskView[],
   query: string,
   categories: Category[],
+  signals: { favorites: string[]; usage: Record<string, number> },
 ): TaskView[] {
   if (query.trim().length === 0) return orderByCategory(views, categories);
 
@@ -198,7 +201,10 @@ function applySearch(
   }
 
   const taskRanks = new Map(
-    search(query, { tasks: tasksForIndex, categories }).map((task, rank) => [task.id, rank]),
+    search(query, { tasks: tasksForIndex, categories, signals }).map((task, rank) => [
+      task.id,
+      rank,
+    ]),
   );
   const snippetRanks = new Map(
     searchSnippets(query, snippetsForIndex).map((snippet, rank) => [snippet.id, rank]),
@@ -264,9 +270,10 @@ export function selectTasks(input: SelectorInput): SelectorResult {
   const scoped = scopeViews(input);
   const verified = applyVerified(scoped, input.filters.verifiedFilter);
   const packed = applyPack(verified, input.filters.packId, input.filters.query);
-  const searchedWithoutCategory = applySearch(packed, input.filters.query, input.categories);
+  const signals = { favorites: input.favorites, usage: input.usage ?? {} };
+  const searchedWithoutCategory = applySearch(packed, input.filters.query, input.categories, signals);
   const withCategory = applyCategory(packed, input.filters.category);
-  const searched = applySearch(withCategory, input.filters.query, input.categories);
+  const searched = applySearch(withCategory, input.filters.query, input.categories, signals);
 
   const allManagers = input.managers;
   const selectedManagers = effectiveManagers(input.filters.managers, allManagers);
