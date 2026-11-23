@@ -1,5 +1,5 @@
 import { Plus } from 'lucide-react';
-import type { UserData } from '../lib/backup';
+import type { BackupExtras, UserData } from '../lib/backup';
 import type { EditorState } from '../lib/editor';
 import type { Preferences } from '../lib/preferences';
 import type { Snippet, SnippetInput } from '../lib/snippets';
@@ -17,6 +17,7 @@ interface AddCommandCardProps {
   preferences: Preferences;
   favorites: string[];
   snippets: Snippet[];
+  extras?: BackupExtras;
   onImport: (data: UserData) => void;
 }
 
@@ -30,6 +31,7 @@ export function AddCommandCard({
   preferences,
   favorites,
   snippets,
+  extras,
   onImport,
 }: AddCommandCardProps) {
   const expanded = editor !== null;
@@ -75,6 +77,7 @@ export function AddCommandCard({
             preferences={preferences}
             favorites={favorites}
             snippets={snippets}
+            extras={extras}
             onImport={onImport}
           />
         </div>

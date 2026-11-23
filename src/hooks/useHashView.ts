@@ -1,39 +1,80 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { ViewMode } from '../lib/selectTasks';
 
-const VALID_VIEWS: ViewMode[] = ['browse', 'favorites', 'mine'];
+export type AppView =
+  | 'browse'
+  | 'favorites'
+  | 'mine'
+  | 'flags'
+  | 'builder'
+  | 'templates'
+  | 'collections'
+  | 'workflows'
+  | 'packs'
+  | 'settings'
+  | 'command';
 
-export function viewFromHash(hash: string): ViewMode {
-  const match = /^#\/(browse|favorites|mine)$/.exec(hash);
-  return match ? (match[1] as ViewMode) : 'browse';
+export interface HashRoute {
+  view: AppView;
+  detailId?: string;
+}
+
+const VIEWS: AppView[] = [
+  'browse',
+  'favorites',
+  'mine',
+  'flags',
+  'builder',
+  'templates',
+  'collections',
+  'workflows',
+  'packs',
+  'settings',
+  'command',
+];
+
+export function routeToHash(route: HashRoute): string {
+  return route.view === 'command' && route.detailId
+    ? `#/command/${route.detailId}`
+    : `#/${route.view}`;
 }
 
 /** Tiny hash router: invalid hashes fall back to #/browse. */
-export function useHashView(): [ViewMode, (view: ViewMode) => void] {
-  const [view, setView] = useState<ViewMode>(() => viewFromHash(window.location.hash));
+export function viewFromHash(hash: string): HashRoute {
+  const command = /^#\/command\/([a-z0-9-]+)$/.exec(hash);
+  if (command) return { view: 'command', detailId: command[1] };
+
+  const match = /^#\/([a-z-]+)$/.exec(hash);
+  const view = match ? (match[1] as AppView) : 'browse';
+  return VIEWS.includes(view) && view !== 'command' ? { view } : { view: 'browse' };
+}
+
+export function useHashView(): [HashRoute, (view: AppView, detailId?: string) => void] {
+  const [route, setRoute] = useState<HashRoute>(() => viewFromHash(window.location.hash));
 
   useEffect(() => {
-    if (window.location.hash !== `#/${view}`) {
-      window.location.hash = `/${view}`;
+    const hash = routeToHash(route);
+    if (window.location.hash !== hash) {
+      window.location.hash = hash;
     }
 
     function handleHashChange(): void {
-      setView(viewFromHash(window.location.hash));
+      setRoute(viewFromHash(window.location.hash));
     }
 
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
-  }, [view]);
+  }, [route]);
 
-  const navigate = useCallback((next: ViewMode) => {
-    setView(next);
-    const hash = `#/${next}`;
+  const navigate = useCallback((view: AppView, detailId?: string) => {
+    const next: HashRoute = { view, detailId };
+    setRoute(next);
+    const hash = routeToHash(next);
     if (window.location.hash !== hash) window.location.hash = hash;
   }, []);
 
-  return [view, navigate];
+  return [route, navigate];
 }
 
-export function isViewMode(value: string): value is ViewMode {
-  return VALID_VIEWS.some((candidate) => candidate === value);
+export function isAppView(value: string): value is AppView {
+  return VIEWS.some((candidate) => candidate === value);
 }

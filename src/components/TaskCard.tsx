@@ -1,3 +1,4 @@
+import { Info } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import { categories } from '../data';
 import type { Manager, PackOrdering, Task, Variant } from '../data/types';
@@ -17,6 +18,7 @@ interface TaskCardProps {
   onToggleFavorite?: (id: string) => void;
   favoriteCommands?: string[];
   onToggleCommandFavorite?: (key: string) => void;
+  onOpenDetails?: (id: string) => void;
   /** Pre-filtered, already sorted variants from selectTasks. */
   variants?: Variant[];
 }
@@ -33,6 +35,7 @@ export function TaskCard({
   onToggleFavorite,
   favoriteCommands = NO_FAVORITES,
   onToggleCommandFavorite,
+  onOpenDetails,
   variants: selectedVariants,
 }: TaskCardProps) {
   const managerById = useMemo(
@@ -70,14 +73,28 @@ export function TaskCard({
             {categoryIconElement(category?.icon, 14)}
             <span className="min-w-0 truncate">{categoryName}</span>
           </span>
-          {onToggleFavorite && (
-            <FavoriteButton
-              active={isFavorite}
-              subject={`task ${task.title}`}
-              onToggle={() => onToggleFavorite(task.id)}
-              testId={`star-task-${task.id}`}
-            />
-          )}
+          <div className="flex shrink-0 items-center gap-1.5">
+            {onOpenDetails && (
+              <button
+                type="button"
+                data-testid={`details-task-${task.id}`}
+                aria-label={`Details for ${task.title}`}
+                title="View command details"
+                onClick={() => onOpenDetails(task.id)}
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-line bg-card text-ink-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                <Info size={15} strokeWidth={1.75} aria-hidden="true" />
+              </button>
+            )}
+            {onToggleFavorite && (
+              <FavoriteButton
+                active={isFavorite}
+                subject={`task ${task.title}`}
+                onToggle={() => onToggleFavorite(task.id)}
+                testId={`star-task-${task.id}`}
+              />
+            )}
+          </div>
         </div>
 
         <div className="mt-2 flex min-w-0 items-center gap-2">

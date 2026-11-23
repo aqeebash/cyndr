@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Info } from 'lucide-react';
 import { useId, useMemo, useRef, useState, type MouseEvent, type KeyboardEvent } from 'react';
 import type { Manager, PackOrdering, Task, Variant } from '../data/types';
 import { sortVariants } from '../search/ranking';
@@ -16,6 +16,7 @@ interface TaskListRowProps {
   variants?: Variant[];
   isFavorite?: boolean;
   onToggleFavorite?: (id: string) => void;
+  onOpenDetails?: (id: string) => void;
 }
 
 const NO_PREFERRED_MANAGERS: string[] = [];
@@ -28,6 +29,7 @@ export function TaskListRow({
   variants: selectedVariants,
   isFavorite = false,
   onToggleFavorite,
+  onOpenDetails,
 }: TaskListRowProps) {
   const [expanded, setExpanded] = useState(false);
   const rowRef = useRef<HTMLElement>(null);
@@ -128,6 +130,21 @@ export function TaskListRow({
       )}
 
       <div className="list-row__actions flex shrink-0 items-center gap-1.5">
+        {onOpenDetails && (
+          <button
+            type="button"
+            data-testid={`details-task-${task.id}`}
+            aria-label={`Details for ${task.title}`}
+            title="View command details"
+            onClick={(event) => {
+              event.stopPropagation();
+              onOpenDetails(task.id);
+            }}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-card text-ink-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            <Info size={16} strokeWidth={1.75} aria-hidden="true" />
+          </button>
+        )}
         {fastest && (
           <CopyButton
             command={fastest.command}

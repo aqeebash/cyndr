@@ -38,8 +38,10 @@ export function ImportDialog({ pending, onCancel, onConfirm }: ImportDialogProps
           Import backup
         </h2>
         <p id={`${dialogId}-description`} className="mt-2 text-body text-ink-2">
-          This file contains {pending.favorites.length} favorites and {pending.snippets.length}{' '}
-          user commands. Choose how to continue.
+          This file contains {pending.favorites.length} favorites, {pending.snippets.length} user
+          commands, {pending.templates?.length ?? 0} templates,{' '}
+          {pending.collections?.length ?? 0} collections and {pending.workflows?.length ?? 0}{' '}
+          workflows. Choose how to continue.
         </p>
         <p className="mt-3 text-count text-ink-2">
           Merge adds missing data and keeps your current settings. Replace overwrites all favorites,

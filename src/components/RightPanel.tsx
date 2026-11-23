@@ -1,5 +1,5 @@
 import type { Manager } from '../data/types';
-import type { UserData } from '../lib/backup';
+import type { BackupExtras, UserData } from '../lib/backup';
 import type { EditorState } from '../lib/editor';
 import type { FavoriteEntry } from '../lib/favorites';
 import type { Preferences } from '../lib/preferences';
@@ -22,6 +22,7 @@ interface RightPanelProps {
   preferences: Preferences;
   favoriteKeys: string[];
   snippets: Snippet[];
+  extras?: BackupExtras;
   onImport: (data: UserData) => void;
 }
 
@@ -39,6 +40,7 @@ export function RightPanel({
   preferences,
   favoriteKeys,
   snippets,
+  extras,
   onImport,
 }: RightPanelProps) {
   return (
@@ -59,6 +61,7 @@ export function RightPanel({
         preferences={preferences}
         favorites={favoriteKeys}
         snippets={snippets}
+        extras={extras}
         onImport={onImport}
       />
     </div>

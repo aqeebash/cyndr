@@ -1,5 +1,7 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppShell } from './components/AppShell';
+import { EmptyPanel } from './components/DetailPrimitives';
+import { CommandDetail } from './components/CommandDetail';
 import { EmptyState } from './components/EmptyState';
 import { FilterChips } from './components/FilterChips';
 import type { RailItem } from './components/IconRail';
@@ -17,11 +19,16 @@ import { TaskCard } from './components/TaskCard';
 import { TaskListRow } from './components/TaskListRow';
 import { VerifiedFilter } from './components/VerifiedFilter';
 import { ViewSwitcher } from './components/ViewSwitcher';
-import { categories, managers, packs, tasks } from './data';
+import { categories, flags, managers, packs, tasks } from './data';
 import { useDebouncedValue } from './hooks/useDebouncedValue';
-import { useHashView } from './hooks/useHashView';
+import { useHashView, type AppView } from './hooks/useHashView';
 import { useLocalStorage } from './hooks/useLocalStorage';
-import type { UserData } from './lib/backup';
+import type { BackupExtras, UserData } from './lib/backup';
+import {
+  COLLECTIONS_STORAGE_KEY,
+  isCollectionList,
+  type Collection,
+} from './lib/collections';
 import type { EditorState } from './lib/editor';
 import {
   FAVORITES_STORAGE_KEY,
@@ -32,14 +39,29 @@ import {
   toggleFavorite,
 } from './lib/favorites';
 import {
+  categoriesInPack,
+  orderingForTask,
+  resolvePackId,
+  statsForPacks,
+} from './lib/packs';
+import {
   isPreferences,
   readNormalizedPreferences,
   STORAGE_KEY,
   type Preferences,
   type VerifiedFilter as VerifiedFilterValue,
 } from './lib/preferences';
-import { categoriesInPack, resolvePackId } from './lib/packs';
-import { selectTasks, type TaskView } from './lib/selectTasks';
+import {
+  isSearchHistory,
+  isUsageMap,
+  recordSearch,
+  recordUsage,
+  SEARCH_HISTORY_STORAGE_KEY,
+  USAGE_STORAGE_KEY,
+  type SearchEntry,
+} from './lib/searchHistory';
+import { isShell, SHELL_STORAGE_KEY, type Shell } from './lib/shell';
+import { selectTasks, type TaskView, type ViewMode } from './lib/selectTasks';
 import {
   createSnippet,
   isSnippetList,
@@ -48,6 +70,40 @@ import {
   type Snippet,
   type SnippetInput,
 } from './lib/snippets';
+import { isTemplateList, TEMPLATES_STORAGE_KEY, type Template } from './lib/templates';
+import { isWorkflowList, WORKFLOWS_STORAGE_KEY, type Workflow } from './lib/workflows';
+import { BuilderView, type BuilderRequest } from './views/BuilderView';
+import { CollectionsView, type CollectionRequest } from './views/CollectionsView';
+import { FlagsView } from './views/FlagsView';
+import { PacksView } from './views/PacksView';
+import { SettingsView } from './views/SettingsView';
+import { TemplatesView, type TemplateDraft } from './views/TemplatesView';
+import { WorkflowsView } from './views/WorkflowsView';
+
+const VIEW_TITLES: Record<RailItem, string> = {
+  browse: 'Commands',
+  favorites: 'Favorites',
+  mine: 'My commands',
+  flags: 'Flag explorer',
+  builder: 'Command builder',
+  templates: 'Templates',
+  collections: 'Collections',
+  workflows: 'Workflows',
+  packs: 'Command packs',
+  settings: 'Settings',
+};
+
+const SEARCHABLE_VIEWS = new Set<AppView>([
+  'browse',
+  'favorites',
+  'mine',
+  'flags',
+  'builder',
+  'templates',
+  'collections',
+  'workflows',
+  'packs',
+]);
 
 export default function App() {
   const [preferences, setPreferences] = useLocalStorage<Preferences>(
@@ -65,7 +121,34 @@ export default function App() {
     migrateLegacyFavorites(),
     isFavoriteList,
   );
-  const [view, navigateView] = useHashView();
+  const [templates, setTemplates] = useLocalStorage<Template[]>(
+    TEMPLATES_STORAGE_KEY,
+    [],
+    isTemplateList,
+  );
+  const [collections, setCollections] = useLocalStorage<Collection[]>(
+    COLLECTIONS_STORAGE_KEY,
+    [],
+    isCollectionList,
+  );
+  const [workflows, setWorkflows] = useLocalStorage<Workflow[]>(
+    WORKFLOWS_STORAGE_KEY,
+    [],
+    isWorkflowList,
+  );
+  const [searchHistory, setSearchHistory] = useLocalStorage<SearchEntry[]>(
+    SEARCH_HISTORY_STORAGE_KEY,
+    [],
+    isSearchHistory,
+  );
+  const [usage, setUsage] = useLocalStorage<Record<string, number>>(
+    USAGE_STORAGE_KEY,
+    {},
+    isUsageMap,
+  );
+  const [shell, setShell] = useLocalStorage<Shell>(SHELL_STORAGE_KEY, 'posix', isShell);
+  const [route, navigateView] = useHashView();
+  const view = route.view;
   const [searchInput, setSearchInput] = useState('');
   const query = useDebouncedValue(searchInput, 100);
   const [selectedManagers, setSelectedManagers] = useState<string[]>([]);
@@ -74,23 +157,31 @@ export default function App() {
   const [addOpenRequest, setAddOpenRequest] = useState(0);
   const [panelOpenRequest, setPanelOpenRequest] = useState(0);
   const [notice, setNotice] = useState<string | null>(null);
+  const [builderRequest, setBuilderRequest] = useState<BuilderRequest | null>(null);
+  const [templateDraft, setTemplateDraft] = useState<TemplateDraft | null>(null);
+  const [collectionRequest, setCollectionRequest] = useState<CollectionRequest | null>(null);
+  const lastRecordedSearch = useRef('');
 
   const packIdPreference = preferences.packId;
   const activePackId = resolvePackId(packs, packIdPreference);
   const activeOrdering = packs.find((pack) => pack.id === activePackId)?.ordering;
   const visibleCategories = categoriesInPack(categories, activePackId);
   const { verifiedFilter, preferredManagers } = preferences;
+  const detailTask = route.detailId ? tasks.find((task) => task.id === route.detailId) : undefined;
+  const taskView: ViewMode = view === 'favorites' || view === 'mine' ? view : 'browse';
+  const isCommandView = view === 'browse' || view === 'favorites' || view === 'mine';
+  const activeNav: RailItem = view === 'command' ? 'browse' : view;
 
   const result = useMemo(
     () =>
       selectTasks({
         filters: {
-          view,
+          view: taskView,
           query,
           managers: selectedManagers,
           category: selectedCategory,
           verifiedFilter,
-          packId: resolvePackId(packs, packIdPreference),
+          packId: activePackId,
         },
         managers,
         categories,
@@ -99,34 +190,76 @@ export default function App() {
         snippets,
         favorites,
         preferredManagers,
+        usage,
       }),
     [
-      view,
+      taskView,
       query,
       selectedManagers,
       selectedCategory,
       verifiedFilter,
       preferredManagers,
-      packIdPreference,
+      activePackId,
       snippets,
       favorites,
+      usage,
     ],
   );
 
-  const favoriteEntries = useMemo(() => resolveFavorites(favorites, tasks), [favorites]);
+  const packStats = useMemo(
+    () => statsForPacks(packs, tasks, categories, flags),
+    [],
+  );
+  const backupExtras = useMemo<BackupExtras>(
+    () => ({ templates, collections, workflows, searchHistory, usage }),
+    [templates, collections, workflows, searchHistory, usage],
+  );
+  const favoriteEntries = useMemo(
+    () => resolveFavorites(favorites, tasks, managers),
+    [favorites],
+  );
   const favoriteCount = favoriteEntries.length;
   const hasFilters =
     query.trim().length > 0 ||
     selectedManagers.length > 0 ||
     selectedCategory !== null ||
     preferences.verifiedFilter !== 'all';
-  const activeCategory = visibleCategories.find((category) => category.id === selectedCategory);
   const title =
-    view === 'favorites'
-      ? 'Favorites'
-      : view === 'mine'
-        ? 'My commands'
-        : (activeCategory?.name ?? 'Commands');
+    view === 'command'
+      ? (detailTask?.title ?? 'Command details')
+      : VIEW_TITLES[view];
+
+  useEffect(() => {
+    const term = query.trim();
+    if (term.length >= 2 && term !== lastRecordedSearch.current) {
+      lastRecordedSearch.current = term;
+      setSearchHistory((current) => recordSearch(current, term));
+    }
+  }, [query, setSearchHistory]);
+
+  useEffect(() => {
+    function handleShortcut(event: KeyboardEvent): void {
+      if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const targets: Record<string, AppView> = {
+        '1': 'browse',
+        '2': 'favorites',
+        '3': 'mine',
+        '4': 'flags',
+        '5': 'builder',
+        '6': 'templates',
+        '7': 'collections',
+        '8': 'workflows',
+        '9': 'packs',
+        '0': 'settings',
+      };
+      const target = targets[event.key];
+      if (!target) return;
+      event.preventDefault();
+      navigateView(target);
+    }
+    document.addEventListener('keydown', handleShortcut);
+    return () => document.removeEventListener('keydown', handleShortcut);
+  }, [navigateView]);
 
   const toggleManager = useCallback((id: string) => {
     setSelectedManagers((current) =>
@@ -143,9 +276,9 @@ export default function App() {
       ...current,
       verifiedFilter: 'all',
     }));
-  }, [setSearchInput, setPreferences]);
+  }, [setPreferences]);
   const navigateToView = useCallback(
-    (next: 'browse' | 'favorites' | 'mine') => {
+    (next: AppView) => {
       if (next === 'browse') {
         clearFilters();
       } else if (next === 'mine') {
@@ -155,10 +288,7 @@ export default function App() {
     },
     [clearFilters, navigateView],
   );
-  const navigate = useCallback(
-    (item: RailItem) => navigateToView(item === 'my-commands' ? 'mine' : item),
-    [navigateToView],
-  );
+  const navigate = useCallback((item: RailItem) => navigateToView(item), [navigateToView]);
   const toggleTaskFavorite = useCallback(
     (id: string) => {
       setFavorites((current) => toggleFavorite(current, taskFavoriteKey(id)));
@@ -186,6 +316,13 @@ export default function App() {
       setSelectedCategory(null);
     },
     [setPreferences],
+  );
+  const activatePack = useCallback(
+    (packId: string) => {
+      selectPack(packId);
+      navigateToView('browse');
+    },
+    [navigateToView, selectPack],
   );
   const openAddCommand = useCallback(() => {
     setEditor({ mode: 'new' });
@@ -231,12 +368,66 @@ export default function App() {
       setPreferences(data.preferences);
       setFavorites(data.favorites);
       setSnippets(data.snippets);
+      setTemplates(data.templates ?? []);
+      setCollections(data.collections ?? []);
+      setWorkflows(data.workflows ?? []);
+      setSearchHistory(data.searchHistory ?? []);
+      setUsage(data.usage ?? {});
       setEditor(null);
       setNotice('Backup imported');
     },
-    [setPreferences, setFavorites, setSnippets],
+    [
+      setPreferences,
+      setFavorites,
+      setSnippets,
+      setTemplates,
+      setCollections,
+      setWorkflows,
+      setSearchHistory,
+      setUsage,
+    ],
   );
   const dismissNotice = useCallback(() => setNotice(null), []);
+  const openDetails = useCallback(
+    (id: string) => {
+      setUsage((current) => recordUsage(current, id));
+      navigateView('command', id);
+    },
+    [navigateView, setUsage],
+  );
+  const openBuilderFor = useCallback(
+    (taskId: string, managerId: string) => {
+      setBuilderRequest((current) => ({
+        taskId,
+        managerId,
+        nonce: (current?.nonce ?? 0) + 1,
+      }));
+      navigateView('builder');
+    },
+    [navigateView],
+  );
+  const requestCollection = useCallback(
+    (ref: string, itemTitle: string) => {
+      setCollectionRequest((current) => ({
+        ref,
+        title: itemTitle,
+        nonce: (current?.nonce ?? 0) + 1,
+      }));
+      navigateView('collections');
+    },
+    [navigateView],
+  );
+  const requestTemplate = useCallback(
+    (command: string, itemTitle: string) => {
+      setTemplateDraft((current) => ({
+        command,
+        title: itemTitle,
+        nonce: (current?.nonce ?? 0) + 1,
+      }));
+      navigateView('templates');
+    },
+    [navigateView],
+  );
 
   const renderResult = (item: TaskView) => {
     const snippet = item.snippet;
@@ -273,6 +464,7 @@ export default function App() {
         onToggleFavorite={toggleTaskFavorite}
         favoriteCommands={favorites}
         onToggleCommandFavorite={toggleCommandFavorite}
+        onOpenDetails={openDetails}
       />
     ) : (
       <TaskListRow
@@ -284,6 +476,7 @@ export default function App() {
         variants={item.variants}
         isFavorite={favorites.includes(taskFavoriteKey(task.id))}
         onToggleFavorite={toggleTaskFavorite}
+        onOpenDetails={openDetails}
       />
     );
   };
@@ -299,10 +492,7 @@ export default function App() {
         onClear={clearManagers}
       />
       <div className="flex min-w-0 max-w-full flex-wrap items-center gap-x-4 gap-y-2">
-        <VerifiedFilter
-          value={preferences.verifiedFilter}
-          onChange={setVerificationFilter}
-        />
+        <VerifiedFilter value={preferences.verifiedFilter} onChange={setVerificationFilter} />
         <span className="text-body tabular-nums text-ink-2">
           {result.total} {result.total === 1 ? 'result' : 'results'}
         </span>
@@ -324,11 +514,225 @@ export default function App() {
     </div>
   );
 
+  const secondaryFilterBar = (
+    <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 text-body text-ink-2">
+      <span className="font-medium text-ink">{title}</span>
+      <span>Search and filters use only the bundled offline data.</span>
+    </div>
+  );
+
   const sidebarTop = (
     <div className="mb-5 border-b border-line pb-4">
       <PackSwitcher packs={packs} activePackId={activePackId} onSelect={selectPack} />
     </div>
   );
+
+  const aside = isCommandView ? (
+    <RightPanel
+      entries={favoriteEntries}
+      results={result.tasks}
+      managers={managers}
+      onToggleFavorite={toggleCommandFavorite}
+      editor={editor}
+      openRequest={addOpenRequest}
+      onOpenEditor={openAddCommand}
+      onCancelEditor={cancelEditor}
+      onSaveEditor={saveSnippet}
+      onDeleteSnippet={deleteSnippet}
+      preferences={preferences}
+      favoriteKeys={favorites}
+      snippets={snippets}
+      extras={backupExtras}
+      onImport={handleImport}
+    />
+  ) : undefined;
+
+  function renderContent() {
+    if (view === 'command') {
+      if (!detailTask) {
+        return (
+          <EmptyPanel title="Command not found">
+            This command is no longer in the bundled data.{' '}
+            <button
+              type="button"
+              onClick={() => navigateToView('browse')}
+              className="text-accent-ink underline decoration-line underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              Back to commands
+            </button>
+          </EmptyPanel>
+        );
+      }
+      return (
+        <CommandDetail
+          task={detailTask}
+          managers={managers}
+          shell={shell}
+          ordering={orderingForTask(detailTask, categories, packs)}
+          preferredManagers={preferredManagers}
+          isFavorite={favorites.includes(taskFavoriteKey(detailTask.id))}
+          onToggleFavorite={() => toggleTaskFavorite(detailTask.id)}
+          onAddToCollection={requestCollection}
+          onBuild={openBuilderFor}
+          onShellChange={setShell}
+          onBack={() => navigateToView('browse')}
+        />
+      );
+    }
+
+    if (view === 'flags') {
+      return <FlagsView flags={flags} query={query} packs={packs} />;
+    }
+    if (view === 'builder') {
+      return (
+        <BuilderView
+          key={builderRequest?.nonce ?? 0}
+          tasks={tasks}
+          managers={managers}
+          categories={categories}
+          packs={packs}
+          shell={shell}
+          query={query}
+          request={builderRequest}
+          onShellChange={setShell}
+          onAddToCollection={requestCollection}
+          onCreateTemplate={requestTemplate}
+        />
+      );
+    }
+    if (view === 'templates') {
+      return (
+        <TemplatesView
+          key={templateDraft?.nonce ?? 0}
+          templates={templates}
+          onTemplatesChange={setTemplates}
+          query={query}
+          shell={shell}
+          draft={templateDraft}
+          onShellChange={setShell}
+          onNotice={setNotice}
+        />
+      );
+    }
+    if (view === 'collections') {
+      return (
+        <CollectionsView
+          key={collectionRequest?.nonce ?? 0}
+          collections={collections}
+          onCollectionsChange={setCollections}
+          tasks={tasks}
+          managers={managers}
+          snippets={snippets}
+          query={query}
+          request={collectionRequest}
+          onNotice={setNotice}
+        />
+      );
+    }
+    if (view === 'workflows') {
+      return (
+        <WorkflowsView
+          workflows={workflows}
+          onWorkflowsChange={setWorkflows}
+          query={query}
+          shell={shell}
+          onShellChange={setShell}
+          onNotice={setNotice}
+        />
+      );
+    }
+    if (view === 'packs') {
+      return (
+        <PacksView
+          packs={packs}
+          stats={packStats}
+          activePackId={activePackId}
+          query={query}
+          onSelect={activatePack}
+        />
+      );
+    }
+    if (view === 'settings') {
+      return (
+        <SettingsView
+          preferences={preferences}
+          onPreferencesChange={setPreferences}
+          managers={managers}
+          packs={packs}
+          activePackId={activePackId}
+          onSelectPack={activatePack}
+          shell={shell}
+          onShellChange={setShell}
+          searchHistory={searchHistory}
+          usage={usage}
+          favorites={favorites}
+          snippets={snippets}
+          backupExtras={backupExtras}
+          onClearHistory={() => {
+            setSearchHistory([]);
+            setNotice('Search history cleared');
+          }}
+          onClearUsage={() => {
+            setUsage({});
+            setNotice('Usage history cleared');
+          }}
+          onImport={handleImport}
+        />
+      );
+    }
+
+    if (result.total === 0) {
+      if (view === 'favorites' && favoriteCount === 0) {
+        return (
+          <div className="rounded-card border border-line bg-card px-6 py-14 text-center shadow-card">
+            <h2 className="text-card-title font-semibold text-ink">Nothing starred yet</h2>
+            <p className="mt-2 text-body text-ink-2">Tap the star on any task or command.</p>
+          </div>
+        );
+      }
+      if (view === 'mine' && snippets.length === 0) {
+        return (
+          <div className="flex flex-col items-center rounded-card border border-line bg-card px-6 py-14 text-center shadow-card">
+            <h2 className="text-card-title font-semibold text-ink">No commands yet</h2>
+            <p className="mt-2 text-body text-ink-2">
+              Add your own command to keep it on this device.
+            </p>
+            <button
+              type="button"
+              onClick={openAddCommand}
+              className="mt-5 inline-flex h-11 items-center rounded-full bg-ink px-5 text-chip font-semibold text-on-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              Add command
+            </button>
+          </div>
+        );
+      }
+      if (preferences.verifiedFilter === 'verified' && view !== 'mine') {
+        return (
+          <div className="flex flex-col items-center rounded-card border border-line bg-card px-6 py-14 text-center shadow-card">
+            <h2 className="text-card-title font-semibold text-ink">No verified commands yet</h2>
+            <p className="mt-2 max-w-sm text-body text-ink-2">
+              Built-in commands are still being verified.
+            </p>
+            <button
+              type="button"
+              onClick={() => setVerificationFilter('all')}
+              className="mt-5 inline-flex h-11 items-center rounded-full bg-ink px-5 text-chip font-semibold text-on-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              Show all commands
+            </button>
+          </div>
+        );
+      }
+      return <EmptyState onClear={clearFilters} />;
+    }
+
+    return (
+      <div className="task-grid" data-view={preferences.view}>
+        {result.tasks.map(renderResult)}
+      </div>
+    );
+  }
 
   return (
     <PopoverProvider>
@@ -339,91 +743,41 @@ export default function App() {
         allCount={result.allCategoriesCount}
         selectedCategory={selectedCategory}
         onSelectCategory={selectCategory}
-        activeNav={view === 'mine' ? 'my-commands' : view}
+        activeNav={activeNav}
         onNavigate={navigate}
-        onLogoClick={() => undefined}
+        onLogoClick={() => navigateToView('browse')}
         title={title}
-        search={<SearchBar value={searchInput} onValueChange={setSearchInput} />}
-        filters={filterBar}
+        search={
+          SEARCHABLE_VIEWS.has(view) ? (
+            <SearchBar value={searchInput} onValueChange={setSearchInput} />
+          ) : (
+            <div />
+          )
+        }
+        filters={isCommandView ? filterBar : secondaryFilterBar}
         viewSwitcher={<ViewSwitcher active={view} onNavigate={navigateToView} />}
         panelCount={favoriteCount}
         panelOpenRequest={panelOpenRequest}
         onOpenPanel={openPanel}
         actions={
-          <button
-            type="button"
-            data-testid="favorites-pill"
-            onClick={() => navigateToView(view === 'favorites' ? 'browse' : 'favorites')}
-            aria-pressed={view === 'favorites'}
-            className={`hidden h-12 items-center gap-2 rounded-full px-5 text-chip font-semibold transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink panel:inline-flex ${
-              view === 'favorites' ? 'bg-accent-soft text-ink' : 'bg-ink text-on-solid'
-            }`}
-          >
-            <span>Favorites</span>
-            <span className="tabular-nums">{favoriteCount}</span>
-          </button>
+          isCommandView ? (
+            <button
+              type="button"
+              data-testid="favorites-pill"
+              onClick={() => navigateToView(view === 'favorites' ? 'browse' : 'favorites')}
+              aria-pressed={view === 'favorites'}
+              className={`hidden h-12 items-center gap-2 rounded-full px-5 text-chip font-semibold transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink panel:inline-flex ${
+                view === 'favorites' ? 'bg-accent-soft text-ink' : 'bg-ink text-on-solid'
+              }`}
+            >
+              <span>Favorites</span>
+              <span className="tabular-nums">{favoriteCount}</span>
+            </button>
+          ) : undefined
         }
-        aside={
-          <RightPanel
-            entries={favoriteEntries}
-            results={result.tasks}
-            managers={managers}
-            onToggleFavorite={toggleCommandFavorite}
-            editor={editor}
-            openRequest={addOpenRequest}
-            onOpenEditor={openAddCommand}
-            onCancelEditor={cancelEditor}
-            onSaveEditor={saveSnippet}
-            onDeleteSnippet={deleteSnippet}
-            preferences={preferences}
-            favoriteKeys={favorites}
-            snippets={snippets}
-            onImport={handleImport}
-          />
-        }
+        aside={aside}
       >
-        {result.total === 0 ? (
-          view === 'favorites' && favoriteCount === 0 ? (
-            <div className="rounded-card border border-line bg-card px-6 py-14 text-center shadow-card">
-              <h2 className="text-card-title font-semibold text-ink">Nothing starred yet</h2>
-              <p className="mt-2 text-body text-ink-2">Tap the star on any task or command.</p>
-            </div>
-          ) : view === 'mine' && snippets.length === 0 ? (
-            <div className="flex flex-col items-center rounded-card border border-line bg-card px-6 py-14 text-center shadow-card">
-              <h2 className="text-card-title font-semibold text-ink">No commands yet</h2>
-              <p className="mt-2 text-body text-ink-2">
-                Add your own command to keep it on this device.
-              </p>
-              <button
-                type="button"
-                onClick={openAddCommand}
-                className="mt-5 inline-flex h-11 items-center rounded-full bg-ink px-5 text-chip font-semibold text-on-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-              >
-                Add command
-              </button>
-            </div>
-          ) : preferences.verifiedFilter === 'verified' && view !== 'mine' ? (
-            <div className="flex flex-col items-center rounded-card border border-line bg-card px-6 py-14 text-center shadow-card">
-              <h2 className="text-card-title font-semibold text-ink">No verified commands yet</h2>
-              <p className="mt-2 max-w-sm text-body text-ink-2">
-                Built-in commands are still being verified.
-              </p>
-              <button
-                type="button"
-                onClick={() => setVerificationFilter('all')}
-                className="mt-5 inline-flex h-11 items-center rounded-full bg-ink px-5 text-chip font-semibold text-on-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-              >
-                Show all commands
-              </button>
-            </div>
-          ) : (
-            <EmptyState onClear={clearFilters} />
-          )
-        ) : (
-          <div className="task-grid" data-view={preferences.view}>
-            {result.tasks.map(renderResult)}
-          </div>
-        )}
+        {renderContent()}
       </AppShell>
       {notice && <Notice message={notice} onDismiss={dismissNotice} />}
     </PopoverProvider>

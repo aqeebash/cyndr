@@ -215,8 +215,6 @@ describe('views and filters', () => {
     fireEvent.click(screen.getByTestId('rail-browse'));
     expect(window.location.hash).toBe('#/browse');
     expect(screen.queryByRole('button', { name: /theme/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /settings/i })).not.toBeInTheDocument();
-    expect(screen.queryByText('Settings')).not.toBeInTheDocument();
     expect(document.documentElement).not.toHaveAttribute('data-theme');
   });
 

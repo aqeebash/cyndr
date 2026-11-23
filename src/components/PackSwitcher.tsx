@@ -1,4 +1,5 @@
 import type { Pack } from '../data/types';
+import { ALL_PACKS_ID } from '../lib/packs';
 
 interface PackSwitcherProps {
   packs: Pack[];
@@ -24,6 +25,7 @@ export function PackSwitcher({ packs, activePackId, onSelect }: PackSwitcherProp
         onChange={(event) => onSelect(event.target.value)}
         className="w-full rounded-xl border border-line bg-card px-3 py-2 text-body text-ink shadow-card transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
+        <option value={ALL_PACKS_ID}>All packs</option>
         {packs.map((pack) => (
           <option key={pack.id} value={pack.id}>
             {pack.name}

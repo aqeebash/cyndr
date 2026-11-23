@@ -7,8 +7,9 @@ import {
   mergeBackup,
   parseBackup,
   type BackupData,
+  type BackupExtras,
+  type UserData,
 } from '../lib/backup';
-import type { UserData } from '../lib/backup';
 import type { Preferences } from '../lib/preferences';
 import type { Snippet } from '../lib/snippets';
 import { ImportDialog } from './ImportDialog';
@@ -17,6 +18,7 @@ interface BackupPanelProps {
   preferences: Preferences;
   favorites: string[];
   snippets: Snippet[];
+  extras?: BackupExtras;
   onImport: (data: UserData) => void;
 }
 
@@ -27,7 +29,13 @@ function errorMessage(error: unknown): string {
 const buttonClass =
   'inline-flex h-10 items-center gap-1.5 rounded-full border border-line bg-card px-3 text-chip font-medium text-ink-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink';
 
-export function BackupPanel({ preferences, favorites, snippets, onImport }: BackupPanelProps) {
+export function BackupPanel({
+  preferences,
+  favorites,
+  snippets,
+  extras = {},
+  onImport,
+}: BackupPanelProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState<BackupData | null>(null);
@@ -53,7 +61,7 @@ export function BackupPanel({ preferences, favorites, snippets, onImport }: Back
 
   function handleExport(): void {
     try {
-      downloadBackup(createBackup(preferences, favorites, snippets));
+      downloadBackup(createBackup(preferences, favorites, snippets, extras));
       setError(null);
     } catch (cause) {
       setError(errorMessage(cause));
@@ -66,7 +74,7 @@ export function BackupPanel({ preferences, favorites, snippets, onImport }: Back
     onImport(
       mode === 'replace'
         ? backupToUserData(pending)
-        : mergeBackup({ preferences, favorites, snippets }, pending),
+        : mergeBackup({ preferences, favorites, snippets, ...extras }, pending),
     );
     setPending(null);
   }
