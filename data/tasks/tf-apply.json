@@ -1,0 +1,72 @@
+[
+  {
+    "id": "tf-apply",
+    "category": "tf-apply",
+    "title": "Apply a plan",
+    "description": "Creates or updates infrastructure to match the configuration.",
+    "tags": ["terraform", "apply", "infrastructure", "deploy", "changes"],
+    "aliases": ["terraform apply", "deploy terraform", "apply changes"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "terraform",
+        "id": "tf-apply-terraform",
+        "command": "terraform apply",
+        "note": "Shows a plan and asks for confirmation; pass a saved plan file to apply exactly that plan.",
+        "safety": "modifying",
+        "docs": ["https://developer.hashicorp.com/terraform/cli/commands/apply"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://developer.hashicorp.com/terraform/cli/commands/apply",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "warnings": ["Apply changes real infrastructure and may incur cost; review the plan before confirming."],
+    "safety": "modifying",
+    "docs": ["https://developer.hashicorp.com/terraform/cli/commands"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://developer.hashicorp.com/terraform/cli/commands",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "tf-destroy",
+    "category": "tf-apply",
+    "title": "Destroy managed infrastructure",
+    "description": "Deletes all resources tracked in the current Terraform workspace.",
+    "tags": ["terraform", "destroy", "delete", "teardown", "destructive"],
+    "aliases": ["terraform destroy", "teardown infrastructure", "delete all resources"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "terraform",
+        "id": "tf-destroy-terraform",
+        "command": "terraform destroy",
+        "note": "Prompts for confirmation; use -target=<address> to narrow the scope.",
+        "safety": "destructive",
+        "docs": ["https://developer.hashicorp.com/terraform/cli/commands/destroy"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://developer.hashicorp.com/terraform/cli/commands/destroy",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "warnings": ["This permanently deletes every resource managed by the current configuration and workspace, including data-bearing services; verify the workspace and state first."],
+    "safety": "destructive",
+    "docs": ["https://developer.hashicorp.com/terraform/cli/commands"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://developer.hashicorp.com/terraform/cli/commands",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

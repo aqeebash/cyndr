@@ -1,0 +1,101 @@
+[
+  {
+    "id": "gh-run-list",
+    "category": "gh-actions",
+    "title": "List workflow runs",
+    "description": "Shows recent GitHub Actions runs for a repository or one workflow.",
+    "tags": ["gh", "actions", "run", "list", "workflow", "ci"],
+    "aliases": ["gh run list", "show workflow runs", "list ci runs"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh run list",
+    "syntax": "gh run list [flags]",
+    "safety": "read-only",
+    "docs": ["https://cli.github.com/manual/gh_run_list"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_run_list",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-run-list-gh",
+        "command": "gh run list --limit <n>",
+        "note": "Use --workflow <file> to filter by workflow file, or --status failure to show only failed runs.",
+        "examples": [
+          {
+            "command": "gh run list --workflow ci.yml --branch main --limit 10",
+            "description": "List the last ten CI runs on main."
+          }
+        ],
+        "docs": ["https://cli.github.com/manual/gh_run_list"]
+      }
+    ]
+  },
+  {
+    "id": "gh-run-view",
+    "category": "gh-actions",
+    "title": "View a workflow run",
+    "description": "Prints the jobs and conclusion of one workflow run.",
+    "tags": ["gh", "actions", "run", "view", "logs", "failed", "github"],
+    "aliases": ["gh run view", "inspect workflow run", "show ci logs"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh run view",
+    "syntax": "gh run view <run-id> [flags]",
+    "safety": "read-only",
+    "docs": ["https://cli.github.com/manual/gh_run_view"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_run_view",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-run-view-gh",
+        "command": "gh run view <run-id>",
+        "note": "Add --log-failed to print only failed step logs, or --web to open the run in a browser.",
+        "examples": [
+          {
+            "command": "gh run view <run-id> --log-failed",
+            "description": "Show logs for steps that failed."
+          }
+        ],
+        "docs": ["https://cli.github.com/manual/gh_run_view"]
+      }
+    ]
+  },
+  {
+    "id": "gh-run-watch",
+    "category": "gh-actions",
+    "title": "Watch a workflow run live",
+    "description": "Follows a running workflow until it finishes and optionally sets an exit status.",
+    "tags": ["gh", "actions", "run", "watch", "live", "wait", "github"],
+    "aliases": ["gh run watch", "follow workflow", "wait for ci"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh run watch",
+    "syntax": "gh run watch <run-id> [flags]",
+    "safety": "read-only",
+    "docs": ["https://cli.github.com/manual/gh_run_watch"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_run_watch",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-run-watch-gh",
+        "command": "gh run watch <run-id> --exit-status",
+        "note": "--exit-status makes the command fail if the run fails, which is useful in scripts; --interval <seconds> changes the refresh rate.",
+        "docs": ["https://cli.github.com/manual/gh_run_watch"]
+      }
+    ]
+  }
+]

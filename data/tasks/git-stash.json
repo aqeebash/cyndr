@@ -1,0 +1,131 @@
+[
+  {
+    "id": "git-stash-changes",
+    "category": "git-stash",
+    "title": "Stash current changes",
+    "description": "Saves modified tracked files away so you can switch tasks with a clean working tree.",
+    "tags": ["git", "stash", "save", "wip", "untracked", "clean working tree"],
+    "aliases": ["git stash push", "save work temporarily", "stash changes"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git stash push",
+    "syntax": "git stash push -m \"<message>\"",
+    "safety": "modifying",
+    "docs": ["https://git-scm.com/docs/git-stash"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-stash",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-stash-changes-git",
+        "command": "git stash push -m \"<message>\"",
+        "note": "Add -u to include untracked files, or -p to choose hunks interactively; plain git stash push needs no message.",
+        "options": [
+          {
+            "id": "message",
+            "label": "Stash message",
+            "kind": "flag",
+            "token": "-m",
+            "placeholder": "<message>",
+            "valueType": "string",
+            "description": "Label the stash so it is easy to find later."
+          },
+          {
+            "id": "include-untracked",
+            "label": "Include untracked files",
+            "kind": "flag",
+            "token": "-u",
+            "valueType": "boolean",
+            "description": "Stash untracked files too; --include-untracked is the long form."
+          },
+          {
+            "id": "patch",
+            "label": "Choose hunks",
+            "kind": "flag",
+            "token": "-p",
+            "valueType": "boolean",
+            "description": "Interactively select which changes to stash."
+          }
+        ],
+        "examples": [
+          {
+            "command": "git stash push -u -m \"wip before rebase\"",
+            "description": "Stash tracked and untracked work with a label."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-stash"]
+      }
+    ]
+  },
+  {
+    "id": "git-list-stashes",
+    "category": "git-stash",
+    "title": "List saved stashes",
+    "description": "Prints the stash stack with the commit each stash is based on.",
+    "tags": ["git", "stash", "list", "show", "inspect"],
+    "aliases": ["git stash list", "show stashes", "saved stashes"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "safety": "read-only",
+    "docs": ["https://git-scm.com/docs/git-stash"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-stash",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-list-stashes-git",
+        "command": "git stash list",
+        "note": "Stashes are named stash@{0}, stash@{1} and so on, newest first; use git stash show -p <stash> to inspect one.",
+        "docs": ["https://git-scm.com/docs/git-stash"]
+      }
+    ]
+  },
+  {
+    "id": "git-apply-stash",
+    "category": "git-stash",
+    "title": "Reapply a stash",
+    "description": "Restores previously stashed changes onto the working tree.",
+    "tags": ["git", "stash", "pop", "apply", "restore", "resume"],
+    "aliases": ["git stash pop", "restore stash", "get stashed changes back"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git stash pop",
+    "syntax": "git stash pop [<stash>]",
+    "safety": "modifying",
+    "warnings": ["pop removes the stash after applying it; use apply if you may need the stash again."],
+    "docs": ["https://git-scm.com/docs/git-stash"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-stash",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-apply-stash-git",
+        "command": "git stash pop <stash>",
+        "note": "Omit <stash> to pop the newest one; git stash apply <stash> keeps the stash in the list.",
+        "examples": [
+          {
+            "command": "git stash pop stash@{0}",
+            "description": "Apply and drop the most recent stash."
+          },
+          {
+            "command": "git stash apply stash@{1}",
+            "description": "Apply an older stash without dropping it."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-stash"]
+      }
+    ]
+  }
+]

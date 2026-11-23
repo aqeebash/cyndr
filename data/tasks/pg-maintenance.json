@@ -1,0 +1,105 @@
+[
+  {
+    "id": "pg-maintenance-vacuum-analyze",
+    "category": "pg-maintenance",
+    "title": "Vacuum and analyze a table",
+    "description": "Reclaims dead rows and refreshes planner statistics for one table.",
+    "tags": ["postgres", "vacuum", "analyze", "maintenance", "statistics"],
+    "aliases": ["vacuum analyze", "postgresql vacuum", "update statistics"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "psql",
+        "id": "pg-maintenance-vacuum-analyze-psql",
+        "command": "psql -d <db> -c 'VACUUM (VERBOSE, ANALYZE) <table>;'",
+        "note": "Plain VACUUM runs alongside normal reads and writes; autovacuum usually handles routine vacuuming.",
+        "safety": "modifying",
+        "docs": ["https://www.postgresql.org/docs/current/sql-vacuum.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.postgresql.org/docs/current/sql-vacuum.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://www.postgresql.org/docs/current/sql-vacuum.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.postgresql.org/docs/current/sql-vacuum.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "pg-maintenance-vacuum-full",
+    "category": "pg-maintenance",
+    "title": "Rewrite a table to reclaim space",
+    "description": "Uses VACUUM FULL to return unused space from a table to the operating system.",
+    "tags": ["postgres", "vacuum full", "shrink", "disk space", "maintenance"],
+    "aliases": ["vacuum full", "shrink table", "reclaim disk space"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "psql",
+        "id": "pg-maintenance-vacuum-full-psql",
+        "command": "psql -d <db> -c 'VACUUM (FULL) <table>;'",
+        "note": "VACUUM FULL rewrites the table, takes an exclusive lock and needs extra disk space, so it is not for routine use.",
+        "safety": "modifying",
+        "docs": ["https://www.postgresql.org/docs/current/sql-vacuum.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.postgresql.org/docs/current/sql-vacuum.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "warnings": ["The table is locked for the whole rewrite and free disk space must cover a second copy; schedule a maintenance window."],
+    "safety": "modifying",
+    "docs": ["https://www.postgresql.org/docs/current/sql-vacuum.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.postgresql.org/docs/current/sql-vacuum.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "pg-maintenance-activity",
+    "category": "pg-maintenance",
+    "title": "Show active queries",
+    "description": "Lists non-idle sessions and the queries they are running.",
+    "tags": ["postgres", "activity", "pg_stat_activity", "queries", "monitoring"],
+    "aliases": ["active queries", "show connections", "postgres activity"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "psql",
+        "id": "pg-maintenance-activity-psql",
+        "command": "psql -d postgres -c \"SELECT pid, usename, state, query FROM pg_stat_activity WHERE state <> 'idle';\"",
+        "note": "Add a state filter such as state = 'active' or order by query start time to narrow the list.",
+        "safety": "read-only",
+        "docs": ["https://www.postgresql.org/docs/current/monitoring-pg-stat-activity.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.postgresql.org/docs/current/monitoring-pg-stat-activity.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://www.postgresql.org/docs/current/monitoring-pg-stat-activity.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.postgresql.org/docs/current/monitoring-pg-stat-activity.html",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

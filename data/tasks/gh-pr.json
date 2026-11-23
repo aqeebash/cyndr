@@ -1,0 +1,175 @@
+[
+  {
+    "id": "gh-pr-list",
+    "category": "gh-pr",
+    "title": "List pull requests",
+    "description": "Shows open pull requests in the current repository or another one.",
+    "tags": ["gh", "pr", "pull request", "list", "open", "github"],
+    "aliases": ["gh pr list", "show pull requests", "find a pr"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh pr list",
+    "syntax": "gh pr list [flags]",
+    "safety": "read-only",
+    "docs": ["https://cli.github.com/manual/gh_pr_list"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_pr_list",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-pr-list-gh",
+        "command": "gh pr list --repo <owner>/<repo> --state open --limit <n>",
+        "note": "Add --draft to include draft pull requests, or --state closed to see merged and declined ones.",
+        "examples": [
+          {
+            "command": "gh pr list --limit 20",
+            "description": "Show up to 20 open pull requests here."
+          }
+        ],
+        "docs": ["https://cli.github.com/manual/gh_pr_list"]
+      }
+    ]
+  },
+  {
+    "id": "gh-pr-view",
+    "category": "gh-pr",
+    "title": "View a pull request",
+    "description": "Prints the status, checks and description of a pull request.",
+    "tags": ["gh", "pr", "pull request", "view", "checks", "github"],
+    "aliases": ["gh pr view", "open a pr", "read pull request"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh pr view",
+    "syntax": "gh pr view [<number> | <url> | <branch>] [flags]",
+    "safety": "read-only",
+    "docs": ["https://cli.github.com/manual/gh_pr_view"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_pr_view",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-pr-view-gh",
+        "command": "gh pr view <number> --repo <owner>/<repo>",
+        "note": "Use --web to open the pull request in a browser, or run gh pr checks <number> to see its status checks.",
+        "docs": ["https://cli.github.com/manual/gh_pr_view"]
+      }
+    ]
+  },
+  {
+    "id": "gh-pr-create",
+    "category": "gh-pr",
+    "title": "Open a pull request",
+    "description": "Creates a pull request from the current branch with a title and body.",
+    "tags": ["gh", "pr", "create", "open", "draft", "fill", "github"],
+    "aliases": ["gh pr create", "new pull request", "submit a pr"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh pr create",
+    "syntax": "gh pr create --title \"<title>\" --body \"<body>\"",
+    "safety": "modifying",
+    "docs": ["https://cli.github.com/manual/gh_pr_create"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_pr_create",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-pr-create-gh",
+        "command": "gh pr create --title \"<title>\" --body \"<body>\"",
+        "note": "Use --draft to open it as a draft, or --fill to reuse the latest commit title and body automatically.",
+        "examples": [
+          {
+            "command": "gh pr create --draft --fill --base main",
+            "description": "Open a draft PR against main using commit text."
+          }
+        ],
+        "docs": ["https://cli.github.com/manual/gh_pr_create"]
+      }
+    ]
+  },
+  {
+    "id": "gh-pr-checkout",
+    "category": "gh-pr",
+    "title": "Check out a pull request locally",
+    "description": "Creates a local branch from a pull request so you can run or review the changes.",
+    "tags": ["gh", "pr", "checkout", "branch", "review locally", "github"],
+    "aliases": ["gh pr checkout", "get pr branch", "switch to a pr"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh pr checkout",
+    "syntax": "gh pr checkout <number> [flags]",
+    "safety": "modifying",
+    "docs": ["https://cli.github.com/manual/gh_pr_checkout"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_pr_checkout",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-pr-checkout-gh",
+        "command": "gh pr checkout <number>",
+        "note": "Add --detach to inspect the commits without creating a local branch; --recurse-submodules updates submodules too.",
+        "examples": [
+          {
+            "command": "gh pr checkout <number> --repo <owner>/<repo>",
+            "description": "Check out a PR from another repository."
+          }
+        ],
+        "docs": ["https://cli.github.com/manual/gh_pr_checkout"]
+      }
+    ]
+  },
+  {
+    "id": "gh-pr-review-merge",
+    "category": "gh-pr",
+    "title": "Review and merge a pull request",
+    "description": "Records an approving review and merges the pull request with a squash strategy.",
+    "tags": ["gh", "pr", "review", "approve", "merge", "squash", "github"],
+    "aliases": ["gh pr merge", "gh pr review", "approve and merge", "squash merge"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh pr merge",
+    "syntax": "gh pr merge <number> --squash",
+    "safety": "modifying",
+    "docs": ["https://cli.github.com/manual/gh_pr_merge", "https://cli.github.com/manual/gh_pr_review"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_pr_merge",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-pr-review-merge-gh",
+        "command": "gh pr merge <number> --squash",
+        "note": "Review separately with gh pr review <number> --approve -b \"<body>\"; --rebase or --merge select other merge strategies.",
+        "examples": [
+          {
+            "command": "gh pr review <number> --approve -b \"<body>\"",
+            "description": "Approve a pull request with a comment."
+          },
+          {
+            "command": "gh pr merge <number> --auto --squash",
+            "description": "Enable auto-merge once required checks pass."
+          }
+        ],
+        "docs": ["https://cli.github.com/manual/gh_pr_merge", "https://cli.github.com/manual/gh_pr_review"]
+      }
+    ]
+  }
+]

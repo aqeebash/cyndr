@@ -1,0 +1,62 @@
+[
+  {
+    "id": "aws-iam-whoami",
+    "category": "aws-iam",
+    "title": "Check the current AWS identity",
+    "description": "Shows the account and ARN of the credentials in use.",
+    "tags": ["aws", "iam", "sts", "identity"],
+    "aliases": ["aws whoami", "current caller identity"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "aws",
+        "id": "aws-iam-whoami-aws",
+        "command": "aws sts get-caller-identity",
+        "note": "Useful for confirming which profile or role is active before changing resources.",
+        "safety": "read-only"
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "aws-iam-list-users",
+    "category": "aws-iam",
+    "title": "List IAM users",
+    "description": "Prints the IAM user names in the current account.",
+    "tags": ["aws", "iam", "users", "list"],
+    "aliases": ["show iam users"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "aws",
+        "id": "aws-iam-list-users-aws",
+        "command": "aws iam list-users --query 'Users[].UserName' --output text",
+        "note": "Requires permission to call iam:ListUsers.",
+        "safety": "read-only"
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "aws-iam-list-roles",
+    "category": "aws-iam",
+    "title": "List IAM roles",
+    "description": "Prints the IAM role names in the current account.",
+    "tags": ["aws", "iam", "roles", "list"],
+    "aliases": ["show iam roles"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "aws",
+        "id": "aws-iam-list-roles-aws",
+        "command": "aws iam list-roles --query 'Roles[].RoleName' --output text",
+        "note": "Use get-role to inspect the trust policy of a specific role.",
+        "safety": "read-only"
+      }
+    ],
+    "safety": "read-only"
+  }
+]

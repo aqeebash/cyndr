@@ -1,0 +1,114 @@
+[
+  {
+    "id": "jq-output-compact",
+    "category": "jq-output",
+    "title": "Print compact JSON",
+    "description": "Outputs valid JSON without indentation or extra whitespace.",
+    "tags": ["jq", "output", "compact", "json"],
+    "aliases": ["minify json", "jq one line"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://jqlang.github.io/jq/manual/"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://jqlang.github.io/jq/manual/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "jq",
+        "id": "jq-output-compact-jq",
+        "command": "jq -c '.' <file>",
+        "note": "Compact output is useful for logs and piping to other tools.",
+        "safety": "read-only",
+        "docs": ["https://jqlang.github.io/jq/manual/"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://jqlang.github.io/jq/manual/",
+          "verifiedOn": "2026-11-23"
+        },
+        "options": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "kind": "flag",
+            "token": "-c",
+            "valueType": "boolean",
+            "description": "Print compact JSON instead of pretty-printed JSON."
+          }
+        ]
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "jq-output-raw",
+    "category": "jq-output",
+    "title": "Print raw strings",
+    "description": "Outputs string results without JSON quotes.",
+    "tags": ["jq", "output", "raw", "strings"],
+    "aliases": ["jq no quotes", "plain text output"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://jqlang.github.io/jq/manual/"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://jqlang.github.io/jq/manual/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "jq",
+        "id": "jq-output-raw-jq",
+        "command": "jq -r '.name' <file>",
+        "note": "Use -j instead of -r to omit the trailing newline.",
+        "safety": "read-only",
+        "docs": ["https://jqlang.github.io/jq/manual/"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://jqlang.github.io/jq/manual/",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "jq-output-sorted-keys",
+    "category": "jq-output",
+    "title": "Sort object keys",
+    "description": "Prints JSON objects with keys in sorted order.",
+    "tags": ["jq", "output", "sort", "keys"],
+    "aliases": ["sort json keys", "jq -S"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://jqlang.github.io/jq/manual/"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://jqlang.github.io/jq/manual/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "jq",
+        "id": "jq-output-sorted-keys-jq",
+        "command": "jq -S '.' <file>",
+        "note": "Sorted keys make diffs of generated JSON easier to read.",
+        "safety": "read-only",
+        "docs": ["https://jqlang.github.io/jq/manual/"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://jqlang.github.io/jq/manual/",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only"
+  }
+]

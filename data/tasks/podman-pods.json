@@ -1,0 +1,70 @@
+[
+  {
+    "id": "podman-pod-create",
+    "category": "podman-pods",
+    "title": "Create a pod with a published port",
+    "description": "Creates a pod that shares networking between its containers.",
+    "tags": ["podman", "pod", "create", "network", "port"],
+    "aliases": ["podman pod create", "new pod", "create container group"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "podman",
+        "id": "podman-pod-create-podman",
+        "command": "podman pod create --name <pod> -p <host-port>:<container-port>",
+        "note": "Publish ports on the pod, then add containers with podman run --pod <pod> so they share its network namespace.",
+        "safety": "modifying",
+        "docs": ["https://docs.podman.io/en/latest/markdown/podman-pod-create.1.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.podman.io/en/latest/markdown/podman-pod-create.1.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://docs.podman.io/en/latest/Commands.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.podman.io/en/latest/Commands.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "podman-pod-list",
+    "category": "podman-pods",
+    "title": "List pods",
+    "description": "Shows pods and their current status on the host.",
+    "tags": ["podman", "pod", "ps", "list", "inspect"],
+    "aliases": ["podman pod ps", "list pods", "show pods"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "podman",
+        "id": "podman-pod-list-podman",
+        "command": "podman pod ps",
+        "note": "Use podman pod inspect <pod> for details and podman pod rm <pod> to remove an empty pod.",
+        "safety": "read-only",
+        "docs": ["https://docs.podman.io/en/latest/markdown/podman-pod-ps.1.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.podman.io/en/latest/markdown/podman-pod-ps.1.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://docs.podman.io/en/latest/Commands.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.podman.io/en/latest/Commands.html",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

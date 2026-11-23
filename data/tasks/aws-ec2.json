@@ -1,0 +1,62 @@
+[
+  {
+    "id": "aws-ec2-list",
+    "category": "aws-ec2",
+    "title": "List EC2 instances",
+    "description": "Shows EC2 instance ids, types and states in a compact table.",
+    "tags": ["aws", "ec2", "list", "instances"],
+    "aliases": ["show instances", "ec2 describe"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "aws",
+        "id": "aws-ec2-list-aws",
+        "command": "aws ec2 describe-instances --query 'Reservations[].Instances[].[InstanceId,InstanceType,State.Name]' --output table",
+        "note": "Add --region to query a Region other than your configured default.",
+        "safety": "read-only"
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "aws-ec2-start",
+    "category": "aws-ec2",
+    "title": "Start an EC2 instance",
+    "description": "Starts a stopped EC2 instance.",
+    "tags": ["aws", "ec2", "start", "power"],
+    "aliases": ["power on instance"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "aws",
+        "id": "aws-ec2-start-aws",
+        "command": "aws ec2 start-instances --instance-ids <instance-id>",
+        "note": "The instance may keep the same public IP or get a new one, depending on its configuration.",
+        "safety": "modifying"
+      }
+    ],
+    "safety": "modifying"
+  },
+  {
+    "id": "aws-ec2-stop",
+    "category": "aws-ec2",
+    "title": "Stop an EC2 instance",
+    "description": "Stops a running EC2 instance without terminating it.",
+    "tags": ["aws", "ec2", "stop", "power"],
+    "aliases": ["power off instance"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "aws",
+        "id": "aws-ec2-stop-aws",
+        "command": "aws ec2 stop-instances --instance-ids <instance-id>",
+        "note": "Use terminate-instances only when you intend to delete the instance permanently.",
+        "safety": "modifying"
+      }
+    ],
+    "safety": "modifying"
+  }
+]

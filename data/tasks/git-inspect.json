@@ -1,0 +1,166 @@
+[
+  {
+    "id": "git-check-status",
+    "category": "git-inspect",
+    "title": "Check repository status",
+    "description": "Shows the current branch and which files are staged, modified or untracked.",
+    "tags": ["git", "status", "changes", "branch", "untracked", "inspect"],
+    "aliases": ["git status", "what changed", "show modified files"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git status",
+    "syntax": "git status --short --branch",
+    "safety": "read-only",
+    "docs": ["https://git-scm.com/docs/git-status"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-status",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-check-status-git",
+        "command": "git status --short --branch",
+        "note": "-s and -b are the short forms; drop --short for the verbose, human-readable output.",
+        "options": [
+          {
+            "id": "short",
+            "label": "Short format",
+            "kind": "flag",
+            "token": "--short",
+            "valueType": "boolean",
+            "description": "Print compact status lines; -s is the short form."
+          },
+          {
+            "id": "branch",
+            "label": "Show branch",
+            "kind": "flag",
+            "token": "--branch",
+            "valueType": "boolean",
+            "description": "Include the current branch and its upstream tracking status; -b is the short form."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-status"]
+      }
+    ]
+  },
+  {
+    "id": "git-review-changes",
+    "category": "git-inspect",
+    "title": "Review staged and unstaged changes",
+    "description": "Prints line-by-line diffs for the working tree or for files already staged.",
+    "tags": ["git", "diff", "staged", "unstaged", "patch", "inspect"],
+    "aliases": ["git diff", "show diff", "see staged changes"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git diff",
+    "syntax": "git diff [options] [<commit>] [--] [<path>]",
+    "safety": "read-only",
+    "docs": ["https://git-scm.com/docs/git-diff"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-diff",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-review-changes-git",
+        "command": "git diff --staged",
+        "note": "Plain git diff shows unstaged edits; add <path> at the end to limit the output to one file.",
+        "examples": [
+          {
+            "command": "git diff",
+            "description": "Show changes not yet staged."
+          },
+          {
+            "command": "git diff --staged -- <path>",
+            "description": "Show only staged changes for one file."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-diff"]
+      }
+    ]
+  },
+  {
+    "id": "git-browse-history",
+    "category": "git-inspect",
+    "title": "Browse the commit graph",
+    "description": "Shows recent commits as a compact graph across every branch in the repository.",
+    "tags": ["git", "log", "oneline", "graph", "all", "decorate", "history"],
+    "aliases": ["git log --graph", "commit graph", "show all commits"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git log",
+    "syntax": "git log --oneline --graph --all --decorate -n <n>",
+    "safety": "read-only",
+    "docs": ["https://git-scm.com/docs/git-log"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-log",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-browse-history-git",
+        "command": "git log --oneline --graph --all --decorate -n <n>",
+        "note": "Drop --all to show only the current branch; -n limits how many commits are printed.",
+        "options": [
+          {
+            "id": "oneline",
+            "label": "One line per commit",
+            "kind": "flag",
+            "token": "--oneline",
+            "valueType": "boolean",
+            "description": "Abbreviate each commit to a single line."
+          },
+          {
+            "id": "graph",
+            "label": "Draw graph",
+            "kind": "flag",
+            "token": "--graph",
+            "valueType": "boolean",
+            "description": "Render branch and merge history as an ASCII graph."
+          },
+          {
+            "id": "all",
+            "label": "All refs",
+            "kind": "flag",
+            "token": "--all",
+            "valueType": "boolean",
+            "description": "Include commits reachable from any ref, not just HEAD."
+          },
+          {
+            "id": "decorate",
+            "label": "Show ref names",
+            "kind": "flag",
+            "token": "--decorate",
+            "valueType": "boolean",
+            "description": "Label commits with branch and tag names."
+          },
+          {
+            "id": "max-count",
+            "label": "Maximum commits",
+            "kind": "flag",
+            "token": "-n",
+            "placeholder": "<n>",
+            "valueType": "number",
+            "description": "Print at most this many commits."
+          }
+        ],
+        "examples": [
+          {
+            "command": "git log --oneline --graph --all --decorate -n 20",
+            "description": "Show the most recent 20 commits across all branches."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-log"]
+      }
+    ]
+  }
+]

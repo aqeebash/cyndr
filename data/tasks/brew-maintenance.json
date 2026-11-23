@@ -1,0 +1,138 @@
+[
+  {
+    "id": "brew-maintenance-update",
+    "category": "brew-maintenance",
+    "title": "Update Homebrew",
+    "description": "Refreshes Homebrew itself and the local formulae and casks index.",
+    "tags": ["brew", "homebrew", "update", "refresh", "index"],
+    "aliases": ["brew update", "update homebrew", "refresh package index"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "brew",
+        "id": "brew-maintenance-update-brew",
+        "command": "brew update",
+        "note": "Updates package definitions but does not upgrade installed packages.",
+        "safety": "modifying",
+        "docs": ["https://docs.brew.sh/Manpage"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.brew.sh/Manpage",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://docs.brew.sh/Manpage"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.brew.sh/Manpage",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "brew-maintenance-upgrade",
+    "category": "brew-maintenance",
+    "title": "Upgrade installed packages",
+    "description": "Upgrades all outdated formulae and casks to their latest versions.",
+    "tags": ["brew", "homebrew", "upgrade", "update", "outdated"],
+    "aliases": ["brew upgrade", "upgrade homebrew", "update installed packages"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "brew",
+        "id": "brew-maintenance-upgrade-brew",
+        "command": "brew upgrade",
+        "note": "Pass formula or cask names to upgrade only those; pinned packages are skipped.",
+        "safety": "modifying",
+        "docs": ["https://docs.brew.sh/Manpage"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.brew.sh/Manpage",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://docs.brew.sh/Manpage"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.brew.sh/Manpage",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "brew-maintenance-outdated",
+    "category": "brew-maintenance",
+    "title": "List outdated packages",
+    "description": "Shows installed formulae and casks that have newer versions available.",
+    "tags": ["brew", "homebrew", "outdated", "list", "versions"],
+    "aliases": ["brew outdated", "list outdated packages", "check for updates"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "brew",
+        "id": "brew-maintenance-outdated-brew",
+        "command": "brew outdated",
+        "note": "Use -q for names only or --json=v2 for machine-readable output.",
+        "safety": "read-only",
+        "docs": ["https://docs.brew.sh/Manpage"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.brew.sh/Manpage",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://docs.brew.sh/Manpage"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.brew.sh/Manpage",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "brew-maintenance-doctor",
+    "category": "brew-maintenance",
+    "title": "Diagnose Homebrew",
+    "description": "Checks the system for common Homebrew configuration problems.",
+    "tags": ["brew", "homebrew", "doctor", "diagnose", "troubleshoot"],
+    "aliases": ["brew doctor", "homebrew check", "troubleshoot homebrew"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "brew",
+        "id": "brew-maintenance-doctor-brew",
+        "command": "brew doctor",
+        "note": "Reports potential issues and exits non-zero when any are found; brew cleanup removes old versions and caches.",
+        "safety": "read-only",
+        "docs": ["https://docs.brew.sh/Manpage"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.brew.sh/Manpage",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://docs.brew.sh/Manpage"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.brew.sh/Manpage",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

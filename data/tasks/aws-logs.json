@@ -1,0 +1,62 @@
+[
+  {
+    "id": "aws-logs-tail",
+    "category": "aws-logs",
+    "title": "Tail a CloudWatch log group",
+    "description": "Streams new log events from a CloudWatch Logs group.",
+    "tags": ["aws", "cloudwatch", "logs", "tail"],
+    "aliases": ["follow cloudwatch logs", "logs tail"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "aws",
+        "id": "aws-logs-tail-aws",
+        "command": "aws logs tail <log-group> --follow",
+        "note": "Use --since to choose how much history to show before following.",
+        "safety": "read-only"
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "aws-logs-filter",
+    "category": "aws-logs",
+    "title": "Filter log events",
+    "description": "Searches a log group using a CloudWatch filter pattern.",
+    "tags": ["aws", "cloudwatch", "logs", "filter"],
+    "aliases": ["search cloudwatch logs"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "aws",
+        "id": "aws-logs-filter-aws",
+        "command": "aws logs filter-log-events --log-group-name <log-group> --filter-pattern '<pattern>'",
+        "note": "The pattern syntax is CloudWatch-specific, not regular expressions.",
+        "safety": "read-only"
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "aws-logs-list-groups",
+    "category": "aws-logs",
+    "title": "List CloudWatch log groups",
+    "description": "Shows the log groups available in the current Region.",
+    "tags": ["aws", "cloudwatch", "logs", "list"],
+    "aliases": ["show log groups"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "aws",
+        "id": "aws-logs-list-groups-aws",
+        "command": "aws logs describe-log-groups --query 'logGroups[].logGroupName' --output text",
+        "note": "Use --log-group-name-prefix to narrow the listing.",
+        "safety": "read-only"
+      }
+    ],
+    "safety": "read-only"
+  }
+]

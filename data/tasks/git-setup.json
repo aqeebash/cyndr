@@ -1,0 +1,113 @@
+[
+  {
+    "id": "git-configure-identity",
+    "category": "git-setup",
+    "title": "Set your Git author identity",
+    "description": "Sets the name and email Git records as the author of your commits.",
+    "tags": ["git", "config", "user.name", "user.email", "identity", "setup"],
+    "aliases": ["set git username", "set git email", "configure git author"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git config",
+    "explanation": "Writes both identity keys in one line so new commits have a consistent author.",
+    "syntax": "git config --global user.name \"<name>\" && git config --global user.email \"<email>\"",
+    "safety": "modifying",
+    "docs": ["https://git-scm.com/docs/git-config"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-config",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-configure-identity-git",
+        "command": "git config --global user.name \"<name>\" && git config --global user.email \"<email>\"",
+        "note": "--global writes to your user config; use --local to set it for one repository only.",
+        "options": [
+          {
+            "id": "scope",
+            "label": "Config scope",
+            "kind": "flag",
+            "token": "--global",
+            "valueType": "enum",
+            "acceptedValues": ["--global", "--local", "--system"],
+            "required": true,
+            "description": " which config file receives the values."
+          },
+          {
+            "id": "email",
+            "label": "Author email",
+            "kind": "positional",
+            "placeholder": "<email>",
+            "valueType": "string",
+            "required": true,
+            "description": "Email recorded on new commits."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-config"]
+      }
+    ]
+  },
+  {
+    "id": "git-default-branch",
+    "category": "git-setup",
+    "title": "Set the default branch name",
+    "description": "Makes new repositories start on a branch with the name you choose.",
+    "tags": ["git", "config", "init.defaultBranch", "main", "branch"],
+    "aliases": ["git default branch", "rename master to main", "init defaultBranch"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "safety": "modifying",
+    "docs": ["https://git-scm.com/docs/git-config"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-config",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-default-branch-git",
+        "command": "git config --global init.defaultBranch <branch>",
+        "note": "This affects future git init calls only; existing repositories keep their current branch name.",
+        "examples": [
+          {
+            "command": "git config --global init.defaultBranch main",
+            "description": "Use main as the initial branch name everywhere."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-config"]
+      }
+    ]
+  },
+  {
+    "id": "git-inspect-config",
+    "category": "git-setup",
+    "title": "Inspect Git configuration",
+    "description": "Lists every effective Git setting together with the file it came from.",
+    "tags": ["git", "config", "list", "show-origin", "settings"],
+    "aliases": ["show git config", "list git settings", "git config --list"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "safety": "read-only",
+    "docs": ["https://git-scm.com/docs/git-config"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-config",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-inspect-config-git",
+        "command": "git config --list --show-origin",
+        "note": "Use git config --get <key> to check a single value; add --global or --local to limit the scope.",
+        "docs": ["https://git-scm.com/docs/git-config"]
+      }
+    ]
+  }
+]

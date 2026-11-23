@@ -1,0 +1,138 @@
+[
+  {
+    "id": "git-merge-branch",
+    "category": "git-merge",
+    "title": "Merge a branch into the current branch",
+    "description": "Combines another branch's history into the branch you have checked out.",
+    "tags": ["git", "merge", "branch", "no-ff", "ff-only", "integrate"],
+    "aliases": ["git merge", "merge into main", "combine branches"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git merge",
+    "syntax": "git merge <branch>",
+    "safety": "modifying",
+    "docs": ["https://git-scm.com/docs/git-merge"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-merge",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-merge-branch-git",
+        "command": "git merge <branch>",
+        "note": "Add --no-ff to always create a merge commit, or --ff-only to refuse anything that is not a fast-forward.",
+        "options": [
+          {
+            "id": "no-ff",
+            "label": "Always create merge commit",
+            "kind": "flag",
+            "token": "--no-ff",
+            "valueType": "boolean",
+            "description": "Keep a visible merge commit even when a fast-forward is possible.",
+            "conflicts": ["ff-only", "squash"]
+          },
+          {
+            "id": "ff-only",
+            "label": "Fast-forward only",
+            "kind": "flag",
+            "token": "--ff-only",
+            "valueType": "boolean",
+            "description": "Merge only if the current branch can be moved forward directly.",
+            "conflicts": ["no-ff", "squash"]
+          },
+          {
+            "id": "squash",
+            "label": "Squash changes",
+            "kind": "flag",
+            "token": "--squash",
+            "valueType": "boolean",
+            "description": "Apply the changes without creating a merge commit; commit them yourself.",
+            "conflicts": ["no-ff", "ff-only"]
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-merge"]
+      }
+    ]
+  },
+  {
+    "id": "git-rebase-branch",
+    "category": "git-merge",
+    "title": "Rebase a branch onto another",
+    "description": "Replays your branch's commits on top of another branch for a linear history.",
+    "tags": ["git", "rebase", "branch", "linear history", "interactive", "integrate"],
+    "aliases": ["git rebase", "rebase onto main", "replay commits"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git rebase",
+    "syntax": "git rebase <base>",
+    "safety": "modifying",
+    "warnings": ["Rebasing rewrites commit hashes; avoid it on branches other people are working on."],
+    "docs": ["https://git-scm.com/docs/git-rebase"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-rebase",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-rebase-branch-git",
+        "command": "git rebase <base>",
+        "note": "Use git rebase -i <base> to reorder, squash or edit commits while replaying them.",
+        "examples": [
+          {
+            "command": "git rebase origin/main",
+            "description": "Replay your branch on the latest remote main."
+          },
+          {
+            "command": "git rebase -i HEAD~3",
+            "description": "Interactively edit the last three commits."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-rebase"]
+      }
+    ]
+  },
+  {
+    "id": "git-resolve-merge-conflict",
+    "category": "git-merge",
+    "title": "Resolve a merge or rebase conflict",
+    "description": "Shows how to finish or abort an integration stopped by conflicting changes.",
+    "tags": ["git", "conflict", "abort", "continue", "merge", "rebase"],
+    "aliases": ["git merge --abort", "git rebase --abort", "fix conflict"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "safety": "modifying",
+    "warnings": ["Aborting a rebase discards the replayed commits on that branch; save work first if unsure."],
+    "docs": ["https://git-scm.com/docs/git-merge", "https://git-scm.com/docs/git-rebase"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-merge",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-resolve-merge-conflict-git",
+        "command": "git rebase --abort",
+        "note": "For a merge, run git merge --abort instead; to finish after fixing files, stage them and run git rebase --continue or git merge --continue.",
+        "examples": [
+          {
+            "command": "git merge --abort",
+            "description": "Cancel a conflicted merge and restore the previous state."
+          },
+          {
+            "command": "git add <path> && git rebase --continue",
+            "description": "Stage the resolved file and continue the rebase."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-merge", "https://git-scm.com/docs/git-rebase"]
+      }
+    ]
+  }
+]

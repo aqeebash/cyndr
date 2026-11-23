@@ -1,0 +1,108 @@
+[
+  {
+    "id": "gh-auth-login",
+    "category": "gh-auth",
+    "title": "Log in to GitHub CLI",
+    "description": "Starts the interactive flow that stores credentials for GitHub CLI and Git.",
+    "tags": ["gh", "auth", "login", "authenticate", "credentials", "github"],
+    "aliases": ["gh auth login", "sign in to github cli", "authenticate gh"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh auth login",
+    "syntax": "gh auth login [flags]",
+    "safety": "modifying",
+    "docs": ["https://cli.github.com/manual/gh_auth_login"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_auth_login",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-auth-login-gh",
+        "command": "gh auth login",
+        "note": "Add --web to authenticate in a browser, or --hostname <host> for GitHub Enterprise Server.",
+        "examples": [
+          {
+            "command": "gh auth login --web --scopes repo,read:org",
+            "description": "Authenticate through the browser and request extra scopes."
+          }
+        ],
+        "docs": ["https://cli.github.com/manual/gh_auth_login"]
+      }
+    ]
+  },
+  {
+    "id": "gh-auth-status",
+    "category": "gh-auth",
+    "title": "Check GitHub CLI authentication",
+    "description": "Shows which accounts are authenticated and which scopes are active.",
+    "tags": ["gh", "auth", "status", "whoami", "scopes", "check login"],
+    "aliases": ["gh auth status", "am i logged in", "check github login"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh auth status",
+    "syntax": "gh auth status [flags]",
+    "safety": "read-only",
+    "docs": ["https://cli.github.com/manual/gh_auth_status"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_auth_status",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-auth-status-gh",
+        "command": "gh auth status",
+        "note": "Use --hostname <host> to check one GitHub instance, or --all for every configured host.",
+        "examples": [
+          {
+            "command": "gh auth status --hostname github.com",
+            "description": "Check only github.com authentication."
+          }
+        ],
+        "docs": ["https://cli.github.com/manual/gh_auth_status"]
+      }
+    ]
+  },
+  {
+    "id": "gh-auth-refresh-scopes",
+    "category": "gh-auth",
+    "title": "Refresh authentication scopes",
+    "description": "Re-authenticates an account to grant additional GitHub CLI scopes.",
+    "tags": ["gh", "auth", "refresh", "scopes", "permissions", "token"],
+    "aliases": ["gh auth refresh", "add gh scope", "renew github token"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh auth refresh",
+    "syntax": "gh auth refresh --scopes <scope>",
+    "safety": "modifying",
+    "warnings": ["Never paste a real token into a shared command or script; use the interactive login flow instead."],
+    "docs": ["https://cli.github.com/manual/gh_auth_refresh"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_auth_refresh",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-auth-refresh-scopes-gh",
+        "command": "gh auth refresh --scopes <scope>",
+        "note": "Separate several scopes with commas; run gh auth status afterwards to confirm them.",
+        "examples": [
+          {
+            "command": "gh auth refresh --scopes repo,workflow",
+            "description": "Grant repository and workflow scopes."
+          }
+        ],
+        "docs": ["https://cli.github.com/manual/gh_auth_refresh"]
+      }
+    ]
+  }
+]

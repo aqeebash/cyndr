@@ -1,0 +1,180 @@
+[
+  {
+    "id": "net-diagnostics-port-check",
+    "category": "net-diagnostics",
+    "title": "Check whether a TCP port is open",
+    "description": "Tests connectivity to a host and port without sending application data.",
+    "tags": ["diagnostics", "nc", "port", "connectivity"],
+    "aliases": ["test port", "netcat port check"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://man.openbsd.org/nc"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://man.openbsd.org/nc",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "nc",
+        "id": "net-diagnostics-port-check-nc",
+        "command": "nc -zv <host> <port>",
+        "note": "-z scans without sending data, -v reports the result.",
+        "safety": "read-only",
+        "docs": ["https://man.openbsd.org/nc"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://man.openbsd.org/nc",
+          "verifiedOn": "2026-11-23"
+        },
+        "options": [
+          {
+            "id": "zero-io",
+            "label": "Zero I/O mode",
+            "kind": "flag",
+            "token": "-z",
+            "valueType": "boolean",
+            "description": "Only report connection status, without sending data."
+          },
+          {
+            "id": "timeout",
+            "label": "Timeout",
+            "kind": "flag",
+            "token": "-w",
+            "placeholder": "<seconds>",
+            "valueType": "number",
+            "description": "Give up if a connection takes too long."
+          },
+          {
+            "id": "verbose",
+            "label": "Verbose",
+            "kind": "flag",
+            "token": "-v",
+            "valueType": "boolean",
+            "description": "Print connection details."
+          }
+        ]
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "net-diagnostics-trace-route",
+    "category": "net-diagnostics",
+    "title": "Trace the route to a host",
+    "description": "Shows the network hops between your machine and a remote host.",
+    "tags": ["diagnostics", "traceroute", "routing", "hops"],
+    "aliases": ["traceroute host", "network path"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "traceroute",
+        "id": "net-diagnostics-trace-route-traceroute",
+        "command": "traceroute <host>",
+        "note": "Add a packet-size or hop-limit argument if the default path is blocked.",
+        "safety": "read-only"
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "net-diagnostics-packet-capture",
+    "category": "net-diagnostics",
+    "title": "Capture network packets",
+    "description": "Captures a short packet sample on an interface for inspection.",
+    "tags": ["diagnostics", "tcpdump", "capture", "packets"],
+    "aliases": ["sniff traffic", "tcpdump capture"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://www.tcpdump.org/manpages/tcpdump.1.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.tcpdump.org/manpages/tcpdump.1.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "tcpdump",
+        "id": "net-diagnostics-packet-capture-tcpdump",
+        "command": "tcpdump -i <interface> -n -c <count> 'port <port>'",
+        "note": "Use -w <file> to save a capture instead of printing it; -r reads one back.",
+        "safety": "read-only",
+        "docs": ["https://www.tcpdump.org/manpages/tcpdump.1.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.tcpdump.org/manpages/tcpdump.1.html",
+          "verifiedOn": "2026-11-23"
+        },
+        "options": [
+          {
+            "id": "interface",
+            "label": "Interface",
+            "kind": "flag",
+            "token": "-i",
+            "placeholder": "<interface>",
+            "valueType": "string",
+            "description": "Network interface to listen on."
+          },
+          {
+            "id": "count",
+            "label": "Packet count",
+            "kind": "flag",
+            "token": "-c",
+            "placeholder": "<count>",
+            "valueType": "number",
+            "description": "Exit after capturing this many packets."
+          },
+          {
+            "id": "write-file",
+            "label": "Save to file",
+            "kind": "flag",
+            "token": "-w",
+            "placeholder": "<file>",
+            "valueType": "string",
+            "description": "Write raw packets to a file."
+          }
+        ]
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "net-diagnostics-http-timing",
+    "category": "net-diagnostics",
+    "title": "Measure HTTP request timing",
+    "description": "Prints timing breakdown values for an HTTP request.",
+    "tags": ["diagnostics", "curl", "timing", "performance"],
+    "aliases": ["measure latency", "curl timing"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://curl.se/docs/manpage.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://curl.se/docs/manpage.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "curl",
+        "id": "net-diagnostics-http-timing-curl",
+        "command": "curl -o /dev/null -s -w 'connect: %{time_connect} total: %{time_total}\\n' <url>",
+        "note": "-w supports many timing variables; -o discards the body so only metrics print.",
+        "safety": "read-only",
+        "docs": ["https://curl.se/docs/manpage.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://curl.se/docs/manpage.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only"
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "git-create-switch-branch",
+    "category": "git-branch",
+    "title": "Create and switch to a branch",
+    "description": "Creates a branch from the current commit and makes it the active branch.",
+    "tags": ["git", "branch", "switch", "checkout", "create branch", "-c"],
+    "aliases": ["git switch -c", "git checkout -b", "new branch"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git switch",
+    "syntax": "git switch -c <branch>",
+    "safety": "modifying",
+    "docs": ["https://git-scm.com/docs/git-switch"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-switch",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-create-switch-branch-git",
+        "command": "git switch -c <branch>",
+        "note": "git checkout -b <branch> is the older equivalent; add <start-point> to branch off a specific commit.",
+        "examples": [
+          {
+            "command": "git switch -c feature/login origin/main",
+            "description": "Start a new branch from the remote main branch."
+          },
+          {
+            "command": "git switch <branch>",
+            "description": "Switch to an existing branch without creating one."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-switch"]
+      }
+    ]
+  },
+  {
+    "id": "git-list-branches",
+    "category": "git-branch",
+    "title": "List local and remote branches",
+    "description": "Prints all branches, including remote-tracking ones, with their latest commit.",
+    "tags": ["git", "branch", "list", "all", "remote branches", "inspect"],
+    "aliases": ["git branch -a", "show branches", "list remote branches"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git branch",
+    "syntax": "git branch --all --verbose",
+    "safety": "read-only",
+    "docs": ["https://git-scm.com/docs/git-branch"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-branch",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-list-branches-git",
+        "command": "git branch --all --verbose",
+        "note": "The active branch is marked with *; remote-tracking branches appear as remotes/<name>/<branch>.",
+        "examples": [
+          {
+            "command": "git branch --list \"feature/*\"",
+            "description": "List only branches whose names start with feature/."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-branch"]
+      }
+    ]
+  },
+  {
+    "id": "git-delete-branch",
+    "category": "git-branch",
+    "title": "Delete a merged branch",
+    "description": "Removes a local branch after its work has been merged.",
+    "tags": ["git", "branch", "delete", "remove", "cleanup", "-d"],
+    "aliases": ["git branch -d", "remove branch", "delete local branch"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git branch -d",
+    "syntax": "git branch -d <branch>",
+    "safety": "destructive",
+    "warnings": ["-d refuses to delete a branch with unmerged commits; -D forces deletion and can lose work."],
+    "docs": ["https://git-scm.com/docs/git-branch"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-branch",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-delete-branch-git",
+        "command": "git branch -d <branch>",
+        "note": "Switch to another branch first; use git push origin --delete <branch> to remove the remote copy.",
+        "examples": [
+          {
+            "command": "git branch -D <branch>",
+            "description": "Force-delete a branch even if its commits are not merged."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-branch"]
+      }
+    ]
+  }
+]

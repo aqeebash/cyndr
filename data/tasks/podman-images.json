@@ -1,0 +1,105 @@
+[
+  {
+    "id": "podman-image-pull",
+    "category": "podman-images",
+    "title": "Pull an image",
+    "description": "Downloads a container image from a registry into local storage.",
+    "tags": ["podman", "image", "pull", "registry", "download"],
+    "aliases": ["podman pull", "download image", "fetch container image"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "podman",
+        "id": "podman-image-pull-podman",
+        "command": "podman pull <registry>/<namespace>/<image>:<tag>",
+        "note": "Add --platform <os>/<arch> to pin an architecture or --all-tags to fetch every tag.",
+        "safety": "modifying",
+        "docs": ["https://docs.podman.io/en/latest/markdown/podman-pull.1.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.podman.io/en/latest/markdown/podman-pull.1.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://docs.podman.io/en/latest/Commands.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.podman.io/en/latest/Commands.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "podman-image-list",
+    "category": "podman-images",
+    "title": "List local images",
+    "description": "Shows the container images stored on the local machine.",
+    "tags": ["podman", "image", "images", "ls", "list"],
+    "aliases": ["podman images", "list images", "show local images"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "podman",
+        "id": "podman-image-list-podman",
+        "command": "podman images",
+        "note": "podman image ls is an alias; use --format '{{.Repository}}:{{.Tag}}' for a script-friendly list.",
+        "safety": "read-only",
+        "docs": ["https://docs.podman.io/en/latest/markdown/podman-images.1.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.podman.io/en/latest/markdown/podman-images.1.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://docs.podman.io/en/latest/Commands.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.podman.io/en/latest/Commands.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "podman-image-remove",
+    "category": "podman-images",
+    "title": "Remove a local image",
+    "description": "Deletes an image from local container storage.",
+    "tags": ["podman", "image", "rm", "remove", "delete"],
+    "aliases": ["podman rmi", "delete image", "remove container image"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "podman",
+        "id": "podman-image-remove-podman",
+        "command": "podman image rm <image>:<tag>",
+        "note": "podman rmi is the short form; add -f only when you intend to override the in-use check.",
+        "safety": "destructive",
+        "docs": ["https://docs.podman.io/en/latest/markdown/podman-rmi.1.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.podman.io/en/latest/markdown/podman-rmi.1.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "warnings": ["Removing an image deletes its local layers; containers still using it must be removed first unless you force the removal."],
+    "safety": "destructive",
+    "docs": ["https://docs.podman.io/en/latest/Commands.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.podman.io/en/latest/Commands.html",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

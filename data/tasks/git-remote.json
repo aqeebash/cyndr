@@ -1,0 +1,146 @@
+[
+  {
+    "id": "git-add-remote",
+    "category": "git-remote",
+    "title": "Add a remote repository",
+    "description": "Registers a named remote URL that you can fetch from and push to.",
+    "tags": ["git", "remote", "add", "origin", "url", "setup"],
+    "aliases": ["git remote add", "connect remote", "set origin"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git remote add",
+    "syntax": "git remote add <name> <url>",
+    "safety": "modifying",
+    "docs": ["https://git-scm.com/docs/git-remote"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-remote",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-add-remote-git",
+        "command": "git remote add <name> <url>",
+        "note": "origin is the conventional name; run git remote -v to confirm the configured URLs.",
+        "examples": [
+          {
+            "command": "git remote add origin https://example.com/owner/repo.git",
+            "description": "Add a repository as origin."
+          },
+          {
+            "command": "git remote set-url origin <url>",
+            "description": "Change the URL of an existing remote."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-remote"]
+      }
+    ]
+  },
+  {
+    "id": "git-fetch-pull-updates",
+    "category": "git-remote",
+    "title": "Fetch and pull the latest changes",
+    "description": "Downloads remote updates and rebases your local commits on top of the upstream branch.",
+    "tags": ["git", "pull", "fetch", "rebase", "update", "remote"],
+    "aliases": ["git pull --rebase", "git fetch --prune", "get latest changes"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git pull",
+    "syntax": "git pull --rebase",
+    "safety": "modifying",
+    "docs": ["https://git-scm.com/docs/git-pull", "https://git-scm.com/docs/git-fetch"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-pull",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-fetch-pull-updates-git",
+        "command": "git pull --rebase",
+        "note": "Use git fetch --all --prune to update tracking branches and remove stale ones without changing your working files.",
+        "examples": [
+          {
+            "command": "git fetch --all --prune",
+            "description": "Refresh all remotes and delete gone branches."
+          },
+          {
+            "command": "git pull --ff-only",
+            "description": "Pull only when the update can fast-forward; never create a merge commit."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-pull", "https://git-scm.com/docs/git-fetch"]
+      }
+    ]
+  },
+  {
+    "id": "git-push-branch",
+    "category": "git-remote",
+    "title": "Push a branch to the remote",
+    "description": "Uploads local commits and optionally sets the branch's upstream tracking reference.",
+    "tags": ["git", "push", "upstream", "set-upstream", "force-with-lease", "remote"],
+    "aliases": ["git push -u", "publish branch", "push to origin"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git push",
+    "syntax": "git push -u <remote> <branch>",
+    "safety": "modifying",
+    "warnings": ["Never use --force on a shared branch: it can overwrite your teammates' commits; prefer --force-with-lease."],
+    "docs": ["https://git-scm.com/docs/git-push"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-push",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-push-branch-git",
+        "command": "git push -u <remote> <branch>",
+        "note": "-u records the upstream so future git pull and git push need no arguments; use --force-with-lease when pushing a rebased branch.",
+        "options": [
+          {
+            "id": "set-upstream",
+            "label": "Set upstream",
+            "kind": "flag",
+            "token": "-u",
+            "valueType": "boolean",
+            "description": "Track the pushed remote branch; --set-upstream is the long form."
+          },
+          {
+            "id": "force-with-lease",
+            "label": "Safe force push",
+            "kind": "flag",
+            "token": "--force-with-lease",
+            "valueType": "boolean",
+            "description": "Force the update only if the remote branch is still at the commit you expect."
+          },
+          {
+            "id": "delete",
+            "label": "Delete remote branch",
+            "kind": "flag",
+            "token": "--delete",
+            "valueType": "boolean",
+            "description": "Remove the named remote branch instead of pushing commits."
+          }
+        ],
+        "examples": [
+          {
+            "command": "git push -u origin feature/login",
+            "description": "Publish a new branch and track it."
+          },
+          {
+            "command": "git push --force-with-lease origin feature/login",
+            "description": "Update a rebased branch while protecting unexpected remote changes."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-push"]
+      }
+    ]
+  }
+]

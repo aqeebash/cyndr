@@ -1,0 +1,168 @@
+[
+  {
+    "id": "podman-container-run",
+    "category": "podman-containers",
+    "title": "Run a detached container",
+    "description": "Starts a named container in the background with a published port.",
+    "tags": ["podman", "run", "container", "detach", "publish", "port"],
+    "aliases": ["podman run", "start container", "run docker-style container"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "podman",
+        "id": "podman-container-run-podman",
+        "command": "podman run -d --name <name> -p <host-port>:<container-port> <image>:<tag>",
+        "note": "-d detaches and prints the container ID; -p publishes a port and --name sets a stable name.",
+        "safety": "modifying",
+        "docs": ["https://docs.podman.io/en/latest/markdown/podman-run.1.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.podman.io/en/latest/markdown/podman-run.1.html",
+          "verifiedOn": "2026-11-23"
+        },
+        "options": [
+          {
+            "id": "detach",
+            "label": "Detached",
+            "kind": "flag",
+            "token": "-d",
+            "valueType": "boolean",
+            "description": "Run the container in the background."
+          },
+          {
+            "id": "name",
+            "label": "Name",
+            "kind": "flag",
+            "token": "--name",
+            "placeholder": "<name>",
+            "valueType": "string",
+            "description": "Assign a name to the container."
+          },
+          {
+            "id": "publish",
+            "label": "Publish port",
+            "kind": "flag",
+            "token": "-p",
+            "placeholder": "<host-port>:<container-port>",
+            "valueType": "string",
+            "repeatable": true,
+            "description": "Map a host port to a container port."
+          }
+        ]
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://docs.podman.io/en/latest/Commands.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.podman.io/en/latest/Commands.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "podman-container-list",
+    "category": "podman-containers",
+    "title": "List containers",
+    "description": "Shows containers on the host, including stopped ones.",
+    "tags": ["podman", "ps", "containers", "list", "all"],
+    "aliases": ["podman ps", "list containers", "show running containers"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "podman",
+        "id": "podman-container-list-podman",
+        "command": "podman ps -a",
+        "note": "Drop -a for running containers only; use podman logs -f <name> for output and podman inspect <name> for details.",
+        "safety": "read-only",
+        "docs": ["https://docs.podman.io/en/latest/markdown/podman-ps.1.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.podman.io/en/latest/markdown/podman-ps.1.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://docs.podman.io/en/latest/Commands.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.podman.io/en/latest/Commands.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "podman-container-exec",
+    "category": "podman-containers",
+    "title": "Open a shell in a container",
+    "description": "Runs an interactive command inside a running container.",
+    "tags": ["podman", "exec", "interactive", "shell", "container"],
+    "aliases": ["podman exec", "exec into container", "container shell"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "podman",
+        "id": "podman-container-exec-podman",
+        "command": "podman exec -it <name> sh",
+        "note": "-i keeps stdin open and -t allocates a TTY; replace sh with bash if the image provides it.",
+        "safety": "modifying",
+        "docs": ["https://docs.podman.io/en/latest/markdown/podman-exec.1.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.podman.io/en/latest/markdown/podman-exec.1.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://docs.podman.io/en/latest/Commands.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.podman.io/en/latest/Commands.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "podman-container-stop-remove",
+    "category": "podman-containers",
+    "title": "Stop and remove a container",
+    "description": "Stops a running container and then deletes it in one line.",
+    "tags": ["podman", "stop", "rm", "remove", "cleanup", "container"],
+    "aliases": ["podman stop rm", "delete container", "remove stopped container"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "podman",
+        "id": "podman-container-stop-remove-podman",
+        "command": "podman stop <name> && podman rm <name>",
+        "note": "Use podman rm -f <name> to stop and remove in a single step when you intend to force it.",
+        "safety": "destructive",
+        "docs": ["https://docs.podman.io/en/latest/markdown/podman-rm.1.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.podman.io/en/latest/markdown/podman-rm.1.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "warnings": ["Removing a container discards its writable layer and any data not stored in a volume."],
+    "safety": "destructive",
+    "docs": ["https://docs.podman.io/en/latest/Commands.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.podman.io/en/latest/Commands.html",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

@@ -1,0 +1,143 @@
+[
+  {
+    "id": "pg-connect-database",
+    "category": "pg-connect",
+    "title": "Connect to a database",
+    "description": "Opens an interactive psql session against a named database.",
+    "tags": ["postgres", "psql", "connect", "login", "host", "port", "user"],
+    "aliases": ["psql connect", "log in to postgres", "postgres login", "connect db"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "psql",
+        "id": "pg-connect-database-psql",
+        "command": "psql -h <host> -p <port> -U <user> -d <db>",
+        "note": "Omit -h for a local Unix socket connection; add -W to force a password prompt.",
+        "safety": "read-only",
+        "docs": ["https://www.postgresql.org/docs/current/app-psql.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.postgresql.org/docs/current/app-psql.html",
+          "verifiedOn": "2026-11-23"
+        },
+        "options": [
+          {
+            "id": "host",
+            "label": "Host",
+            "kind": "flag",
+            "token": "-h",
+            "placeholder": "<host>",
+            "valueType": "string",
+            "description": "Server host name or Unix socket directory."
+          },
+          {
+            "id": "port",
+            "label": "Port",
+            "kind": "flag",
+            "token": "-p",
+            "placeholder": "<port>",
+            "valueType": "number",
+            "description": "TCP port or socket file extension."
+          },
+          {
+            "id": "username",
+            "label": "User",
+            "kind": "flag",
+            "token": "-U",
+            "placeholder": "<user>",
+            "valueType": "string",
+            "description": "Database user to connect as."
+          },
+          {
+            "id": "database",
+            "label": "Database",
+            "kind": "flag",
+            "token": "-d",
+            "placeholder": "<db>",
+            "valueType": "string",
+            "required": true,
+            "description": "Name of the database to open."
+          }
+        ]
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://www.postgresql.org/docs/current/app-psql.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.postgresql.org/docs/current/app-psql.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "pg-connect-uri",
+    "category": "pg-connect",
+    "title": "Connect with a connection URI",
+    "description": "Connects to PostgreSQL using a single libpq connection string.",
+    "tags": ["postgres", "psql", "conninfo", "uri", "sslmode", "connection string"],
+    "aliases": ["postgres connection string", "psql uri", "conninfo"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "psql",
+        "id": "pg-connect-uri-psql",
+        "command": "psql postgresql://<user>@<host>:<port>/<db>?sslmode=require",
+        "note": "A URI replaces separate -h, -p, -U and -d flags; sslmode can be changed in the query string.",
+        "safety": "read-only",
+        "docs": ["https://www.postgresql.org/docs/current/app-psql.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.postgresql.org/docs/current/app-psql.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://www.postgresql.org/docs/current/app-psql.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.postgresql.org/docs/current/app-psql.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "pg-connect-one-shot",
+    "category": "pg-connect",
+    "title": "Run one query and exit",
+    "description": "Runs a single SQL command through psql without opening an interactive session.",
+    "tags": ["postgres", "psql", "-c", "query", "script"],
+    "aliases": ["psql -c", "one-off query", "run sql from shell"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "psql",
+        "id": "pg-connect-one-shot-psql",
+        "command": "psql -d <db> -c 'SELECT version();'",
+        "note": "-c runs one command and exits; use -f <path> to run a SQL script file.",
+        "safety": "read-only",
+        "docs": ["https://www.postgresql.org/docs/current/app-psql.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.postgresql.org/docs/current/app-psql.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://www.postgresql.org/docs/current/app-psql.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.postgresql.org/docs/current/app-psql.html",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

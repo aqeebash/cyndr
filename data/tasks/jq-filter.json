@@ -1,0 +1,123 @@
+[
+  {
+    "id": "jq-filter-path",
+    "category": "jq-filter",
+    "title": "Read values by path",
+    "description": "Extracts fields from a JSON document using a path expression.",
+    "tags": ["jq", "filter", "path", "fields"],
+    "aliases": ["jq get field", "json path"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://jqlang.github.io/jq/manual/"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://jqlang.github.io/jq/manual/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "jq",
+        "id": "jq-filter-path-jq",
+        "command": "jq '.user.name' <file>",
+        "note": "Use .[0] for arrays and .foo? to ignore missing fields.",
+        "safety": "read-only",
+        "docs": ["https://jqlang.github.io/jq/manual/"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://jqlang.github.io/jq/manual/",
+          "verifiedOn": "2026-11-23"
+        },
+        "options": [
+          {
+            "id": "filter",
+            "label": "Filter",
+            "kind": "positional",
+            "placeholder": "'<jq-expression>'",
+            "valueType": "string",
+            "required": true,
+            "description": "jq filter expression applied to the input."
+          },
+          {
+            "id": "file",
+            "label": "Input file",
+            "kind": "positional",
+            "placeholder": "<file>",
+            "valueType": "string",
+            "description": "JSON file to read; omit to read stdin."
+          }
+        ]
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "jq-filter-select",
+    "category": "jq-filter",
+    "title": "Select matching items",
+    "description": "Keeps only array items that satisfy a condition.",
+    "tags": ["jq", "filter", "select", "arrays"],
+    "aliases": ["jq where", "filter array"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://jqlang.github.io/jq/manual/"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://jqlang.github.io/jq/manual/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "jq",
+        "id": "jq-filter-select-jq",
+        "command": "jq '.items[] | select(.active == true)' <file>",
+        "note": ".[] streams array elements; select keeps those where the condition is true.",
+        "safety": "read-only",
+        "docs": ["https://jqlang.github.io/jq/manual/"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://jqlang.github.io/jq/manual/",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "jq-filter-recursive",
+    "category": "jq-filter",
+    "title": "Search nested JSON recursively",
+    "description": "Finds objects anywhere in a document that contain a given key.",
+    "tags": ["jq", "filter", "recursive", "nested"],
+    "aliases": ["deep search json", "recursive jq"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://jqlang.github.io/jq/manual/"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://jqlang.github.io/jq/manual/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "jq",
+        "id": "jq-filter-recursive-jq",
+        "command": "jq '.. | objects | select(has(\"<key>\"))' <file>",
+        "note": "The .. filter descends through every value in the document.",
+        "safety": "read-only",
+        "docs": ["https://jqlang.github.io/jq/manual/"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://jqlang.github.io/jq/manual/",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only"
+  }
+]

@@ -1,0 +1,161 @@
+[
+  {
+    "id": "net-transfer-wget-download",
+    "category": "net-transfer",
+    "title": "Download a file with wget",
+    "description": "Downloads a URL to a named local file, resuming a partial download if needed.",
+    "tags": ["download", "wget", "resume", "file"],
+    "aliases": ["wget file", "resume download"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://www.gnu.org/software/wget/manual/"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.gnu.org/software/wget/manual/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "wget",
+        "id": "net-transfer-wget-download-wget",
+        "command": "wget -c -O <file> <url>",
+        "note": "-c continues a partial file; -O chooses the destination name.",
+        "safety": "modifying",
+        "docs": ["https://www.gnu.org/software/wget/manual/"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.gnu.org/software/wget/manual/",
+          "verifiedOn": "2026-11-23"
+        },
+        "options": [
+          {
+            "id": "url",
+            "label": "URL",
+            "kind": "positional",
+            "placeholder": "<url>",
+            "valueType": "string",
+            "required": true,
+            "description": "The address to download."
+          },
+          {
+            "id": "output-document",
+            "label": "Output file",
+            "kind": "flag",
+            "token": "-O",
+            "placeholder": "<file>",
+            "valueType": "string",
+            "description": "Write the download to this file."
+          },
+          {
+            "id": "continue",
+            "label": "Continue",
+            "kind": "flag",
+            "token": "-c",
+            "valueType": "boolean",
+            "description": "Resume a partially downloaded file."
+          },
+          {
+            "id": "timeout",
+            "label": "Timeout",
+            "kind": "flag",
+            "token": "-T",
+            "placeholder": "<seconds>",
+            "valueType": "number",
+            "description": "Set the network read timeout."
+          }
+        ]
+      }
+    ],
+    "safety": "modifying"
+  },
+  {
+    "id": "net-transfer-scp-copy",
+    "category": "net-transfer",
+    "title": "Copy a file over SSH",
+    "description": "Copies a local file or directory to a remote host with scp.",
+    "tags": ["scp", "ssh", "copy", "upload"],
+    "aliases": ["secure copy", "upload file"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://man.openbsd.org/scp"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://man.openbsd.org/scp",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "scp",
+        "id": "net-transfer-scp-copy-scp",
+        "command": "scp -r <path> <user>@<host>:<path>",
+        "note": "-r copies directories recursively; omit it for a single file.",
+        "safety": "modifying",
+        "docs": ["https://man.openbsd.org/scp"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://man.openbsd.org/scp",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying"
+  },
+  {
+    "id": "net-transfer-sftp-session",
+    "category": "net-transfer",
+    "title": "Open an SFTP session",
+    "description": "Starts an interactive SFTP session and shows the basic transfer commands.",
+    "tags": ["sftp", "ssh", "interactive", "upload", "download"],
+    "aliases": ["sftp shell", "secure ftp"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://man.openbsd.org/sftp"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://man.openbsd.org/sftp",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "sftp",
+        "id": "net-transfer-sftp-session-sftp",
+        "command": "sftp <user>@<host>",
+        "note": "Inside the session use get, put, ls, mkdir and rm; -b runs a batch file.",
+        "safety": "read-only",
+        "docs": ["https://man.openbsd.org/sftp"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://man.openbsd.org/sftp",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "net-transfer-rsync-sync",
+    "category": "net-transfer",
+    "title": "Sync directories with rsync",
+    "description": "Efficiently mirrors a source directory to a destination over SSH.",
+    "tags": ["rsync", "sync", "mirror", "ssh"],
+    "aliases": ["mirror directory", "rsync over ssh"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "rsync",
+        "id": "net-transfer-rsync-sync-rsync",
+        "command": "rsync -av <src>/ <user>@<host>:<dest>/",
+        "note": "Add --delete only when the destination should exactly mirror the source.",
+        "safety": "modifying"
+      }
+    ],
+    "safety": "modifying"
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "net-certs-inspect",
+    "category": "net-certs",
+    "title": "Inspect a certificate",
+    "description": "Prints the full details of a local X.509 certificate.",
+    "tags": ["openssl", "certificate", "x509", "inspect"],
+    "aliases": ["show certificate", "decode cert"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "openssl",
+        "id": "net-certs-inspect-openssl",
+        "command": "openssl x509 -in <cert-file> -noout -text",
+        "note": "-noout suppresses the PEM block so only human-readable fields are shown.",
+        "safety": "read-only"
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "net-certs-verify-chain",
+    "category": "net-certs",
+    "title": "Verify a certificate chain",
+    "description": "Checks a certificate against a trusted CA certificate.",
+    "tags": ["openssl", "certificate", "verify", "ca"],
+    "aliases": ["check certificate chain", "openssl verify"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "openssl",
+        "id": "net-certs-verify-chain-openssl",
+        "command": "openssl verify -CAfile <ca-file> <cert-file>",
+        "note": "The CA file must contain the issuer certificate chain.",
+        "safety": "read-only"
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "net-certs-generate-key",
+    "category": "net-certs",
+    "title": "Generate a private key",
+    "description": "Creates a new RSA private key with OpenSSL.",
+    "tags": ["openssl", "key", "rsa", "generate"],
+    "aliases": ["new private key", "genpkey"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "openssl",
+        "id": "net-certs-generate-key-openssl",
+        "command": "openssl genpkey -algorithm RSA -out <key-file>",
+        "note": "Protect the output file; never commit a private key to source control.",
+        "safety": "modifying"
+      }
+    ],
+    "safety": "modifying"
+  },
+  {
+    "id": "net-certs-remote-tls",
+    "category": "net-certs",
+    "title": "Inspect a remote TLS certificate",
+    "description": "Connects to a TLS service and displays its certificate details.",
+    "tags": ["openssl", "tls", "ssl", "s_client", "remote"],
+    "aliases": ["check remote cert", "openssl s_client"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "openssl",
+        "id": "net-certs-remote-tls-openssl",
+        "command": "openssl s_client -connect <host>:<port> </dev/null",
+        "note": "Add -servername <host> when the service uses SNI.",
+        "safety": "read-only"
+      }
+    ],
+    "safety": "read-only"
+  }
+]

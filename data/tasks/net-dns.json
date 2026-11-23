@@ -1,0 +1,120 @@
+[
+  {
+    "id": "net-dns-a-record",
+    "category": "net-dns",
+    "title": "Look up an A record",
+    "description": "Resolves a hostname to its IPv4 addresses.",
+    "tags": ["dns", "dig", "a-record", "lookup"],
+    "aliases": ["resolve hostname", "dig A"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://bind9.readthedocs.io/en/latest/manpages.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://bind9.readthedocs.io/en/latest/manpages.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "dig",
+        "id": "net-dns-a-record-dig",
+        "command": "dig <name> A +short",
+        "note": "@<server> queries a specific resolver; +short prints only the answers.",
+        "safety": "read-only",
+        "docs": ["https://bind9.readthedocs.io/en/latest/manpages.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://bind9.readthedocs.io/en/latest/manpages.html",
+          "verifiedOn": "2026-11-23"
+        },
+        "options": [
+          {
+            "id": "name",
+            "label": "Name",
+            "kind": "positional",
+            "placeholder": "<name>",
+            "valueType": "string",
+            "required": true,
+            "description": "Hostname to resolve."
+          },
+          {
+            "id": "server",
+            "label": "Server",
+            "kind": "flag",
+            "token": "@<server>",
+            "placeholder": "<server>",
+            "valueType": "string",
+            "description": "Query this DNS server directly."
+          },
+          {
+            "id": "short",
+            "label": "Short output",
+            "kind": "flag",
+            "token": "+short",
+            "valueType": "boolean",
+            "description": "Print only the answer section."
+          }
+        ]
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "net-dns-mx-record",
+    "category": "net-dns",
+    "title": "Look up mail exchangers",
+    "description": "Shows the MX records that handle email for a domain.",
+    "tags": ["dns", "dig", "nslookup", "mx", "email"],
+    "aliases": ["dig MX", "mail exchanger lookup"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "dig",
+        "id": "net-dns-mx-record-dig",
+        "command": "dig <name> MX +short",
+        "note": "Prints the MX preference and hostname for each mail exchanger.",
+        "safety": "read-only",
+        "docs": ["https://bind9.readthedocs.io/en/latest/manpages.html"]
+      },
+      {
+        "manager": "nslookup",
+        "id": "net-dns-mx-record-nslookup",
+        "command": "nslookup -type=MX <name>",
+        "note": "Alternative resolver query; add a server name to query a specific DNS server.",
+        "safety": "read-only"
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "net-dns-reverse",
+    "category": "net-dns",
+    "title": "Reverse lookup an IP address",
+    "description": "Finds the hostname associated with an IP address via PTR records.",
+    "tags": ["dns", "dig", "nslookup", "ptr", "reverse"],
+    "aliases": ["reverse dns", "PTR lookup"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "dig",
+        "id": "net-dns-reverse-dig",
+        "command": "dig -x <ip> +short",
+        "note": "-x performs the reverse lookup and builds the in-addr.arpa name.",
+        "safety": "read-only",
+        "docs": ["https://bind9.readthedocs.io/en/latest/manpages.html"]
+      },
+      {
+        "manager": "nslookup",
+        "id": "net-dns-reverse-nslookup",
+        "command": "nslookup <ip>",
+        "note": "With an IP argument, nslookup returns the corresponding name.",
+        "safety": "read-only"
+      }
+    ],
+    "safety": "read-only"
+  }
+]

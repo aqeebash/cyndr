@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cyndr/flag.schema.json",
+  "title": "Cyndr flag file",
+  "description": "An array of independently browsable command flags.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "pack",
+      "commands",
+      "description",
+      "argumentType",
+      "takesValue",
+      "optional"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "pack": {
+        "type": "string"
+      },
+      "commands": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string"
+        }
+      },
+      "short": {
+        "type": "string"
+      },
+      "long": {
+        "type": "string"
+      },
+      "aliases": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "description": {
+        "type": "string",
+        "minLength": 3
+      },
+      "explanation": {
+        "type": "string"
+      },
+      "argumentType": {
+        "type": "string",
+        "enum": [
+          "none",
+          "string",
+          "number",
+          "enum",
+          "list"
+        ]
+      },
+      "takesValue": {
+        "type": "boolean"
+      },
+      "optional": {
+        "type": "boolean"
+      },
+      "repeatable": {
+        "type": "boolean"
+      },
+      "defaultValue": {
+        "type": "string"
+      },
+      "acceptedValues": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "example": {
+        "type": "string"
+      },
+      "version": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "introduced": {
+            "type": "string"
+          },
+          "deprecated": {
+            "type": "string"
+          },
+          "removed": {
+            "type": "string"
+          },
+          "lastVerified": {
+            "type": "string"
+          },
+          "behavior": {
+            "type": "string"
+          }
+        }
+      },
+      "platforms": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "linux",
+            "macos",
+            "windows",
+            "bsd",
+            "any"
+          ]
+        }
+      },
+      "conflicts": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "requires": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "related": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "verification": {
+        "type": "object"
+      },
+      "source": {
+        "type": "string",
+        "format": "uri"
+      }
+    }
+  }
+}

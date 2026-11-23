@@ -1,0 +1,70 @@
+[
+  {
+    "id": "podman-network-list",
+    "category": "podman-networks",
+    "title": "List networks",
+    "description": "Shows the Podman networks available on the host.",
+    "tags": ["podman", "network", "ls", "list", "inspect"],
+    "aliases": ["podman network ls", "list podman networks", "show networks"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "podman",
+        "id": "podman-network-list-podman",
+        "command": "podman network ls",
+        "note": "Use podman network inspect <network> to see its subnet, gateway and attached containers.",
+        "safety": "read-only",
+        "docs": ["https://docs.podman.io/en/latest/markdown/podman-network-ls.1.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.podman.io/en/latest/markdown/podman-network-ls.1.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://docs.podman.io/en/latest/Commands.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.podman.io/en/latest/Commands.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "podman-network-create",
+    "category": "podman-networks",
+    "title": "Create a network",
+    "description": "Creates a user-defined network for containers to join.",
+    "tags": ["podman", "network", "create", "subnet", "dns"],
+    "aliases": ["podman network create", "new network", "create bridge network"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "podman",
+        "id": "podman-network-create-podman",
+        "command": "podman network create <network>",
+        "note": "Add --subnet <cidr> to choose an address range; attach containers with podman run --network <network>.",
+        "safety": "modifying",
+        "docs": ["https://docs.podman.io/en/latest/markdown/podman-network-create.1.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.podman.io/en/latest/markdown/podman-network-create.1.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://docs.podman.io/en/latest/Commands.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.podman.io/en/latest/Commands.html",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

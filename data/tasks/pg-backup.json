@@ -1,0 +1,106 @@
+[
+  {
+    "id": "pg-backup-custom",
+    "category": "pg-backup",
+    "title": "Back up a database to an archive",
+    "description": "Dumps one PostgreSQL database into a compressed custom-format archive.",
+    "tags": ["postgres", "pg_dump", "backup", "dump", "custom format"],
+    "aliases": ["pg_dump", "database dump", "backup postgres"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "psql",
+        "id": "pg-backup-custom-psql",
+        "command": "pg_dump -Fc -f <path>.dump -h <host> -U <user> <db>",
+        "note": "-Fc writes the custom format used by pg_restore; -Fd writes a directory archive that supports parallel dumps with -j.",
+        "safety": "read-only",
+        "docs": ["https://www.postgresql.org/docs/current/app-pgdump.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.postgresql.org/docs/current/app-pgdump.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://www.postgresql.org/docs/current/app-pgdump.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.postgresql.org/docs/current/app-pgdump.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "pg-backup-restore-archive",
+    "category": "pg-backup",
+    "title": "Restore a custom-format archive",
+    "description": "Restores a pg_dump archive directly into an existing database.",
+    "tags": ["postgres", "pg_restore", "restore", "archive", "dump"],
+    "aliases": ["pg_restore", "restore dump", "restore postgres backup"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "psql",
+        "id": "pg-backup-restore-archive-psql",
+        "command": "pg_restore -d <db> -h <host> -U <user> <path>.dump",
+        "note": "Add -j <n> for a parallel restore or -C to create the database named in the archive.",
+        "safety": "modifying",
+        "docs": ["https://www.postgresql.org/docs/current/app-pgrestore.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.postgresql.org/docs/current/app-pgrestore.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "warnings": ["Restoring executes SQL from the dump; inspect an untrusted archive before running it."],
+    "safety": "modifying",
+    "docs": ["https://www.postgresql.org/docs/current/app-pgrestore.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.postgresql.org/docs/current/app-pgrestore.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "pg-backup-restore-sql",
+    "category": "pg-backup",
+    "title": "Restore a plain SQL dump",
+    "description": "Loads a plain-text pg_dump script into a database with psql.",
+    "tags": ["postgres", "psql", "restore", "sql script", "dump"],
+    "aliases": ["restore sql dump", "psql -f", "import postgres dump"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "psql",
+        "id": "pg-backup-restore-sql-psql",
+        "command": "psql -X -d <db> -f <path>.sql",
+        "note": "Plain-text dumps are restored with psql, not pg_restore; -X skips ~/.psqlrc for a clean restore.",
+        "safety": "modifying",
+        "docs": ["https://www.postgresql.org/docs/current/app-pgdump.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.postgresql.org/docs/current/app-pgdump.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "warnings": ["The dump script runs with the privileges of the connecting user; review it before restoring into a production database."],
+    "safety": "modifying",
+    "docs": ["https://www.postgresql.org/docs/current/app-pgdump.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.postgresql.org/docs/current/app-pgdump.html",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

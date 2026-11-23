@@ -1,0 +1,258 @@
+[
+  {
+    "id": "docker-run-detach",
+    "pack": "docker",
+    "commands": ["docker-run-detached"],
+    "short": "-d",
+    "long": "--detach",
+    "description": "Run the container in the background and print its ID.",
+    "explanation": "Detached containers exit when their root process exits. Combine with --rm to remove the container automatically when it stops.",
+    "argumentType": "none",
+    "takesValue": false,
+    "optional": true,
+    "example": "docker run -d --name web nginx",
+    "platforms": ["linux", "macos", "windows"],
+    "related": ["docker-run-publish", "docker-run-rm", "docker-run-name"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.docker.com/reference/cli/docker/container/run/",
+      "verifiedOn": "2026-11-23",
+      "notes": "Checked against the official docker container run option table."
+    },
+    "source": "https://docs.docker.com/reference/cli/docker/container/run/"
+  },
+  {
+    "id": "docker-run-publish",
+    "pack": "docker",
+    "commands": ["docker-run-detached", "docker-container-port"],
+    "short": "-p",
+    "long": "--publish",
+    "aliases": ["--publish"],
+    "description": "Publish a container port to the host.",
+    "explanation": "Accepts host:container mappings such as 8080:80. Without a host address the port is published on all interfaces.",
+    "argumentType": "string",
+    "takesValue": true,
+    "optional": true,
+    "example": "docker run -p 8080:80 nginx",
+    "platforms": ["linux", "macos", "windows"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.docker.com/reference/cli/docker/container/run/",
+      "verifiedOn": "2026-11-23"
+    },
+    "source": "https://docs.docker.com/reference/cli/docker/container/run/"
+  },
+  {
+    "id": "docker-run-volume",
+    "pack": "docker",
+    "commands": ["docker-run-detached"],
+    "short": "-v",
+    "long": "--volume",
+    "description": "Mount a host path or named volume into the container.",
+    "explanation": "Use host-path:container-path. The newer --mount flag has a stricter key=value syntax and is recommended for new scripts.",
+    "argumentType": "string",
+    "takesValue": true,
+    "optional": true,
+    "repeatable": true,
+    "example": "docker run -v ./content:/content nginx",
+    "related": ["docker-run-mount"],
+    "platforms": ["linux", "macos", "windows"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.docker.com/reference/cli/docker/container/run/",
+      "verifiedOn": "2026-11-23"
+    },
+    "source": "https://docs.docker.com/reference/cli/docker/container/run/"
+  },
+  {
+    "id": "docker-run-mount",
+    "pack": "docker",
+    "commands": ["docker-run-detached"],
+    "long": "--mount",
+    "description": "Attach a filesystem mount using key=value syntax.",
+    "explanation": "Supports type=bind, type=volume and type=tmpfs. Docker recommends --mount over -v for new scripts.",
+    "argumentType": "string",
+    "takesValue": true,
+    "optional": true,
+    "example": "docker run --mount type=bind,src=/data,dst=/data nginx",
+    "related": ["docker-run-volume"],
+    "platforms": ["linux", "macos", "windows"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.docker.com/reference/cli/docker/container/run/",
+      "verifiedOn": "2026-11-23"
+    },
+    "source": "https://docs.docker.com/reference/cli/docker/container/run/"
+  },
+  {
+    "id": "docker-run-name",
+    "pack": "docker",
+    "commands": ["docker-run-detached"],
+    "long": "--name",
+    "description": "Assign a name to the container.",
+    "explanation": "A custom name is easier to remember than the random name Docker generates, and works with other container commands.",
+    "argumentType": "string",
+    "takesValue": true,
+    "optional": true,
+    "example": "docker run --name web -d nginx",
+    "platforms": ["linux", "macos", "windows"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.docker.com/reference/cli/docker/container/run/",
+      "verifiedOn": "2026-11-23"
+    },
+    "source": "https://docs.docker.com/reference/cli/docker/container/run/"
+  },
+  {
+    "id": "docker-run-rm",
+    "pack": "docker",
+    "commands": ["docker-run-auto-remove"],
+    "long": "--rm",
+    "description": "Remove the container and its anonymous volumes when it exits.",
+    "explanation": "Useful for short-lived containers. A detached container started with --rm is removed when it exits or the daemon stops.",
+    "argumentType": "none",
+    "takesValue": false,
+    "optional": true,
+    "example": "docker run --rm -it alpine sh",
+    "related": ["docker-run-detach"],
+    "platforms": ["linux", "macos", "windows"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.docker.com/reference/cli/docker/container/run/",
+      "verifiedOn": "2026-11-23"
+    },
+    "source": "https://docs.docker.com/reference/cli/docker/container/run/"
+  },
+  {
+    "id": "docker-run-env",
+    "pack": "docker",
+    "commands": ["docker-run-detached"],
+    "short": "-e",
+    "long": "--env",
+    "description": "Set an environment variable in the container.",
+    "explanation": "Pass KEY=value, or just KEY to forward a variable from the local environment. Repeat the flag for multiple variables.",
+    "argumentType": "string",
+    "takesValue": true,
+    "optional": true,
+    "repeatable": true,
+    "example": "docker run -e NODE_ENV=production nginx",
+    "platforms": ["linux", "macos", "windows"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.docker.com/reference/cli/docker/container/run/",
+      "verifiedOn": "2026-11-23"
+    },
+    "source": "https://docs.docker.com/reference/cli/docker/container/run/"
+  },
+  {
+    "id": "docker-run-network",
+    "pack": "docker",
+    "commands": ["docker-run-detached"],
+    "long": "--network",
+    "description": "Connect the container to a network.",
+    "explanation": "User-defined bridge networks provide DNS resolution between containers by name. Repeat the flag to join multiple networks.",
+    "argumentType": "string",
+    "takesValue": true,
+    "optional": true,
+    "example": "docker run --network my-net -d nginx",
+    "platforms": ["linux", "macos", "windows"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.docker.com/reference/cli/docker/container/run/",
+      "verifiedOn": "2026-11-23"
+    },
+    "source": "https://docs.docker.com/reference/cli/docker/container/run/"
+  },
+  {
+    "id": "docker-run-restart",
+    "pack": "docker",
+    "commands": ["docker-run-detached"],
+    "long": "--restart",
+    "description": "Set the restart policy applied when the container exits.",
+    "explanation": "Accepted policies are no, on-failure[:max-retries], always and unless-stopped.",
+    "argumentType": "enum",
+    "takesValue": true,
+    "optional": true,
+    "defaultValue": "no",
+    "acceptedValues": ["no", "on-failure", "always", "unless-stopped"],
+    "example": "docker run --restart unless-stopped -d redis",
+    "platforms": ["linux", "macos", "windows"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.docker.com/reference/cli/docker/container/run/",
+      "verifiedOn": "2026-11-23"
+    },
+    "source": "https://docs.docker.com/reference/cli/docker/container/run/"
+  },
+  {
+    "id": "docker-build-tag",
+    "pack": "docker",
+    "commands": ["docker-image-build", "docker-image-build-flags"],
+    "short": "-t",
+    "long": "--tag",
+    "description": "Name and optionally tag the built image.",
+    "explanation": "Use the name:tag format, for example my-app:1.0.0. You can provide multiple tags for one build.",
+    "argumentType": "string",
+    "takesValue": true,
+    "optional": true,
+    "example": "docker build -t my-app:latest .",
+    "platforms": ["linux", "macos", "windows"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.docker.com/reference/cli/docker/buildx/build/",
+      "verifiedOn": "2026-11-23"
+    },
+    "source": "https://docs.docker.com/reference/cli/docker/buildx/build/"
+  },
+  {
+    "id": "docker-build-file",
+    "pack": "docker",
+    "commands": ["docker-image-build", "docker-image-build-flags"],
+    "short": "-f",
+    "long": "--file",
+    "description": "Use an alternative Dockerfile path.",
+    "explanation": "The default is PATH/Dockerfile. Useful when keeping Dockerfiles in a separate directory.",
+    "argumentType": "string",
+    "takesValue": true,
+    "optional": true,
+    "example": "docker build -f docker/Dockerfile.prod -t my-app .",
+    "platforms": ["linux", "macos", "windows"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.docker.com/reference/cli/docker/buildx/build/",
+      "verifiedOn": "2026-11-23"
+    },
+    "source": "https://docs.docker.com/reference/cli/docker/buildx/build/"
+  },
+  {
+    "id": "docker-build-no-cache",
+    "pack": "docker",
+    "commands": ["docker-image-build-flags"],
+    "long": "--no-cache",
+    "description": "Do not use cached layers when building the image.",
+    "explanation": "Forces all steps to run again, which is useful when a cached layer is stale.",
+    "argumentType": "none",
+    "takesValue": false,
+    "optional": true,
+    "example": "docker build --no-cache -t my-app .",
+    "platforms": ["linux", "macos", "windows"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.docker.com/reference/cli/docker/image/build/",
+      "verifiedOn": "2026-11-23"
+    },
+    "source": "https://docs.docker.com/reference/cli/docker/image/build/"
+  }
+]

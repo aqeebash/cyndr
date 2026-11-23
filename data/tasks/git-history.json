@@ -1,0 +1,105 @@
+[
+  {
+    "id": "git-file-history",
+    "category": "git-history",
+    "title": "See the history of a file",
+    "description": "Lists commits that touched a file, following it across renames.",
+    "tags": ["git", "log", "file", "follow", "history", "blame"],
+    "aliases": ["git log --follow", "file history", "who changed this file"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git log --follow",
+    "syntax": "git log --follow --oneline -- <path>",
+    "safety": "read-only",
+    "docs": ["https://git-scm.com/docs/git-log"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-log",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-file-history-git",
+        "command": "git log --follow --oneline -- <path>",
+        "note": "The -- separates the path from revision names; use git blame <path> to see which commit last changed each line.",
+        "docs": ["https://git-scm.com/docs/git-log"]
+      }
+    ]
+  },
+  {
+    "id": "git-compare-branches",
+    "category": "git-history",
+    "title": "Compare two branches",
+    "description": "Lists the commits or file changes that differ between a base branch and a feature branch.",
+    "tags": ["git", "log", "diff", "compare", "branches", "range"],
+    "aliases": ["git diff branches", "compare to main", "commits ahead"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git log range",
+    "syntax": "git log --oneline <base>..<branch>",
+    "safety": "read-only",
+    "docs": ["https://git-scm.com/docs/git-log", "https://git-scm.com/docs/git-diff"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-log",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-compare-branches-git",
+        "command": "git log --oneline <base>..<branch>",
+        "note": "Use git diff <base>...<branch> for the file changes since the branches diverged; two dots compare the tip snapshots directly.",
+        "examples": [
+          {
+            "command": "git log --oneline main..feature/login",
+            "description": "List commits on feature/login that are not on main."
+          },
+          {
+            "command": "git diff main...feature/login --stat",
+            "description": "Summarize file changes since the two branches diverged."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-log", "https://git-scm.com/docs/git-diff"]
+      }
+    ]
+  },
+  {
+    "id": "git-find-introducing-commit",
+    "category": "git-history",
+    "title": "Find the commit that introduced text",
+    "description": "Searches commit diffs for a string or pattern and prints the matching commits.",
+    "tags": ["git", "log", "search", "pickaxe", "-S", "history"],
+    "aliases": ["git log -S", "find commit with string", "pickaxe search"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git log -S",
+    "syntax": "git log -S\"<text>\" --oneline",
+    "safety": "read-only",
+    "docs": ["https://git-scm.com/docs/git-log"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-log",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-find-introducing-commit-git",
+        "command": "git log -S\"<text>\" --oneline",
+        "note": "-S counts occurrences of the exact string; use -G\"<regex>\" to match a regular expression instead.",
+        "examples": [
+          {
+            "command": "git log -S\"TODO\" --oneline -- src/",
+            "description": "Find commits that added or removed TODO in src/."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-log"]
+      }
+    ]
+  }
+]

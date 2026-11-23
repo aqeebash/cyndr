@@ -1,0 +1,62 @@
+[
+  {
+    "id": "aws-configure-profile",
+    "category": "aws-configure",
+    "title": "Configure a named profile",
+    "description": "Runs the interactive AWS CLI configuration wizard for a named profile.",
+    "tags": ["aws", "configure", "profile", "credentials"],
+    "aliases": ["aws configure", "set aws profile"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "aws",
+        "id": "aws-configure-profile-aws",
+        "command": "aws configure --profile <profile>",
+        "note": "Prompts for access key, secret key, region and output format.",
+        "safety": "modifying"
+      }
+    ],
+    "safety": "modifying"
+  },
+  {
+    "id": "aws-configure-list",
+    "category": "aws-configure",
+    "title": "Show active configuration",
+    "description": "Lists the configuration values the AWS CLI is currently using.",
+    "tags": ["aws", "configure", "list", "debug"],
+    "aliases": ["aws config check", "show aws settings"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "aws",
+        "id": "aws-configure-list-aws",
+        "command": "aws configure list --profile <profile>",
+        "note": "Shows where each setting came from without printing the secret key.",
+        "safety": "read-only"
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "aws-configure-set-region",
+    "category": "aws-configure",
+    "title": "Set the default Region",
+    "description": "Writes a default AWS Region into a named profile.",
+    "tags": ["aws", "configure", "region", "settings"],
+    "aliases": ["set aws region"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "aws",
+        "id": "aws-configure-set-region-aws",
+        "command": "aws configure set region <region> --profile <profile>",
+        "note": "Omit --profile to update the default profile.",
+        "safety": "modifying"
+      }
+    ],
+    "safety": "modifying"
+  }
+]

@@ -1,0 +1,115 @@
+[
+  {
+    "id": "jq-transform-map",
+    "category": "jq-transform",
+    "title": "Map items to new values",
+    "description": "Transforms every element of an array with a jq expression.",
+    "tags": ["jq", "transform", "map", "arrays"],
+    "aliases": ["jq map", "project json array"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://jqlang.github.io/jq/manual/"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://jqlang.github.io/jq/manual/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "jq",
+        "id": "jq-transform-map-jq",
+        "command": "jq 'map(.name)' <file>",
+        "note": "map(f) is shorthand for [.[] | f] and keeps the array shape.",
+        "safety": "read-only",
+        "docs": ["https://jqlang.github.io/jq/manual/"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://jqlang.github.io/jq/manual/",
+          "verifiedOn": "2026-11-23"
+        },
+        "options": [
+          {
+            "id": "map-expression",
+            "label": "Map expression",
+            "kind": "positional",
+            "placeholder": "'map(<expression>)'",
+            "valueType": "string",
+            "required": true,
+            "description": "Expression applied to each array element."
+          }
+        ]
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "jq-transform-reduce",
+    "category": "jq-transform",
+    "title": "Reduce values to one result",
+    "description": "Aggregates an array into a single value with an accumulator.",
+    "tags": ["jq", "transform", "reduce", "aggregate"],
+    "aliases": ["jq sum", "aggregate json"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://jqlang.github.io/jq/manual/"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://jqlang.github.io/jq/manual/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "jq",
+        "id": "jq-transform-reduce-jq",
+        "command": "jq 'reduce .[] as $x (0; . + $x)' <file>",
+        "note": "The first parenthesized value is the initial accumulator, the second updates it.",
+        "safety": "read-only",
+        "docs": ["https://jqlang.github.io/jq/manual/"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://jqlang.github.io/jq/manual/",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "jq-transform-group",
+    "category": "jq-transform",
+    "title": "Group items by a field",
+    "description": "Groups array items by a key and counts each group.",
+    "tags": ["jq", "transform", "group", "count"],
+    "aliases": ["jq group_by", "count by field"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://jqlang.github.io/jq/manual/"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://jqlang.github.io/jq/manual/",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "jq",
+        "id": "jq-transform-group-jq",
+        "command": "jq 'group_by(.type) | map({type: .[0].type, count: length})' <file>",
+        "note": "group_by sorts its input by the key before grouping.",
+        "safety": "read-only",
+        "docs": ["https://jqlang.github.io/jq/manual/"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://jqlang.github.io/jq/manual/",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only"
+  }
+]

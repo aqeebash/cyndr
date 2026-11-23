@@ -1,0 +1,105 @@
+[
+  {
+    "id": "pg-users-create",
+    "category": "pg-users",
+    "title": "Create a login role",
+    "description": "Creates a PostgreSQL role that can log in with a password.",
+    "tags": ["postgres", "role", "user", "create", "login"],
+    "aliases": ["create user", "create role", "postgres add user"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "psql",
+        "id": "pg-users-create-psql",
+        "command": "psql -d postgres -c \"CREATE ROLE <user> WITH LOGIN PASSWORD '<password>';\"",
+        "note": "Use a .pgpass file or a secret manager instead of shell history for the real password.",
+        "safety": "modifying",
+        "docs": ["https://www.postgresql.org/docs/current/sql-createrole.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.postgresql.org/docs/current/sql-createrole.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "warnings": ["Never paste a real password into shared shell history; replace <password> with a securely supplied secret."],
+    "safety": "modifying",
+    "docs": ["https://www.postgresql.org/docs/current/sql-createrole.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.postgresql.org/docs/current/sql-createrole.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "pg-users-grant",
+    "category": "pg-users",
+    "title": "Grant database privileges",
+    "description": "Gives a role access to a database, schema and existing tables.",
+    "tags": ["postgres", "grant", "privileges", "permissions", "role"],
+    "aliases": ["grant permissions", "postgres grant select", "give access to user"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "psql",
+        "id": "pg-users-grant-psql",
+        "command": "psql -d <db> -c \"GRANT CONNECT ON DATABASE <db> TO <user>;\" -c \"GRANT USAGE ON SCHEMA public TO <user>;\" -c \"GRANT SELECT ON ALL TABLES IN SCHEMA public TO <user>;\"",
+        "note": "Repeated -c options run in order; use ALTER DEFAULT PRIVILEGES for tables created later.",
+        "safety": "modifying",
+        "docs": ["https://www.postgresql.org/docs/current/sql-grant.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.postgresql.org/docs/current/sql-grant.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://www.postgresql.org/docs/current/sql-grant.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.postgresql.org/docs/current/sql-grant.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "pg-users-list",
+    "category": "pg-users",
+    "title": "List roles",
+    "description": "Shows all PostgreSQL roles and their attributes.",
+    "tags": ["postgres", "psql", "roles", "users", "\\du"],
+    "aliases": ["list users", "show roles", "postgres users"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "psql",
+        "id": "pg-users-list-psql",
+        "command": "psql -d postgres -c '\\du'",
+        "note": "The \\du+ variant also shows each role's membership and description.",
+        "safety": "read-only",
+        "docs": ["https://www.postgresql.org/docs/current/app-psql.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.postgresql.org/docs/current/app-psql.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://www.postgresql.org/docs/current/app-psql.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.postgresql.org/docs/current/app-psql.html",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

@@ -1,0 +1,111 @@
+[
+  {
+    "id": "glab-pipeline-list",
+    "category": "glab-pipelines",
+    "title": "List GitLab pipelines",
+    "description": "Prints recent CI/CD pipelines for the current project or another one.",
+    "tags": ["glab", "pipeline", "ci", "list", "status", "gitlab"],
+    "aliases": ["glab pipeline list", "glab ci list", "show pipelines"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "glab ci list",
+    "syntax": "glab ci list [flags]",
+    "safety": "read-only",
+    "docs": ["https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/list.md"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/list.md",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "glab",
+        "id": "glab-pipeline-list-glab",
+        "command": "glab ci list --status <status>",
+        "note": "The older glab pipeline list alias still works but is deprecated; omit --status to list pipelines in every state.",
+        "examples": [
+          {
+            "command": "glab ci list --status failed --repo <namespace>/<project>",
+            "description": "List failed pipelines in another project."
+          }
+        ],
+        "docs": ["https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/list.md"]
+      }
+    ]
+  },
+  {
+    "id": "glab-pipeline-status-checks",
+    "category": "glab-pipelines",
+    "title": "Check pipeline status and jobs",
+    "description": "Follows the current branch's pipeline and inspects the jobs it contains.",
+    "tags": ["glab", "pipeline", "ci", "status", "jobs", "checks", "gitlab"],
+    "aliases": ["glab pipeline status", "glab ci status", "pipeline checks"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "glab ci status",
+    "syntax": "glab ci status [flags]",
+    "safety": "read-only",
+    "docs": ["https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/status.md", "https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/get.md"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/status.md",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "glab",
+        "id": "glab-pipeline-status-checks-glab",
+        "command": "glab ci status --live",
+        "note": "Use glab ci get --pipeline-id <id> for one pipeline's job results; glab pipeline status is the deprecated alias.",
+        "examples": [
+          {
+            "command": "glab ci get --pipeline-id <id> --status failed",
+            "description": "Show only failed jobs in a pipeline."
+          },
+          {
+            "command": "glab ci view <branch> --web",
+            "description": "Open a branch's pipeline in a browser."
+          }
+        ],
+        "docs": ["https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/status.md", "https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/get.md", "https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/view.md"]
+      }
+    ]
+  },
+  {
+    "id": "glab-pipeline-retry",
+    "category": "glab-pipelines",
+    "title": "Retry a failed pipeline job",
+    "description": "Re-runs a job from a CI/CD pipeline instead of restarting the whole pipeline.",
+    "tags": ["glab", "pipeline", "ci", "retry", "job", "failed", "gitlab"],
+    "aliases": ["glab pipeline retry", "glab ci retry", "rerun failed job"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "glab ci retry",
+    "syntax": "glab ci retry [<job-id | job-name>] [flags]",
+    "safety": "modifying",
+    "docs": ["https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/retry.md", "https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/lint.md"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/retry.md",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "glab",
+        "id": "glab-pipeline-retry-glab",
+        "command": "glab ci retry <job-id> --pipeline-id <id>",
+        "note": "Omit the job argument to pick one interactively; glab pipeline retry is the deprecated alias.",
+        "examples": [
+          {
+            "command": "glab ci lint",
+            "description": "Validate .gitlab-ci.yml before retrying."
+          }
+        ],
+        "docs": ["https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/retry.md", "https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/lint.md"]
+      }
+    ]
+  }
+]

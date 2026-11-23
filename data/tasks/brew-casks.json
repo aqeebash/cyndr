@@ -1,0 +1,70 @@
+[
+  {
+    "id": "brew-casks-install",
+    "category": "brew-casks",
+    "title": "Install a cask",
+    "description": "Installs a GUI application distributed as a Homebrew cask.",
+    "tags": ["brew", "homebrew", "cask", "install", "app"],
+    "aliases": ["brew cask install", "install mac app", "brew install cask"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "brew",
+        "id": "brew-casks-install-brew",
+        "command": "brew install --cask <cask>",
+        "note": "--force overwrites existing files, and --zap (on reinstall) removes all files associated with a cask.",
+        "safety": "modifying",
+        "docs": ["https://docs.brew.sh/Manpage"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.brew.sh/Manpage",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://docs.brew.sh/Manpage"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.brew.sh/Manpage",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "brew-casks-list",
+    "category": "brew-casks",
+    "title": "List installed casks",
+    "description": "Shows cask applications installed by Homebrew.",
+    "tags": ["brew", "homebrew", "cask", "list", "installed"],
+    "aliases": ["brew cask list", "list installed apps", "show casks"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "brew",
+        "id": "brew-casks-list-brew",
+        "command": "brew list --cask",
+        "note": "Add --versions to show installed versions; remove one with brew uninstall --cask <cask>.",
+        "safety": "read-only",
+        "docs": ["https://docs.brew.sh/Manpage"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.brew.sh/Manpage",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://docs.brew.sh/Manpage"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.brew.sh/Manpage",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "git-stage-files",
+    "category": "git-commit",
+    "title": "Stage files for a commit",
+    "description": "Adds selected files or all changes to the index ready for the next commit.",
+    "tags": ["git", "add", "stage", "index", "patch", "commit"],
+    "aliases": ["git add", "stage changes", "add files to git"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git add",
+    "syntax": "git add <path>",
+    "safety": "modifying",
+    "docs": ["https://git-scm.com/docs/git-add"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-add",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-stage-files-git",
+        "command": "git add <path>",
+        "note": "Use git add -A for every change in the repository, or git add -p to choose individual hunks.",
+        "options": [
+          {
+            "id": "all",
+            "label": "All changes",
+            "kind": "flag",
+            "token": "-A",
+            "valueType": "boolean",
+            "description": "Stage new, modified and deleted files across the whole repository.",
+            "conflicts": ["patch"]
+          },
+          {
+            "id": "patch",
+            "label": "Interactive patch",
+            "kind": "flag",
+            "token": "-p",
+            "valueType": "boolean",
+            "description": "Review and stage changes hunk by hunk.",
+            "conflicts": ["all"]
+          },
+          {
+            "id": "update",
+            "label": "Tracked files only",
+            "kind": "flag",
+            "token": "-u",
+            "valueType": "boolean",
+            "description": "Stage modifications and deletions of tracked files, but not new files."
+          }
+        ],
+        "examples": [
+          {
+            "command": "git add src/index.ts",
+            "description": "Stage one file."
+          },
+          {
+            "command": "git add -p",
+            "description": "Select hunks interactively."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-add"]
+      }
+    ]
+  },
+  {
+    "id": "git-commit-message",
+    "category": "git-commit",
+    "title": "Commit staged changes with a message",
+    "description": "Records the staged snapshot in a new commit with a message supplied inline.",
+    "tags": ["git", "commit", "message", "-m", "staged", "save"],
+    "aliases": ["git commit -m", "make a commit", "save changes with message"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git commit",
+    "syntax": "git commit -m \"<message>\"",
+    "safety": "modifying",
+    "docs": ["https://git-scm.com/docs/git-commit"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-commit",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-commit-message-git",
+        "command": "git commit -m \"<message>\"",
+        "note": "Add -a to commit modifications to tracked files without staging them first; untracked files still need git add.",
+        "options": [
+          {
+            "id": "message",
+            "label": "Commit message",
+            "kind": "flag",
+            "token": "-m",
+            "placeholder": "<message>",
+            "valueType": "string",
+            "required": true,
+            "repeatable": true,
+            "description": "Message for the commit; repeating -m creates separate paragraphs."
+          },
+          {
+            "id": "all",
+            "label": "All tracked changes",
+            "kind": "flag",
+            "token": "-a",
+            "valueType": "boolean",
+            "description": "Automatically stage modified and deleted tracked files before committing."
+          },
+          {
+            "id": "amend",
+            "label": "Amend previous commit",
+            "kind": "flag",
+            "token": "--amend",
+            "valueType": "boolean",
+            "description": "Replace the last commit instead of creating a new one.",
+            "conflicts": ["all"]
+          }
+        ],
+        "examples": [
+          {
+            "command": "git commit -am \"Fix typo in docs\"",
+            "description": "Stage tracked edits and commit them in one step."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-commit"]
+      }
+    ]
+  },
+  {
+    "id": "git-amend-commit",
+    "category": "git-commit",
+    "title": "Amend the last commit",
+    "description": "Replaces the most recent commit with new content or a corrected message.",
+    "tags": ["git", "commit", "amend", "no-edit", "fix message", "rewrite"],
+    "aliases": ["git commit --amend", "fix last commit", "change commit message"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git commit --amend",
+    "syntax": "git commit --amend --no-edit",
+    "safety": "modifying",
+    "warnings": ["Amending rewrites the commit hash; avoid it for commits already pushed to a shared branch."],
+    "docs": ["https://git-scm.com/docs/git-commit"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-commit",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-amend-commit-git",
+        "command": "git commit --amend --no-edit",
+        "note": "Stage your fixes first; drop --no-edit to edit the message, or use -m \"<message>\" to replace it directly.",
+        "options": [
+          {
+            "id": "amend",
+            "label": "Amend last commit",
+            "kind": "flag",
+            "token": "--amend",
+            "valueType": "boolean",
+            "required": true,
+            "description": "Replace HEAD with a new commit built from the staged changes."
+          },
+          {
+            "id": "no-edit",
+            "label": "Keep the message",
+            "kind": "flag",
+            "token": "--no-edit",
+            "valueType": "boolean",
+            "description": "Reuse the previous commit message without opening an editor.",
+            "conflicts": ["message"]
+          },
+          {
+            "id": "message",
+            "label": "New message",
+            "kind": "flag",
+            "token": "-m",
+            "placeholder": "<message>",
+            "valueType": "string",
+            "description": "Replace the message instead of editing it interactively.",
+            "conflicts": ["no-edit"]
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-commit"]
+      }
+    ]
+  }
+]

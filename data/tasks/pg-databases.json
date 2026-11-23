@@ -1,0 +1,105 @@
+[
+  {
+    "id": "pg-databases-list",
+    "category": "pg-databases",
+    "title": "List all databases",
+    "description": "Prints the databases in the connected PostgreSQL cluster and exits.",
+    "tags": ["postgres", "psql", "list", "databases", "--list"],
+    "aliases": ["show databases", "psql -l", "list postgres databases"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "psql",
+        "id": "pg-databases-list-psql",
+        "command": "psql -l",
+        "note": "Equivalent to the \\list meta-command; psql connects to postgres for this listing unless another database is named.",
+        "safety": "read-only",
+        "docs": ["https://www.postgresql.org/docs/current/app-psql.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.postgresql.org/docs/current/app-psql.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://www.postgresql.org/docs/current/app-psql.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.postgresql.org/docs/current/app-psql.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "pg-databases-create",
+    "category": "pg-databases",
+    "title": "Create a database",
+    "description": "Creates a new PostgreSQL database with an optional owner.",
+    "tags": ["postgres", "createdb", "create", "database", "owner"],
+    "aliases": ["createdb", "new database", "create postgres database"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "psql",
+        "id": "pg-databases-create-psql",
+        "command": "createdb -O <owner> <db>",
+        "note": "createdb wraps CREATE DATABASE; add -T template0 when you need an empty database.",
+        "safety": "modifying",
+        "docs": ["https://www.postgresql.org/docs/current/app-createdb.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.postgresql.org/docs/current/app-createdb.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://www.postgresql.org/docs/current/app-createdb.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.postgresql.org/docs/current/app-createdb.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "pg-databases-drop",
+    "category": "pg-databases",
+    "title": "Drop a database",
+    "description": "Deletes a PostgreSQL database and all of its data.",
+    "tags": ["postgres", "dropdb", "drop", "delete", "database"],
+    "aliases": ["dropdb", "delete database", "remove postgres database"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "psql",
+        "id": "pg-databases-drop-psql",
+        "command": "dropdb --if-exists <db>",
+        "note": "--if-exists avoids an error when the database is already gone; active connections block the drop.",
+        "safety": "destructive",
+        "docs": ["https://www.postgresql.org/docs/current/app-dropdb.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.postgresql.org/docs/current/app-dropdb.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "warnings": ["Dropping a database permanently deletes every table and all data it contains; confirm the database name and take a backup first."],
+    "safety": "destructive",
+    "docs": ["https://www.postgresql.org/docs/current/app-dropdb.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.postgresql.org/docs/current/app-dropdb.html",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

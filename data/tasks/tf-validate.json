@@ -1,0 +1,70 @@
+[
+  {
+    "id": "tf-validate",
+    "category": "tf-validate",
+    "title": "Validate configuration",
+    "description": "Checks Terraform files for syntax errors and internal consistency.",
+    "tags": ["terraform", "validate", "check", "syntax", "lint"],
+    "aliases": ["terraform validate", "check config", "validate terraform files"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "terraform",
+        "id": "tf-validate-terraform",
+        "command": "terraform validate",
+        "note": "Run terraform init first so providers are available; validation does not access remote infrastructure.",
+        "safety": "read-only",
+        "docs": ["https://developer.hashicorp.com/terraform/cli/commands/validate"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://developer.hashicorp.com/terraform/cli/commands/validate",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://developer.hashicorp.com/terraform/cli/commands"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://developer.hashicorp.com/terraform/cli/commands",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "tf-fmt",
+    "category": "tf-validate",
+    "title": "Format Terraform files",
+    "description": "Rewrites configuration files in the canonical Terraform style.",
+    "tags": ["terraform", "fmt", "format", "style", "recursive"],
+    "aliases": ["terraform fmt", "format tf files", "pretty print terraform"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "terraform",
+        "id": "tf-fmt-terraform",
+        "command": "terraform fmt -recursive",
+        "note": "-recursive includes subdirectories; use -check to report unformatted files without changing them.",
+        "safety": "modifying",
+        "docs": ["https://developer.hashicorp.com/terraform/cli/commands/fmt"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://developer.hashicorp.com/terraform/cli/commands/fmt",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://developer.hashicorp.com/terraform/cli/commands"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://developer.hashicorp.com/terraform/cli/commands",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

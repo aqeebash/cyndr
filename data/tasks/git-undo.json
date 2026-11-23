@@ -1,0 +1,138 @@
+[
+  {
+    "id": "git-unstage-file",
+    "category": "git-undo",
+    "title": "Unstage a file without changing it",
+    "description": "Removes a file from the index while keeping your edits in the working tree.",
+    "tags": ["git", "restore", "unstage", "reset", "index", "undo"],
+    "aliases": ["git restore --staged", "git reset HEAD", "undo git add"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git restore --staged",
+    "syntax": "git restore --staged <path>",
+    "safety": "modifying",
+    "docs": ["https://git-scm.com/docs/git-restore"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-restore",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-unstage-file-git",
+        "command": "git restore --staged <path>",
+        "note": "git restore <path> without --staged discards working-tree edits instead; git reset HEAD -- <path> is the older equivalent.",
+        "docs": ["https://git-scm.com/docs/git-restore"]
+      }
+    ]
+  },
+  {
+    "id": "git-discard-file-changes",
+    "category": "git-undo",
+    "title": "Discard changes to a file",
+    "description": "Restores one file to the version stored in the index or in a commit.",
+    "tags": ["git", "restore", "discard", "revert file", "working tree", "undo"],
+    "aliases": ["git checkout -- file", "throw away changes", "reset a file"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git restore",
+    "syntax": "git restore <path>",
+    "safety": "destructive",
+    "warnings": ["This permanently discards uncommitted edits to the file; stash them first if you may need them."],
+    "docs": ["https://git-scm.com/docs/git-restore"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-restore",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-discard-file-changes-git",
+        "command": "git restore <path>",
+        "note": "By default the source is the index; add --source <commit> to restore the file from an older commit instead.",
+        "examples": [
+          {
+            "command": "git restore --source HEAD~1 -- <path>",
+            "description": "Restore a file from the commit before the latest one."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-restore"]
+      }
+    ]
+  },
+  {
+    "id": "git-reset-hard",
+    "category": "git-undo",
+    "title": "Reset a branch to an earlier commit",
+    "description": "Moves the current branch pointer and resets both the index and working tree to a commit.",
+    "tags": ["git", "reset", "hard", "rewind", "undo commit", "destructive"],
+    "aliases": ["git reset --hard", "rewind branch", "throw away commits"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git reset --hard",
+    "syntax": "git reset --hard <commit>",
+    "safety": "destructive",
+    "warnings": ["All commits, staged changes and file edits after <commit> are lost; use git revert for commits already shared."],
+    "docs": ["https://git-scm.com/docs/git-reset"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-reset",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-reset-hard-git",
+        "command": "git reset --hard <commit>",
+        "note": "--soft keeps your staged and working changes; --mixed (the default) keeps working changes but unstages them.",
+        "examples": [
+          {
+            "command": "git reset --hard HEAD~1",
+            "description": "Drop the most recent commit and all changes it contained."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-reset"]
+      }
+    ]
+  },
+  {
+    "id": "git-revert-commit",
+    "category": "git-undo",
+    "title": "Undo a commit with a new commit",
+    "description": "Applies the inverse of an existing commit without rewriting shared history.",
+    "tags": ["git", "revert", "undo commit", "shared history", "safe", "no-commit"],
+    "aliases": ["git revert", "undo pushed commit", "reverse a commit"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git revert",
+    "syntax": "git revert <commit>",
+    "safety": "modifying",
+    "docs": ["https://git-scm.com/docs/git-revert"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-revert",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-revert-commit-git",
+        "command": "git revert <commit>",
+        "note": "For a merge commit you must choose a parent with -m; use --no-commit to apply the inverse without committing yet.",
+        "examples": [
+          {
+            "command": "git revert --no-commit <commit>",
+            "description": "Apply the inverse changes and review them before committing."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-revert"]
+      }
+    ]
+  }
+]

@@ -1,0 +1,123 @@
+[
+  {
+    "id": "make-build-parallel",
+    "category": "make-build",
+    "title": "Build targets in parallel",
+    "description": "Runs independent make recipes concurrently with a job limit.",
+    "tags": ["make", "parallel", "jobs", "build"],
+    "aliases": ["make -j", "parallel build"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://www.gnu.org/software/make/manual/make.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.gnu.org/software/make/manual/make.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "make",
+        "id": "make-build-parallel-make",
+        "command": "make -j <jobs>",
+        "note": "Use a numeric limit to avoid overwhelming the machine.",
+        "safety": "modifying",
+        "docs": ["https://www.gnu.org/software/make/manual/make.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.gnu.org/software/make/manual/make.html",
+          "verifiedOn": "2026-11-23"
+        },
+        "options": [
+          {
+            "id": "jobs",
+            "label": "Jobs",
+            "kind": "flag",
+            "token": "-j",
+            "placeholder": "<jobs>",
+            "valueType": "number",
+            "description": "Maximum number of recipes to run at once."
+          },
+          {
+            "id": "keep-going",
+            "label": "Keep going",
+            "kind": "flag",
+            "token": "-k",
+            "valueType": "boolean",
+            "description": "Continue with independent targets after an error."
+          }
+        ]
+      }
+    ],
+    "safety": "modifying"
+  },
+  {
+    "id": "make-build-alt-file",
+    "category": "make-build",
+    "title": "Use a different Makefile",
+    "description": "Builds using a named makefile instead of the default one.",
+    "tags": ["make", "makefile", "file", "build"],
+    "aliases": ["make -f", "custom makefile"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://www.gnu.org/software/make/manual/make.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.gnu.org/software/make/manual/make.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "make",
+        "id": "make-build-alt-file-make",
+        "command": "make -f <file> <target>",
+        "note": "-f can be repeated to combine multiple makefiles.",
+        "safety": "modifying",
+        "docs": ["https://www.gnu.org/software/make/manual/make.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.gnu.org/software/make/manual/make.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying"
+  },
+  {
+    "id": "make-build-variable",
+    "category": "make-build",
+    "title": "Override a make variable",
+    "description": "Sets a variable on the command line for a single build.",
+    "tags": ["make", "variables", "override", "build"],
+    "aliases": ["make VAR=value", "command-line variable"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://www.gnu.org/software/make/manual/make.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.gnu.org/software/make/manual/make.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "make",
+        "id": "make-build-variable-make",
+        "command": "make <variable>=<value> <target>",
+        "note": "Command-line variables override values set inside the makefile.",
+        "safety": "modifying",
+        "docs": ["https://www.gnu.org/software/make/manual/make.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.gnu.org/software/make/manual/make.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying"
+  }
+]

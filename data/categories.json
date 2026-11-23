@@ -438,5 +438,501 @@
     "icon": "hard-drive",
     "order": 55,
     "pack": "kubernetes"
+  },
+  {
+    "id": "git-setup",
+    "name": "Git Setup & Configuration",
+    "description": "Configure identity and defaults",
+    "icon": "git-branch",
+    "order": 56,
+    "pack": "git"
+  },
+  {
+    "id": "git-start",
+    "name": "Initialize & Clone",
+    "description": "Create repositories and clone remotes",
+    "icon": "folder",
+    "order": 57,
+    "pack": "git"
+  },
+  {
+    "id": "git-inspect",
+    "name": "Status & Inspection",
+    "description": "See what changed and compare revisions",
+    "icon": "search",
+    "order": 58,
+    "pack": "git"
+  },
+  {
+    "id": "git-commit",
+    "name": "Add & Commit",
+    "description": "Stage and record changes",
+    "icon": "git-commit-horizontal",
+    "order": 59,
+    "pack": "git"
+  },
+  {
+    "id": "git-branch",
+    "name": "Branch Management",
+    "description": "Create, switch and delete branches",
+    "icon": "git-branch",
+    "order": 60,
+    "pack": "git"
+  },
+  {
+    "id": "git-remote",
+    "name": "Remote Management",
+    "description": "Work with remotes, fetch, pull and push",
+    "icon": "globe",
+    "order": 61,
+    "pack": "git"
+  },
+  {
+    "id": "git-merge",
+    "name": "Merge & Rebase",
+    "description": "Combine work from different branches",
+    "icon": "layers",
+    "order": 62,
+    "pack": "git"
+  },
+  {
+    "id": "git-stash",
+    "name": "Stashing",
+    "description": "Save and restore work in progress",
+    "icon": "box",
+    "order": 63,
+    "pack": "git"
+  },
+  {
+    "id": "git-tags",
+    "name": "Tags & Releases",
+    "description": "Mark and share release points",
+    "icon": "tag",
+    "order": 64,
+    "pack": "git"
+  },
+  {
+    "id": "git-history",
+    "name": "History & Comparison",
+    "description": "Inspect logs, diffs and individual changes",
+    "icon": "history",
+    "order": 65,
+    "pack": "git"
+  },
+  {
+    "id": "git-undo",
+    "name": "Undo & Recovery",
+    "description": "Reset, revert and restore files",
+    "icon": "refresh-cw",
+    "order": 66,
+    "pack": "git"
+  },
+  {
+    "id": "gh-auth",
+    "name": "GitHub Auth",
+    "description": "Authenticate and inspect the CLI account",
+    "icon": "key-round",
+    "order": 67,
+    "pack": "github-cli"
+  },
+  {
+    "id": "gh-repo",
+    "name": "GitHub Repositories",
+    "description": "Create, clone and inspect repositories",
+    "icon": "github",
+    "order": 68,
+    "pack": "github-cli"
+  },
+  {
+    "id": "gh-issues",
+    "name": "GitHub Issues",
+    "description": "List, create and close issues",
+    "icon": "circle-dot",
+    "order": 69,
+    "pack": "github-cli"
+  },
+  {
+    "id": "gh-pr",
+    "name": "GitHub Pull Requests",
+    "description": "Create, review and merge pull requests",
+    "icon": "git-pull-request",
+    "order": 70,
+    "pack": "github-cli"
+  },
+  {
+    "id": "gh-actions",
+    "name": "GitHub Actions",
+    "description": "Inspect and watch workflow runs",
+    "icon": "play",
+    "order": 71,
+    "pack": "github-cli"
+  },
+  {
+    "id": "gh-api",
+    "name": "GitHub API",
+    "description": "Make authenticated API requests",
+    "icon": "code",
+    "order": 72,
+    "pack": "github-cli"
+  },
+  {
+    "id": "glab-auth",
+    "name": "GitLab Auth",
+    "description": "Authenticate and inspect the CLI account",
+    "icon": "key-round",
+    "order": 73,
+    "pack": "gitlab-cli"
+  },
+  {
+    "id": "glab-projects",
+    "name": "GitLab Projects",
+    "description": "Find and create projects",
+    "icon": "folder",
+    "order": 74,
+    "pack": "gitlab-cli"
+  },
+  {
+    "id": "glab-issues",
+    "name": "GitLab Issues",
+    "description": "Work with issues",
+    "icon": "circle-dot",
+    "order": 75,
+    "pack": "gitlab-cli"
+  },
+  {
+    "id": "glab-mr",
+    "name": "GitLab Merge Requests",
+    "description": "Create, review and merge MRs",
+    "icon": "git-pull-request",
+    "order": 76,
+    "pack": "gitlab-cli"
+  },
+  {
+    "id": "glab-pipelines",
+    "name": "GitLab Pipelines",
+    "description": "Inspect and retry CI pipelines",
+    "icon": "activity",
+    "order": 77,
+    "pack": "gitlab-cli"
+  },
+  {
+    "id": "pg-connect",
+    "name": "PostgreSQL Connect",
+    "description": "Open psql sessions and run one-off queries",
+    "icon": "terminal",
+    "order": 78,
+    "pack": "postgresql"
+  },
+  {
+    "id": "pg-databases",
+    "name": "PostgreSQL Databases",
+    "description": "List, create and drop databases",
+    "icon": "database",
+    "order": 79,
+    "pack": "postgresql"
+  },
+  {
+    "id": "pg-tables",
+    "name": "PostgreSQL Tables",
+    "description": "Inspect tables, indexes and sizes",
+    "icon": "table",
+    "order": 80,
+    "pack": "postgresql"
+  },
+  {
+    "id": "pg-users",
+    "name": "PostgreSQL Users",
+    "description": "Create roles and grant permissions",
+    "icon": "users",
+    "order": 81,
+    "pack": "postgresql"
+  },
+  {
+    "id": "pg-backup",
+    "name": "PostgreSQL Backup",
+    "description": "Back up and restore databases",
+    "icon": "download",
+    "order": 82,
+    "pack": "postgresql"
+  },
+  {
+    "id": "pg-maintenance",
+    "name": "PostgreSQL Maintenance",
+    "description": "Vacuum, analyze and inspect activity",
+    "icon": "wrench",
+    "order": 83,
+    "pack": "postgresql"
+  },
+  {
+    "id": "podman-images",
+    "name": "Podman Images",
+    "description": "Pull, list, build and remove images",
+    "icon": "box",
+    "order": 84,
+    "pack": "podman"
+  },
+  {
+    "id": "podman-containers",
+    "name": "Podman Containers",
+    "description": "Run, inspect and clean up containers",
+    "icon": "square",
+    "order": 85,
+    "pack": "podman"
+  },
+  {
+    "id": "podman-pods",
+    "name": "Podman Pods",
+    "description": "Create and inspect groups of containers",
+    "icon": "layers",
+    "order": 86,
+    "pack": "podman"
+  },
+  {
+    "id": "podman-networks",
+    "name": "Podman Networks",
+    "description": "List and create container networks",
+    "icon": "globe",
+    "order": 87,
+    "pack": "podman"
+  },
+  {
+    "id": "podman-volumes",
+    "name": "Podman Volumes",
+    "description": "Create and inspect persistent volumes",
+    "icon": "database",
+    "order": 88,
+    "pack": "podman"
+  },
+  {
+    "id": "tf-init",
+    "name": "Terraform Init",
+    "description": "Initialize backends and providers",
+    "icon": "download",
+    "order": 89,
+    "pack": "terraform"
+  },
+  {
+    "id": "tf-plan",
+    "name": "Terraform Plan",
+    "description": "Preview infrastructure changes",
+    "icon": "eye",
+    "order": 90,
+    "pack": "terraform"
+  },
+  {
+    "id": "tf-apply",
+    "name": "Terraform Apply",
+    "description": "Apply and destroy infrastructure",
+    "icon": "play",
+    "order": 91,
+    "pack": "terraform"
+  },
+  {
+    "id": "tf-state",
+    "name": "Terraform State",
+    "description": "Inspect and manipulate state",
+    "icon": "database",
+    "order": 92,
+    "pack": "terraform"
+  },
+  {
+    "id": "tf-validate",
+    "name": "Terraform Validate",
+    "description": "Validate and format configuration",
+    "icon": "check",
+    "order": 93,
+    "pack": "terraform"
+  },
+  {
+    "id": "tf-modules",
+    "name": "Terraform Modules",
+    "description": "Discover and install modules",
+    "icon": "package",
+    "order": 94,
+    "pack": "terraform"
+  },
+  {
+    "id": "brew-packages",
+    "name": "Homebrew Packages",
+    "description": "Install, search and remove formulae",
+    "icon": "package",
+    "order": 95,
+    "pack": "homebrew"
+  },
+  {
+    "id": "brew-casks",
+    "name": "Homebrew Casks",
+    "description": "Install and inspect desktop applications",
+    "icon": "app-window",
+    "order": 96,
+    "pack": "homebrew"
+  },
+  {
+    "id": "brew-maintenance",
+    "name": "Homebrew Maintenance",
+    "description": "Update, upgrade and diagnose Homebrew",
+    "icon": "wrench",
+    "order": 97,
+    "pack": "homebrew"
+  },
+  {
+    "id": "apt-packages",
+    "name": "apt Packages",
+    "description": "Search, install and remove packages",
+    "icon": "package",
+    "order": 98,
+    "pack": "apt"
+  },
+  {
+    "id": "apt-repos",
+    "name": "apt Repositories",
+    "description": "Manage package sources and keys",
+    "icon": "folder",
+    "order": 99,
+    "pack": "apt"
+  },
+  {
+    "id": "apt-maintenance",
+    "name": "apt Maintenance",
+    "description": "Update indexes and clean up packages",
+    "icon": "wrench",
+    "order": 100,
+    "pack": "apt"
+  },
+  {
+    "id": "net-http",
+    "name": "HTTP Requests",
+    "description": "Fetch URLs and call APIs",
+    "icon": "globe",
+    "order": 101,
+    "pack": "network"
+  },
+  {
+    "id": "net-transfer",
+    "name": "File Transfer",
+    "description": "Download and copy files between hosts",
+    "icon": "download",
+    "order": 102,
+    "pack": "network"
+  },
+  {
+    "id": "net-dns",
+    "name": "DNS Lookups",
+    "description": "Query DNS records",
+    "icon": "search",
+    "order": 103,
+    "pack": "network"
+  },
+  {
+    "id": "net-diagnostics",
+    "name": "Network Diagnostics",
+    "description": "Trace routes, scan ports and capture packets",
+    "icon": "activity",
+    "order": 104,
+    "pack": "network"
+  },
+  {
+    "id": "net-ssh",
+    "name": "SSH Connections",
+    "description": "Connect, forward ports and run remote commands",
+    "icon": "terminal",
+    "order": 105,
+    "pack": "network"
+  },
+  {
+    "id": "net-certs",
+    "name": "TLS & Certificates",
+    "description": "Inspect certificates and keys with OpenSSL",
+    "icon": "shield",
+    "order": 106,
+    "pack": "network"
+  },
+  {
+    "id": "jq-filter",
+    "name": "jq Filters",
+    "description": "Select and filter JSON values",
+    "icon": "search",
+    "order": 107,
+    "pack": "jq"
+  },
+  {
+    "id": "jq-transform",
+    "name": "jq Transforms",
+    "description": "Map, reduce and reshape JSON",
+    "icon": "code",
+    "order": 108,
+    "pack": "jq"
+  },
+  {
+    "id": "jq-output",
+    "name": "jq Output",
+    "description": "Control formatting and output modes",
+    "icon": "file-text",
+    "order": 109,
+    "pack": "jq"
+  },
+  {
+    "id": "aws-configure",
+    "name": "AWS Configure",
+    "description": "Profiles, identity and region settings",
+    "icon": "key-round",
+    "order": 110,
+    "pack": "aws-cli"
+  },
+  {
+    "id": "aws-ec2",
+    "name": "AWS EC2",
+    "description": "Inspect instances and their state",
+    "icon": "server",
+    "order": 111,
+    "pack": "aws-cli"
+  },
+  {
+    "id": "aws-s3",
+    "name": "AWS S3",
+    "description": "Buckets, objects, copy and sync",
+    "icon": "database",
+    "order": 112,
+    "pack": "aws-cli"
+  },
+  {
+    "id": "aws-iam",
+    "name": "AWS IAM",
+    "description": "Inspect users, roles and policies",
+    "icon": "users",
+    "order": 113,
+    "pack": "aws-cli"
+  },
+  {
+    "id": "aws-logs",
+    "name": "AWS CloudWatch Logs",
+    "description": "Search and tail log groups",
+    "icon": "activity",
+    "order": 114,
+    "pack": "aws-cli"
+  },
+  {
+    "id": "aws-lambda",
+    "name": "AWS Lambda",
+    "description": "List, invoke and inspect functions",
+    "icon": "zap",
+    "order": 115,
+    "pack": "aws-cli"
+  },
+  {
+    "id": "make-basics",
+    "name": "Make Basics",
+    "description": "Run targets and inspect Makefiles",
+    "icon": "terminal",
+    "order": 116,
+    "pack": "make"
+  },
+  {
+    "id": "make-build",
+    "name": "Make Builds",
+    "description": "Dry runs, parallel builds and variables",
+    "icon": "hammer",
+    "order": 117,
+    "pack": "make"
   }
 ]

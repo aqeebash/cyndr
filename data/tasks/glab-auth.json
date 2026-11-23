@@ -1,0 +1,102 @@
+[
+  {
+    "id": "glab-auth-login",
+    "category": "glab-auth",
+    "title": "Log in to GitLab CLI",
+    "description": "Authenticates glab with a GitLab instance and stores the credentials locally.",
+    "tags": ["glab", "auth", "login", "authenticate", "gitlab", "credentials"],
+    "aliases": ["glab auth login", "sign in to gitlab cli", "authenticate glab"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "glab auth login",
+    "syntax": "glab auth login [flags]",
+    "safety": "modifying",
+    "warnings": ["Never paste a real token into a shared command or script; use the interactive login flow."],
+    "docs": ["https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/auth/login.md"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/auth/login.md",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "glab",
+        "id": "glab-auth-login-glab",
+        "command": "glab auth login --hostname <host>",
+        "note": "Omit --hostname to use gitlab.com; --device supports headless environments using the device flow.",
+        "examples": [
+          {
+            "command": "glab auth login",
+            "description": "Use the default GitLab.com interactive login."
+          }
+        ],
+        "docs": ["https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/auth/login.md"]
+      }
+    ]
+  },
+  {
+    "id": "glab-auth-status",
+    "category": "glab-auth",
+    "title": "Check GitLab CLI authentication",
+    "description": "Verifies your glab credentials and shows the active GitLab host and user.",
+    "tags": ["glab", "auth", "status", "check login", "whoami", "gitlab"],
+    "aliases": ["glab auth status", "am i logged in to glab", "check gitlab login"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "glab auth status",
+    "syntax": "glab auth status [flags]",
+    "safety": "read-only",
+    "docs": ["https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/auth/status.md"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/auth/status.md",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "glab",
+        "id": "glab-auth-status-glab",
+        "command": "glab auth status",
+        "note": "Use --all to check every configured instance, or --hostname <host> to check one GitLab server.",
+        "examples": [
+          {
+            "command": "glab auth status --hostname <host>",
+            "description": "Check authentication for a self-managed instance."
+          }
+        ],
+        "docs": ["https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/auth/status.md"]
+      }
+    ]
+  },
+  {
+    "id": "glab-set-default-host",
+    "category": "glab-auth",
+    "title": "Set the default GitLab host",
+    "description": "Chooses which authenticated GitLab instance glab talks to by default.",
+    "tags": ["glab", "config", "host", "default", "gitlab", "settings"],
+    "aliases": ["glab config set host", "change gitlab host", "default gitlab instance"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "glab config set",
+    "syntax": "glab config set <key> <value> [flags]",
+    "safety": "modifying",
+    "docs": ["https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/config/set.md"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/config/set.md",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "glab",
+        "id": "glab-set-default-host-glab",
+        "command": "glab config set -g host <host>",
+        "note": "-g writes to your global glab config; without it the setting applies only to the current repository.",
+        "docs": ["https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/config/set.md"]
+      }
+    ]
+  }
+]

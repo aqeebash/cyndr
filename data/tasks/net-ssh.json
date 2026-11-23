@@ -1,0 +1,195 @@
+[
+  {
+    "id": "net-ssh-connect",
+    "category": "net-ssh",
+    "title": "Connect to a host with SSH",
+    "description": "Opens an interactive shell on a remote machine.",
+    "tags": ["ssh", "remote", "login", "shell"],
+    "aliases": ["ssh into host", "remote shell"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://man.openbsd.org/ssh"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://man.openbsd.org/ssh",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "ssh",
+        "id": "net-ssh-connect-ssh",
+        "command": "ssh -i <key> -p <port> <user>@<host>",
+        "note": "Omit -p for the default port and -i when using your default key.",
+        "safety": "read-only",
+        "docs": ["https://man.openbsd.org/ssh"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://man.openbsd.org/ssh",
+          "verifiedOn": "2026-11-23"
+        },
+        "options": [
+          {
+            "id": "identity",
+            "label": "Identity file",
+            "kind": "flag",
+            "token": "-i",
+            "placeholder": "<key>",
+            "valueType": "string",
+            "description": "Private key used for authentication."
+          },
+          {
+            "id": "port",
+            "label": "Port",
+            "kind": "flag",
+            "token": "-p",
+            "placeholder": "<port>",
+            "valueType": "number",
+            "description": "Remote SSH port."
+          },
+          {
+            "id": "destination",
+            "label": "Destination",
+            "kind": "positional",
+            "placeholder": "<user>@<host>",
+            "valueType": "string",
+            "required": true,
+            "description": "Remote user and host to connect to."
+          }
+        ]
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "net-ssh-run-command",
+    "category": "net-ssh",
+    "title": "Run one command over SSH",
+    "description": "Executes a single command on a remote host and exits.",
+    "tags": ["ssh", "remote", "command", "one-shot"],
+    "aliases": ["remote command", "ssh exec"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://man.openbsd.org/ssh"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://man.openbsd.org/ssh",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "ssh",
+        "id": "net-ssh-run-command-ssh",
+        "command": "ssh <user>@<host> '<command>'",
+        "note": "Quote the remote command so your local shell does not expand it.",
+        "safety": "modifying",
+        "docs": ["https://man.openbsd.org/ssh"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://man.openbsd.org/ssh",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying"
+  },
+  {
+    "id": "net-ssh-port-forward",
+    "category": "net-ssh",
+    "title": "Forward a local port over SSH",
+    "description": "Tunnels a local port to a remote service through an SSH connection.",
+    "tags": ["ssh", "tunnel", "port-forward", "localhost"],
+    "aliases": ["ssh tunnel", "local forwarding"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://man.openbsd.org/ssh"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://man.openbsd.org/ssh",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "ssh",
+        "id": "net-ssh-port-forward-ssh",
+        "command": "ssh -N -L <local-port>:<host>:<remote-port> <user>@<host>",
+        "note": "-N keeps the connection open without a shell; -R forwards in the other direction.",
+        "safety": "read-only",
+        "docs": ["https://man.openbsd.org/ssh"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://man.openbsd.org/ssh",
+          "verifiedOn": "2026-11-23"
+        },
+        "options": [
+          {
+            "id": "local-forward",
+            "label": "Local forward",
+            "kind": "flag",
+            "token": "-L",
+            "placeholder": "<local-port>:<host>:<remote-port>",
+            "valueType": "string",
+            "required": true,
+            "description": "Forward a local port to a remote address."
+          },
+          {
+            "id": "no-command",
+            "label": "No command",
+            "kind": "flag",
+            "token": "-N",
+            "valueType": "boolean",
+            "description": "Do not execute a remote command."
+          },
+          {
+            "id": "background",
+            "label": "Background",
+            "kind": "flag",
+            "token": "-f",
+            "valueType": "boolean",
+            "description": "Request background execution before connecting."
+          }
+        ]
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "net-ssh-jump-host",
+    "category": "net-ssh",
+    "title": "Connect through a jump host",
+    "description": "Reaches a private machine by first authenticating to a bastion host.",
+    "tags": ["ssh", "bastion", "jump", "proxy"],
+    "aliases": ["ssh bastion", "jump box"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://man.openbsd.org/ssh"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://man.openbsd.org/ssh",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "ssh",
+        "id": "net-ssh-jump-host-ssh",
+        "command": "ssh -J <user>@<jump-host> <user>@<host>",
+        "note": "The jump host only needs to reach the target; your client authenticates to both.",
+        "safety": "read-only",
+        "docs": ["https://man.openbsd.org/ssh"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://man.openbsd.org/ssh",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only"
+  }
+]

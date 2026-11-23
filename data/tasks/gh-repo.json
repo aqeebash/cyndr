@@ -1,0 +1,111 @@
+[
+  {
+    "id": "gh-repo-clone",
+    "category": "gh-repo",
+    "title": "Clone a GitHub repository",
+    "description": "Clones a GitHub repository using your authenticated account and configured protocol.",
+    "tags": ["gh", "repo", "clone", "download", "github", "checkout"],
+    "aliases": ["gh repo clone", "clone github repo", "get a github project"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh repo clone",
+    "syntax": "gh repo clone <owner>/<repo> [<directory>] [-- <gitflags>...]",
+    "safety": "modifying",
+    "docs": ["https://cli.github.com/manual/gh_repo_clone"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_repo_clone",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-repo-clone-gh",
+        "command": "gh repo clone <owner>/<repo>",
+        "note": "Pass extra git clone flags after --, for example gh repo clone <owner>/<repo> -- --depth 1.",
+        "examples": [
+          {
+            "command": "gh repo clone <owner>/<repo> -- --depth 1",
+            "description": "Make a shallow clone with one commit of history."
+          }
+        ],
+        "docs": ["https://cli.github.com/manual/gh_repo_clone"]
+      }
+    ]
+  },
+  {
+    "id": "gh-repo-create",
+    "category": "gh-repo",
+    "title": "Create a GitHub repository",
+    "description": "Creates a new repository on GitHub and can clone it locally right away.",
+    "tags": ["gh", "repo", "create", "new repository", "public", "private", "github"],
+    "aliases": ["gh repo create", "new github repo", "make a repository"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh repo create",
+    "syntax": "gh repo create <name> [flags]",
+    "safety": "modifying",
+    "docs": ["https://cli.github.com/manual/gh_repo_create"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_repo_create",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-repo-create-gh",
+        "command": "gh repo create <name> --public --clone",
+        "note": "Use --private instead of --public for a private repository; --description \"<text>\" adds a short description.",
+        "examples": [
+          {
+            "command": "gh repo create <name> --private --clone --description \"<text>\"",
+            "description": "Create a private repository and clone it."
+          }
+        ],
+        "docs": ["https://cli.github.com/manual/gh_repo_create"]
+      }
+    ]
+  },
+  {
+    "id": "gh-repo-view-list",
+    "category": "gh-repo",
+    "title": "View or list repositories",
+    "description": "Shows details for one repository or lists the repositories you can access.",
+    "tags": ["gh", "repo", "view", "list", "inspect", "github"],
+    "aliases": ["gh repo view", "gh repo list", "show repository info"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh repo view",
+    "syntax": "gh repo view [<owner>/<repo>] [flags]",
+    "safety": "read-only",
+    "docs": ["https://cli.github.com/manual/gh_repo_view", "https://cli.github.com/manual/gh_repo_list"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_repo_view",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-repo-view-list-gh",
+        "command": "gh repo view <owner>/<repo>",
+        "note": "Omit the repository argument to inspect the current directory's repo; add --web to open it in a browser.",
+        "examples": [
+          {
+            "command": "gh repo list <owner> --limit <n>",
+            "description": "List up to <n> repositories owned by an account."
+          },
+          {
+            "command": "gh repo view --json name,description,url",
+            "description": "Print selected fields as JSON."
+          }
+        ],
+        "docs": ["https://cli.github.com/manual/gh_repo_view", "https://cli.github.com/manual/gh_repo_list"]
+      }
+    ]
+  }
+]

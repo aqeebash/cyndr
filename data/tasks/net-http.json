@@ -1,0 +1,263 @@
+[
+  {
+    "id": "net-http-get",
+    "category": "net-http",
+    "title": "Fetch a URL",
+    "description": "Downloads a URL's response body and prints it to standard output.",
+    "tags": ["http", "get", "request", "curl", "httpie"],
+    "aliases": ["GET request", "fetch url", "curl url"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://curl.se/docs/manpage.html", "https://httpie.io/docs/cli"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://curl.se/docs/manpage.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "curl",
+        "id": "net-http-get-curl",
+        "command": "curl <url>",
+        "note": "Plain GET request with the body written to stdout.",
+        "safety": "read-only",
+        "docs": ["https://curl.se/docs/manpage.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://curl.se/docs/manpage.html",
+          "verifiedOn": "2026-11-23"
+        },
+        "options": [
+          {
+            "id": "url",
+            "label": "URL",
+            "kind": "positional",
+            "placeholder": "<url>",
+            "valueType": "string",
+            "required": true,
+            "description": "The address to fetch."
+          },
+          {
+            "id": "output",
+            "label": "Output file",
+            "kind": "flag",
+            "token": "-o",
+            "placeholder": "<file>",
+            "valueType": "string",
+            "description": "Write the body to a file instead of stdout."
+          },
+          {
+            "id": "remote-name",
+            "label": "Use remote name",
+            "kind": "flag",
+            "token": "-O",
+            "valueType": "boolean",
+            "description": "Save the body using the filename from the URL."
+          }
+        ]
+      },
+      {
+        "manager": "httpie",
+        "id": "net-http-get-httpie",
+        "command": "http <url>",
+        "note": "HTTPie defaults to GET and prints headers plus body.",
+        "safety": "read-only",
+        "docs": ["https://httpie.io/docs/cli"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://httpie.io/docs/cli",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "net-http-post-json",
+    "category": "net-http",
+    "title": "POST JSON data",
+    "description": "Sends a JSON request body to an HTTP endpoint.",
+    "tags": ["http", "post", "json", "api"],
+    "aliases": ["POST request", "send json"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://curl.se/docs/manpage.html", "https://httpie.io/docs/cli"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://curl.se/docs/manpage.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "curl",
+        "id": "net-http-post-json-curl",
+        "command": "curl --json '<json>' <url>",
+        "note": "--json sets the Content-Type header and serializes the data for you.",
+        "safety": "modifying",
+        "docs": ["https://curl.se/docs/manpage.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://curl.se/docs/manpage.html",
+          "verifiedOn": "2026-11-23"
+        },
+        "options": [
+          {
+            "id": "data",
+            "label": "JSON body",
+            "kind": "flag",
+            "token": "--json",
+            "placeholder": "<json>",
+            "valueType": "string",
+            "required": true,
+            "description": "JSON text sent as the request body."
+          },
+          {
+            "id": "header",
+            "label": "Header",
+            "kind": "flag",
+            "token": "-H",
+            "placeholder": "<header:value>",
+            "valueType": "string",
+            "repeatable": true,
+            "description": "Adds an extra request header."
+          }
+        ]
+      },
+      {
+        "manager": "httpie",
+        "id": "net-http-post-json-httpie",
+        "command": "http POST <url> field=<value>",
+        "note": "key=value sends a JSON field; use key:=value for a non-string JSON value.",
+        "safety": "modifying",
+        "docs": ["https://httpie.io/docs/cli"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://httpie.io/docs/cli",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying"
+  },
+  {
+    "id": "net-http-headers",
+    "category": "net-http",
+    "title": "Inspect response headers",
+    "description": "Shows the HTTP response headers without the full response body.",
+    "tags": ["http", "headers", "head", "debug"],
+    "aliases": ["HEAD request", "show headers"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://curl.se/docs/manpage.html", "https://httpie.io/docs/cli"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://curl.se/docs/manpage.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "curl",
+        "id": "net-http-headers-curl",
+        "command": "curl -I <url>",
+        "note": "Performs a HEAD request and prints only the response headers.",
+        "safety": "read-only",
+        "docs": ["https://curl.se/docs/manpage.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://curl.se/docs/manpage.html",
+          "verifiedOn": "2026-11-23"
+        }
+      },
+      {
+        "manager": "httpie",
+        "id": "net-http-headers-httpie",
+        "command": "http --headers <url>",
+        "note": "Sends GET but prints only the response headers.",
+        "safety": "read-only",
+        "docs": ["https://httpie.io/docs/cli"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://httpie.io/docs/cli",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "net-http-redirect-timeout",
+    "category": "net-http",
+    "title": "Follow redirects with a timeout",
+    "description": "Fetches a URL while following redirects and limiting the total time.",
+    "tags": ["http", "redirect", "timeout", "curl", "httpie"],
+    "aliases": ["curl max time", "follow redirects"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://curl.se/docs/manpage.html", "https://httpie.io/docs/cli"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://curl.se/docs/manpage.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "curl",
+        "id": "net-http-redirect-timeout-curl",
+        "command": "curl -L --max-time <seconds> <url>",
+        "note": "--max-time limits the whole transfer, including redirects.",
+        "safety": "read-only",
+        "docs": ["https://curl.se/docs/manpage.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://curl.se/docs/manpage.html",
+          "verifiedOn": "2026-11-23"
+        },
+        "options": [
+          {
+            "id": "follow",
+            "label": "Follow redirects",
+            "kind": "flag",
+            "token": "-L",
+            "valueType": "boolean",
+            "description": "Follow Location response headers."
+          },
+          {
+            "id": "max-time",
+            "label": "Max time",
+            "kind": "flag",
+            "token": "--max-time",
+            "placeholder": "<seconds>",
+            "valueType": "number",
+            "description": "Maximum time allowed for the entire operation."
+          }
+        ]
+      },
+      {
+        "manager": "httpie",
+        "id": "net-http-redirect-timeout-httpie",
+        "command": "http --follow <url>",
+        "note": "HTTPie follows redirects with --follow; its default timeout behaviour is documented separately.",
+        "safety": "read-only",
+        "docs": ["https://httpie.io/docs/cli"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://httpie.io/docs/cli",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only"
+  }
+]

@@ -1,0 +1,104 @@
+[
+  {
+    "id": "brew-packages-install",
+    "category": "brew-packages",
+    "title": "Install a formula",
+    "description": "Installs a Homebrew formula, usually from a prebuilt bottle.",
+    "tags": ["brew", "homebrew", "install", "formula", "package"],
+    "aliases": ["brew install", "install with homebrew", "add formula"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "brew",
+        "id": "brew-packages-install-brew",
+        "command": "brew install <formula>",
+        "note": "Use --cask for GUI apps, -s to build from source and -n to preview what would be installed.",
+        "safety": "modifying",
+        "docs": ["https://docs.brew.sh/Manpage"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.brew.sh/Manpage",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://docs.brew.sh/Manpage"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.brew.sh/Manpage",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "brew-packages-search",
+    "category": "brew-packages",
+    "title": "Search for a package",
+    "description": "Finds formulae and casks whose names match a search term.",
+    "tags": ["brew", "homebrew", "search", "find", "formula", "cask"],
+    "aliases": ["brew search", "find homebrew package", "search formulae"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "brew",
+        "id": "brew-packages-search-brew",
+        "command": "brew search <text>",
+        "note": "Use brew info <formula> for details; /<regex>/ searches by regular expression.",
+        "safety": "read-only",
+        "docs": ["https://docs.brew.sh/Manpage"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.brew.sh/Manpage",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://docs.brew.sh/Manpage"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.brew.sh/Manpage",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "brew-packages-uninstall",
+    "category": "brew-packages",
+    "title": "Uninstall a formula",
+    "description": "Removes an installed Homebrew formula from the system.",
+    "tags": ["brew", "homebrew", "uninstall", "remove", "formula"],
+    "aliases": ["brew uninstall", "remove homebrew package", "delete formula"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "brew",
+        "id": "brew-packages-uninstall-brew",
+        "command": "brew uninstall <formula>",
+        "note": "Use brew autoremove to clean up formulae that were only installed as dependencies.",
+        "safety": "modifying",
+        "docs": ["https://docs.brew.sh/Manpage"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.brew.sh/Manpage",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://docs.brew.sh/Manpage"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.brew.sh/Manpage",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

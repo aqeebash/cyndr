@@ -1,0 +1,112 @@
+[
+  {
+    "id": "gh-api-get",
+    "category": "gh-api",
+    "title": "Make a GitHub API request",
+    "description": "Sends an authenticated GET request to a GitHub REST API endpoint.",
+    "tags": ["gh", "api", "get", "rest", "jq", "endpoint", "github"],
+    "aliases": ["gh api", "call github api", "fetch api endpoint"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh api",
+    "syntax": "gh api <endpoint> [flags]",
+    "safety": "read-only",
+    "docs": ["https://cli.github.com/manual/gh_api"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_api",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-api-get-gh",
+        "command": "gh api <endpoint> --jq <expression>",
+        "note": "The endpoint is a REST path such as repos/{owner}/{repo}; --jq filters the JSON response without extra tools.",
+        "examples": [
+          {
+            "command": "gh api user --jq .login",
+            "description": "Print the authenticated username."
+          },
+          {
+            "command": "gh api repos/{owner}/{repo}",
+            "description": "Fetch repository metadata; placeholders expand from the current repo."
+          }
+        ],
+        "docs": ["https://cli.github.com/manual/gh_api"]
+      }
+    ]
+  },
+  {
+    "id": "gh-api-paginate",
+    "category": "gh-api",
+    "title": "Fetch all pages of API results",
+    "description": "Automatically follows pagination links and prints every result from an endpoint.",
+    "tags": ["gh", "api", "paginate", "pagination", "list", "github"],
+    "aliases": ["gh api --paginate", "all api pages", "fetch all results"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh api --paginate",
+    "syntax": "gh api --paginate <endpoint>",
+    "safety": "read-only",
+    "docs": ["https://cli.github.com/manual/gh_api"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_api",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-api-paginate-gh",
+        "command": "gh api --paginate <endpoint> --jq <expression>",
+        "note": "The --jq expression runs separately on each page of results, which is handy for flattening arrays.",
+        "examples": [
+          {
+            "command": "gh api --paginate repos/{owner}/{repo}/issues --jq '.[].number'",
+            "description": "Print issue numbers from every page."
+          }
+        ],
+        "docs": ["https://cli.github.com/manual/gh_api"]
+      }
+    ]
+  },
+  {
+    "id": "gh-api-post-json",
+    "category": "gh-api",
+    "title": "Send a POST request with JSON fields",
+    "description": "Calls a write endpoint with JSON body fields supplied as key-value pairs.",
+    "tags": ["gh", "api", "post", "field", "json", "write", "github"],
+    "aliases": ["gh api -X POST", "call api with body", "post json with gh"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh api -X POST",
+    "syntax": "gh api -X POST <endpoint> -f <key>=<value>",
+    "safety": "modifying",
+    "warnings": ["This writes data to GitHub; double-check the endpoint and never pass tokens or other secrets as field values."],
+    "docs": ["https://cli.github.com/manual/gh_api"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_api",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-api-post-json-gh",
+        "command": "gh api -X POST <endpoint> -f <key>=<value>",
+        "note": "-f sends values as JSON; repeat -f for more fields, or use -F to read typed values from files.",
+        "examples": [
+          {
+            "command": "gh api -X POST repos/{owner}/{repo}/issues -f title=\"<title>\" -f body=\"<body>\"",
+            "description": "Create an issue through the REST API."
+          }
+        ],
+        "docs": ["https://cli.github.com/manual/gh_api"]
+      }
+    ]
+  }
+]

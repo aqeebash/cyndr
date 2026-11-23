@@ -1,0 +1,70 @@
+[
+  {
+    "id": "podman-volume-create",
+    "category": "podman-volumes",
+    "title": "Create a named volume",
+    "description": "Creates a named volume for persistent container data.",
+    "tags": ["podman", "volume", "create", "storage", "persistence"],
+    "aliases": ["podman volume create", "new volume", "create persistent storage"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "podman",
+        "id": "podman-volume-create-podman",
+        "command": "podman volume create <volume>",
+        "note": "Mount it with podman run -v <volume>:/data <image> so the data survives container removal.",
+        "safety": "modifying",
+        "docs": ["https://docs.podman.io/en/latest/markdown/podman-volume-create.1.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.podman.io/en/latest/markdown/podman-volume-create.1.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://docs.podman.io/en/latest/Commands.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.podman.io/en/latest/Commands.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "podman-volume-list",
+    "category": "podman-volumes",
+    "title": "List volumes",
+    "description": "Shows named volumes known to Podman.",
+    "tags": ["podman", "volume", "ls", "list", "inspect"],
+    "aliases": ["podman volume ls", "list podman volumes", "show volumes"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "podman",
+        "id": "podman-volume-list-podman",
+        "command": "podman volume ls",
+        "note": "Use podman volume inspect <volume> for details and podman volume prune to delete unused volumes.",
+        "safety": "read-only",
+        "docs": ["https://docs.podman.io/en/latest/markdown/podman-volume-ls.1.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://docs.podman.io/en/latest/markdown/podman-volume-ls.1.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://docs.podman.io/en/latest/Commands.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://docs.podman.io/en/latest/Commands.html",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

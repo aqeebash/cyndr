@@ -1,0 +1,105 @@
+[
+  {
+    "id": "git-list-tags",
+    "category": "git-tags",
+    "title": "List tags",
+    "description": "Shows repository tags sorted from the newest version name to the oldest.",
+    "tags": ["git", "tag", "list", "version", "sort", "release"],
+    "aliases": ["git tag --list", "show tags", "list releases"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git tag",
+    "syntax": "git tag --list --sort=-v:refname",
+    "safety": "read-only",
+    "docs": ["https://git-scm.com/docs/git-tag"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-tag",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-list-tags-git",
+        "command": "git tag --list --sort=-v:refname",
+        "note": "Add a pattern such as \"v1.*\" to filter names, or use --sort=creatordate to order by tag date.",
+        "docs": ["https://git-scm.com/docs/git-tag"]
+      }
+    ]
+  },
+  {
+    "id": "git-create-annotated-tag",
+    "category": "git-tags",
+    "title": "Create an annotated tag",
+    "description": "Marks the current commit with a named, dated and signed-by-author release tag.",
+    "tags": ["git", "tag", "annotate", "release", "version", "-a"],
+    "aliases": ["git tag -a", "create release tag", "tag a version"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git tag -a",
+    "syntax": "git tag -a <tag> -m \"<message>\"",
+    "safety": "modifying",
+    "docs": ["https://git-scm.com/docs/git-tag"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-tag",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-create-annotated-tag-git",
+        "command": "git tag -a <tag> -m \"<message>\"",
+        "note": "Plain git tag <tag> creates a lightweight tag with no message; add <commit> at the end to tag an older commit.",
+        "examples": [
+          {
+            "command": "git tag -a v1.2.0 -m \"Release 1.2.0\"",
+            "description": "Tag the current commit as version 1.2.0."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-tag"]
+      }
+    ]
+  },
+  {
+    "id": "git-push-tags",
+    "category": "git-tags",
+    "title": "Push tags to a remote",
+    "description": "Uploads a tag so other clones can see and check out that release point.",
+    "tags": ["git", "tag", "push", "release", "remote", "publish"],
+    "aliases": ["git push --tags", "publish tag", "push a release"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git push --tags",
+    "syntax": "git push <remote> <tag>",
+    "safety": "modifying",
+    "docs": ["https://git-scm.com/docs/git-push", "https://git-scm.com/docs/git-tag"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-push",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-push-tags-git",
+        "command": "git push <remote> <tag>",
+        "note": "Use git push <remote> --tags to upload all missing tags at once; tags do not move with a normal branch push.",
+        "examples": [
+          {
+            "command": "git push origin v1.2.0",
+            "description": "Publish one release tag."
+          },
+          {
+            "command": "git push origin --tags",
+            "description": "Publish every tag that is not on the remote."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-push", "https://git-scm.com/docs/git-tag"]
+      }
+    ]
+  }
+]

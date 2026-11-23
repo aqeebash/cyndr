@@ -1,0 +1,139 @@
+[
+  {
+    "id": "apt-update",
+    "category": "apt-packages",
+    "title": "Refresh package lists",
+    "description": "Downloads current package metadata from every configured apt source.",
+    "tags": ["apt", "debian", "ubuntu", "update", "package lists"],
+    "aliases": ["apt update", "refresh apt", "update package index"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "apt",
+        "id": "apt-update-apt",
+        "command": "sudo apt update",
+        "note": "Run this before installing or upgrading so apt sees the latest available versions.",
+        "safety": "modifying",
+        "docs": ["https://manpages.debian.org/stable/apt/apt.8.en.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://manpages.debian.org/stable/apt/apt.8.en.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://manpages.debian.org/stable/apt/apt.8.en.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://manpages.debian.org/stable/apt/apt.8.en.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "apt-install",
+    "category": "apt-packages",
+    "title": "Install a package",
+    "description": "Installs one apt package and any dependencies it needs.",
+    "tags": ["apt", "debian", "ubuntu", "install", "package"],
+    "aliases": ["apt install", "install package", "add package"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "apt",
+        "id": "apt-install-apt",
+        "command": "sudo apt install <package>",
+        "note": "Append =<version> to pin a version, or add --no-install-recommends to skip optional extras.",
+        "safety": "modifying",
+        "docs": ["https://manpages.debian.org/stable/apt/apt.8.en.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://manpages.debian.org/stable/apt/apt.8.en.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://manpages.debian.org/stable/apt/apt.8.en.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://manpages.debian.org/stable/apt/apt.8.en.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "apt-remove",
+    "category": "apt-packages",
+    "title": "Remove a package",
+    "description": "Removes an installed apt package while leaving its modified configuration files behind.",
+    "tags": ["apt", "debian", "ubuntu", "remove", "uninstall", "package"],
+    "aliases": ["apt remove", "uninstall package", "delete package"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "apt",
+        "id": "apt-remove-apt",
+        "command": "sudo apt remove <package>",
+        "note": "Use apt purge <package> if you also want to delete its system-wide configuration files.",
+        "safety": "destructive",
+        "docs": ["https://manpages.debian.org/stable/apt/apt.8.en.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://manpages.debian.org/stable/apt/apt.8.en.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "warnings": ["Check the package name and the removal plan before confirming; package files will be deleted."],
+    "safety": "destructive",
+    "docs": ["https://manpages.debian.org/stable/apt/apt.8.en.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://manpages.debian.org/stable/apt/apt.8.en.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "apt-search",
+    "category": "apt-packages",
+    "title": "Search for a package",
+    "description": "Finds available apt packages whose names or descriptions match a term.",
+    "tags": ["apt", "debian", "ubuntu", "search", "find", "package"],
+    "aliases": ["apt search", "find package", "search apt"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "apt",
+        "id": "apt-search-apt",
+        "command": "apt search <text>",
+        "note": "Search terms are regular expressions; use apt show <package> for full details.",
+        "safety": "read-only",
+        "docs": ["https://manpages.debian.org/stable/apt/apt.8.en.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://manpages.debian.org/stable/apt/apt.8.en.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://manpages.debian.org/stable/apt/apt.8.en.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://manpages.debian.org/stable/apt/apt.8.en.html",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

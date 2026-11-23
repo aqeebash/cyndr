@@ -1,0 +1,140 @@
+[
+  {
+    "id": "apt-upgrade",
+    "category": "apt-maintenance",
+    "title": "Upgrade installed packages",
+    "description": "Installs available upgrades without removing installed packages.",
+    "tags": ["apt", "debian", "ubuntu", "upgrade", "maintenance"],
+    "aliases": ["apt upgrade", "update packages", "upgrade system"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "apt",
+        "id": "apt-upgrade-apt",
+        "command": "sudo apt upgrade",
+        "note": "Run apt update first; packages needing removals are held back by this command.",
+        "safety": "modifying",
+        "docs": ["https://manpages.debian.org/stable/apt/apt.8.en.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://manpages.debian.org/stable/apt/apt.8.en.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://manpages.debian.org/stable/apt/apt.8.en.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://manpages.debian.org/stable/apt/apt.8.en.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "apt-full-upgrade",
+    "category": "apt-maintenance",
+    "title": "Upgrade packages allowing removals",
+    "description": "Upgrades the system and allows apt to remove packages when dependencies require it.",
+    "tags": ["apt", "debian", "ubuntu", "full-upgrade", "dist-upgrade", "maintenance"],
+    "aliases": ["apt full-upgrade", "dist-upgrade", "upgrade with removals"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "apt",
+        "id": "apt-full-upgrade-apt",
+        "command": "sudo apt full-upgrade",
+        "note": "This is the apt replacement for the old apt-get dist-upgrade workflow.",
+        "safety": "destructive",
+        "docs": ["https://manpages.debian.org/stable/apt/apt.8.en.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://manpages.debian.org/stable/apt/apt.8.en.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "warnings": ["Review the proposed removals before confirming; full-upgrade can delete packages you still need."],
+    "safety": "destructive",
+    "docs": ["https://manpages.debian.org/stable/apt/apt.8.en.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://manpages.debian.org/stable/apt/apt.8.en.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "apt-autoremove",
+    "category": "apt-maintenance",
+    "title": "Remove unused dependencies",
+    "description": "Removes packages that were installed automatically and are no longer needed.",
+    "tags": ["apt", "debian", "ubuntu", "autoremove", "cleanup", "dependencies"],
+    "aliases": ["apt autoremove", "clean unused packages", "remove orphaned packages"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "apt",
+        "id": "apt-autoremove-apt",
+        "command": "sudo apt autoremove",
+        "note": "Use apt-mark manual <package> to keep a dependency that you use directly.",
+        "safety": "destructive",
+        "docs": ["https://manpages.debian.org/stable/apt/apt.8.en.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://manpages.debian.org/stable/apt/apt.8.en.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "warnings": ["Check the proposed list first; packages marked automatic but still useful can be removed."],
+    "safety": "destructive",
+    "docs": ["https://manpages.debian.org/stable/apt/apt.8.en.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://manpages.debian.org/stable/apt/apt.8.en.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "apt-list-upgradable",
+    "category": "apt-maintenance",
+    "title": "List upgradable packages",
+    "description": "Shows installed packages that have newer versions available.",
+    "tags": ["apt", "debian", "ubuntu", "list", "upgradable", "maintenance"],
+    "aliases": ["apt list --upgradeable", "list updates", "check upgradable packages"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "apt",
+        "id": "apt-list-upgradable-apt",
+        "command": "apt list --upgradeable",
+        "note": "The apt manpage spells the flag --upgradeable; --upgradable is a common alias in recent versions.",
+        "safety": "read-only",
+        "docs": ["https://manpages.debian.org/stable/apt/apt.8.en.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://manpages.debian.org/stable/apt/apt.8.en.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://manpages.debian.org/stable/apt/apt.8.en.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://manpages.debian.org/stable/apt/apt.8.en.html",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

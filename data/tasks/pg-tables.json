@@ -1,0 +1,95 @@
+[
+  {
+    "id": "pg-tables-list",
+    "category": "pg-tables",
+    "title": "List tables",
+    "description": "Shows the tables visible in the current database.",
+    "tags": ["postgres", "psql", "tables", "\\dt", "list"],
+    "aliases": ["show tables", "psql dt", "list postgres tables"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "psql",
+        "id": "pg-tables-list-psql",
+        "command": "psql -d <db> -c '\\dt'",
+        "note": "\\dt+ adds disk size and descriptions; pass a pattern to filter table names.",
+        "safety": "read-only",
+        "docs": ["https://www.postgresql.org/docs/current/app-psql.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.postgresql.org/docs/current/app-psql.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://www.postgresql.org/docs/current/app-psql.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.postgresql.org/docs/current/app-psql.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "pg-tables-describe",
+    "category": "pg-tables",
+    "title": "Describe a table",
+    "description": "Shows columns, types, indexes and constraints for one table.",
+    "tags": ["postgres", "psql", "describe", "schema", "\\d"],
+    "aliases": ["describe table", "postgres describe", "table schema"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "psql",
+        "id": "pg-tables-describe-psql",
+        "command": "psql -d <db> -c '\\d+ <schema>.<table>'",
+        "note": "The + modifier includes comments and extra details; the schema prefix can be omitted when it is on the search path.",
+        "safety": "read-only",
+        "docs": ["https://www.postgresql.org/docs/current/app-psql.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.postgresql.org/docs/current/app-psql.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://www.postgresql.org/docs/current/app-psql.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.postgresql.org/docs/current/app-psql.html",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "pg-tables-sizes",
+    "category": "pg-tables",
+    "title": "Find the largest tables",
+    "description": "Ranks tables in a database by their total on-disk size.",
+    "tags": ["postgres", "table size", "disk", "pg_total_relation_size", "sql"],
+    "aliases": ["largest tables", "table disk usage", "postgres table sizes"],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "psql",
+        "id": "pg-tables-sizes-psql",
+        "command": "psql -d <db> -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS total FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC;\"",
+        "note": "pg_total_relation_size includes indexes and TOAST data; limit the result with LIMIT <n> if needed.",
+        "safety": "read-only",
+        "verification": {
+          "status": "unverified"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "verification": {
+      "status": "unverified"
+    }
+  }
+]

@@ -1,0 +1,70 @@
+[
+  {
+    "id": "tf-init",
+    "category": "tf-init",
+    "title": "Initialize a Terraform directory",
+    "description": "Downloads providers and modules and prepares the working directory for other commands.",
+    "tags": ["terraform", "init", "providers", "modules", "setup"],
+    "aliases": ["terraform init", "initialize terraform", "download providers"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "terraform",
+        "id": "tf-init-terraform",
+        "command": "terraform init",
+        "note": "Creates the .terraform directory and lock file; it is safe to run again after changing configuration.",
+        "safety": "modifying",
+        "docs": ["https://developer.hashicorp.com/terraform/cli/commands/init"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://developer.hashicorp.com/terraform/cli/commands/init",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://developer.hashicorp.com/terraform/cli/commands"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://developer.hashicorp.com/terraform/cli/commands",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "tf-init-upgrade",
+    "category": "tf-init",
+    "title": "Upgrade locked providers and modules",
+    "description": "Reinitializes a directory and updates locked dependencies within configured version constraints.",
+    "tags": ["terraform", "init", "upgrade", "lock file", "providers"],
+    "aliases": ["terraform init -upgrade", "update providers", "refresh lock file"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "terraform",
+        "id": "tf-init-upgrade-terraform",
+        "command": "terraform init -upgrade",
+        "note": "Updates the dependency lock file to the newest allowed versions; backend settings stay unchanged.",
+        "safety": "modifying",
+        "docs": ["https://developer.hashicorp.com/terraform/cli/commands/init"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://developer.hashicorp.com/terraform/cli/commands/init",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://developer.hashicorp.com/terraform/cli/commands"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://developer.hashicorp.com/terraform/cli/commands",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

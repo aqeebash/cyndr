@@ -1,0 +1,54 @@
+[
+  {
+    "id": "apt-add-repository",
+    "category": "apt-repos",
+    "title": "Add a PPA repository",
+    "description": "Registers a Launchpad PPA and updates apt package lists.",
+    "tags": ["apt", "ubuntu", "ppa", "repository", "sources"],
+    "aliases": ["add ppa", "add apt repository", "add-apt-repository"],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "apt",
+        "id": "apt-add-repository-apt",
+        "command": "sudo add-apt-repository ppa:<owner>/<name>",
+        "note": "PPA support is Ubuntu-specific and add-apt-repository may need the software-properties-common package.",
+        "safety": "modifying",
+        "verification": {
+          "status": "unverified"
+        }
+      }
+    ],
+    "warnings": ["Only add repositories you trust; packages from a PPA can run with root privileges when installed."],
+    "safety": "modifying",
+    "verification": {
+      "status": "unverified"
+    }
+  },
+  {
+    "id": "apt-keyring-add",
+    "category": "apt-repos",
+    "title": "Install a repository signing key",
+    "description": "Downloads an ASCII-armored key and stores it as a dedicated apt keyring.",
+    "tags": ["apt", "keyring", "gpg", "repository", "signing key"],
+    "aliases": ["add apt key", "add repository key", "apt keyring"],
+    "verified": false,
+    "variants": [
+      {
+        "manager": "apt",
+        "id": "apt-keyring-add-apt",
+        "command": "sudo install -m 0755 -d /etc/apt/keyrings && curl -fsSL <url> | sudo gpg --dearmor -o /etc/apt/keyrings/<name>.gpg",
+        "note": "Use a vendor-provided ASCII-armored key URL; this replaces the deprecated apt-key workflow.",
+        "safety": "modifying",
+        "verification": {
+          "status": "unverified"
+        }
+      }
+    ],
+    "warnings": ["Verify the key fingerprint out of band; trusting the wrong key can allow attacker-supplied packages to install."],
+    "safety": "modifying",
+    "verification": {
+      "status": "unverified"
+    }
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "aws-s3-list",
+    "category": "aws-s3",
+    "title": "List objects in an S3 bucket",
+    "description": "Lists objects in a bucket, optionally recursing into prefixes.",
+    "tags": ["aws", "s3", "list", "objects"],
+    "aliases": ["ls s3 bucket", "show bucket contents"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "aws",
+        "id": "aws-s3-list-aws",
+        "command": "aws s3 ls s3://<bucket> --recursive",
+        "note": "Omit --recursive to show only the top level of the bucket.",
+        "safety": "read-only"
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "aws-s3-upload",
+    "category": "aws-s3",
+    "title": "Upload a file to S3",
+    "description": "Copies a local file into an S3 bucket under a chosen key.",
+    "tags": ["aws", "s3", "upload", "copy"],
+    "aliases": ["s3 put", "upload to bucket"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "aws",
+        "id": "aws-s3-upload-aws",
+        "command": "aws s3 cp <path> s3://<bucket>/<key>",
+        "note": "Add --recursive to upload a directory tree.",
+        "safety": "modifying"
+      }
+    ],
+    "safety": "modifying"
+  },
+  {
+    "id": "aws-s3-sync",
+    "category": "aws-s3",
+    "title": "Sync a directory to S3",
+    "description": "Mirrors a local directory into a bucket prefix.",
+    "tags": ["aws", "s3", "sync", "mirror"],
+    "aliases": ["s3 mirror", "sync bucket"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "aws",
+        "id": "aws-s3-sync-aws",
+        "command": "aws s3 sync <path> s3://<bucket>/<prefix> --delete",
+        "note": "--delete removes destination objects that no longer exist locally.",
+        "safety": "destructive"
+      }
+    ],
+    "safety": "destructive"
+  }
+]

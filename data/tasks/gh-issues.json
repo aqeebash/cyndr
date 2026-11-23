@@ -1,0 +1,136 @@
+[
+  {
+    "id": "gh-issue-list",
+    "category": "gh-issues",
+    "title": "List GitHub issues",
+    "description": "Prints open issues in a repository, newest first by default.",
+    "tags": ["gh", "issue", "list", "open", "search", "github"],
+    "aliases": ["gh issue list", "show issues", "find an issue"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh issue list",
+    "syntax": "gh issue list --repo <owner>/<repo> [flags]",
+    "safety": "read-only",
+    "docs": ["https://cli.github.com/manual/gh_issue_list"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_issue_list",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-issue-list-gh",
+        "command": "gh issue list --repo <owner>/<repo> --state open --limit <n>",
+        "note": "Omit --repo to use the current directory's repository; use --state all or --label <name> to widen or filter the list.",
+        "examples": [
+          {
+            "command": "gh issue list --label bug --limit 20",
+            "description": "Show the 20 most recent issues labelled bug."
+          }
+        ],
+        "docs": ["https://cli.github.com/manual/gh_issue_list"]
+      }
+    ]
+  },
+  {
+    "id": "gh-issue-view",
+    "category": "gh-issues",
+    "title": "View a GitHub issue",
+    "description": "Shows the title, body and status of one issue.",
+    "tags": ["gh", "issue", "view", "show", "comments", "github"],
+    "aliases": ["gh issue view", "open an issue", "read issue details"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh issue view",
+    "syntax": "gh issue view <number> [flags]",
+    "safety": "read-only",
+    "docs": ["https://cli.github.com/manual/gh_issue_view"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_issue_view",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-issue-view-gh",
+        "command": "gh issue view <number> --repo <owner>/<repo>",
+        "note": "Add --comments to include the discussion, or --web to open the issue in a browser.",
+        "examples": [
+          {
+            "command": "gh issue view <number> --comments",
+            "description": "Read an issue together with its comments."
+          }
+        ],
+        "docs": ["https://cli.github.com/manual/gh_issue_view"]
+      }
+    ]
+  },
+  {
+    "id": "gh-issue-create",
+    "category": "gh-issues",
+    "title": "Create a GitHub issue",
+    "description": "Opens a new issue with a title and body supplied from the command line.",
+    "tags": ["gh", "issue", "create", "new", "title", "body", "github"],
+    "aliases": ["gh issue create", "new issue", "report a bug"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh issue create",
+    "syntax": "gh issue create --title \"<title>\" --body \"<body>\"",
+    "safety": "modifying",
+    "docs": ["https://cli.github.com/manual/gh_issue_create"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_issue_create",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-issue-create-gh",
+        "command": "gh issue create --title \"<title>\" --body \"<body>\"",
+        "note": "Omit both flags to open an interactive editor; add --label <name> or --assignee <user> as needed.",
+        "examples": [
+          {
+            "command": "gh issue create --repo <owner>/<repo> --title \"<title>\" --body \"<body>\" --label bug",
+            "description": "Create a labelled issue in another repository."
+          }
+        ],
+        "docs": ["https://cli.github.com/manual/gh_issue_create"]
+      }
+    ]
+  },
+  {
+    "id": "gh-issue-close",
+    "category": "gh-issues",
+    "title": "Close a GitHub issue",
+    "description": "Marks an issue as closed and can add a closing comment.",
+    "tags": ["gh", "issue", "close", "resolve", "reason", "github"],
+    "aliases": ["gh issue close", "resolve issue", "mark issue done"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "gh issue close",
+    "syntax": "gh issue close <number> [flags]",
+    "safety": "modifying",
+    "docs": ["https://cli.github.com/manual/gh_issue_close"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://cli.github.com/manual/gh_issue_close",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "gh",
+        "id": "gh-issue-close-gh",
+        "command": "gh issue close <number> --comment \"<reason>\"",
+        "note": "Use --reason completed or --reason not planned to set the closure reason; gh issue reopen <number> reverses it.",
+        "docs": ["https://cli.github.com/manual/gh_issue_close"]
+      }
+    ]
+  }
+]

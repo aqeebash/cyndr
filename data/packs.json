@@ -4,90 +4,411 @@
     "name": "JavaScript package managers",
     "description": "npm, pnpm, Yarn, Bun, Deno, Corepack.",
     "ordering": "speed",
-    "default": true
+    "default": true,
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://bun.sh/docs",
+    "commandCount": 100,
+    "changelog": [
+      "Initial offline command pack."
+    ]
   },
   {
     "id": "node",
     "name": "Node.js versions",
     "description": "fnm, Volta, nvm and Node flags.",
-    "ordering": "listed"
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://bun.sh/docs",
+    "commandCount": 16,
+    "changelog": [
+      "Initial offline command pack."
+    ]
   },
   {
     "id": "nextjs",
     "name": "Next.js",
     "description": "create-next-app and the next CLI.",
-    "ordering": "speed"
+    "ordering": "speed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://bun.sh/docs",
+    "commandCount": 41,
+    "changelog": [
+      "Initial offline command pack."
+    ]
   },
   {
     "id": "llama",
     "name": "llama.cpp",
     "description": "Install, build, run, serve and quantize.",
-    "ordering": "listed"
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://github.com/ggml-org/llama.cpp",
+    "commandCount": 66,
+    "changelog": [
+      "Initial offline command pack."
+    ]
   },
   {
     "id": "python",
     "name": "Python",
     "description": "Python, pip, uv, and virtual environments.",
-    "ordering": "listed"
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://docs.python.org/3/",
+    "commandCount": 13,
+    "changelog": [
+      "Initial offline command pack."
+    ]
   },
   {
     "id": "rust",
     "name": "Rust",
     "description": "Cargo, rustup, and Rust toolchain commands.",
-    "ordering": "listed"
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://doc.rust-lang.org/cargo/",
+    "commandCount": 11,
+    "changelog": [
+      "Initial offline command pack."
+    ]
   },
   {
     "id": "go",
     "name": "Go",
     "description": "Go toolchain commands for modules, build, test, and run.",
-    "ordering": "listed"
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://pkg.go.dev/cmd/go",
+    "commandCount": 7,
+    "changelog": [
+      "Initial offline command pack."
+    ]
   },
   {
     "id": "java",
     "name": "Java",
     "description": "Java, javac, Maven, and Gradle commands.",
-    "ordering": "listed"
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html",
+    "commandCount": 7,
+    "changelog": [
+      "Initial offline command pack."
+    ]
   },
   {
     "id": "dotnet",
     "name": ".NET / C#",
     "description": ".NET CLI commands for building, running, and publishing apps.",
-    "ordering": "listed"
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://learn.microsoft.com/en-us/dotnet/core/tools/",
+    "commandCount": 6,
+    "changelog": [
+      "Initial offline command pack."
+    ]
   },
   {
     "id": "cpp",
     "name": "C / C++",
     "description": "GCC, Clang, CMake, and Make commands.",
-    "ordering": "listed"
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://cmake.org/cmake/help/latest/manual/cmake.1.html",
+    "commandCount": 6,
+    "changelog": [
+      "Initial offline command pack."
+    ]
   },
   {
     "id": "flutter",
     "name": "Flutter / Dart",
     "description": "Flutter and Dart CLI commands.",
-    "ordering": "listed"
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://docs.flutter.dev/reference/flutter-cli",
+    "commandCount": 8,
+    "changelog": [
+      "Initial offline command pack."
+    ]
   },
   {
     "id": "shell",
     "name": "Shell & System",
     "description": "Homebrew, curl, PowerShell, Command Prompt, and common shell commands.",
-    "ordering": "listed"
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://docs.brew.sh/Manpage",
+    "commandCount": 18,
+    "changelog": [
+      "Initial offline command pack."
+    ]
   },
   {
     "id": "mobile",
     "name": "React Native & Expo",
     "description": "React Native CLI, Expo, and EAS commands for mobile app development.",
-    "ordering": "listed"
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://docs.expo.dev/more/expo-cli/",
+    "commandCount": 20,
+    "changelog": [
+      "Initial offline command pack."
+    ]
   },
   {
     "id": "docker",
     "name": "Docker",
     "description": "Docker CLI, Compose, Buildx, images, containers, networks and volumes.",
-    "ordering": "listed"
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://docs.docker.com/reference/cli/docker/",
+    "commandCount": 85,
+    "changelog": [
+      "Initial offline command pack."
+    ]
   },
   {
     "id": "kubernetes",
     "name": "Kubernetes",
     "description": "kubectl, Helm, kind and minikube commands for clusters and workloads.",
-    "ordering": "listed"
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://kubernetes.io/docs/reference/kubectl/",
+    "commandCount": 101,
+    "changelog": [
+      "Initial offline command pack."
+    ]
+  },
+  {
+    "id": "git",
+    "name": "Git",
+    "description": "Branches, commits, remotes, history and recovery with Git.",
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://git-scm.com/docs",
+    "changelog": [
+      "Initial offline command pack."
+    ],
+    "commandCount": 34,
+    "destructiveNote": "This pack contains commands that can permanently change or remove data. Review the per-command warnings before running them."
+  },
+  {
+    "id": "github-cli",
+    "name": "GitHub CLI",
+    "description": "Repositories, issues, pull requests and Actions from gh.",
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://cli.github.com/manual/",
+    "changelog": [
+      "Initial offline command pack."
+    ],
+    "commandCount": 21
+  },
+  {
+    "id": "gitlab-cli",
+    "name": "GitLab CLI",
+    "description": "Projects, issues, merge requests and pipelines from glab.",
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://gitlab.com/gitlab-org/cli",
+    "changelog": [
+      "Initial offline command pack."
+    ],
+    "commandCount": 18
+  },
+  {
+    "id": "postgresql",
+    "name": "PostgreSQL",
+    "description": "Connect, inspect, back up and maintain databases with psql.",
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://www.postgresql.org/docs/current/app-psql.html",
+    "changelog": [
+      "Initial offline command pack."
+    ],
+    "commandCount": 18,
+    "destructiveNote": "This pack contains commands that can permanently change or remove data. Review the per-command warnings before running them."
+  },
+  {
+    "id": "podman",
+    "name": "Podman",
+    "description": "Rootless images, containers, pods, networks and volumes.",
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://docs.podman.io/en/latest/",
+    "changelog": [
+      "Initial offline command pack."
+    ],
+    "commandCount": 13,
+    "destructiveNote": "This pack contains commands that can permanently change or remove data. Review the per-command warnings before running them."
+  },
+  {
+    "id": "terraform",
+    "name": "Terraform",
+    "description": "Initialize, plan, apply and manage infrastructure state.",
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://developer.hashicorp.com/terraform/cli/commands",
+    "changelog": [
+      "Initial offline command pack."
+    ],
+    "commandCount": 14,
+    "destructiveNote": "This pack contains commands that can permanently change or remove data. Review the per-command warnings before running them."
+  },
+  {
+    "id": "jq",
+    "name": "jq",
+    "description": "Filter, transform and format JSON from the command line.",
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://jqlang.github.io/jq/manual/",
+    "changelog": [
+      "Initial offline command pack."
+    ],
+    "commandCount": 9
+  },
+  {
+    "id": "aws-cli",
+    "name": "AWS CLI",
+    "description": "Authentication, compute, storage, IAM, logs and Lambda.",
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://docs.aws.amazon.com/cli/latest/userguide/",
+    "changelog": [
+      "Initial offline command pack."
+    ],
+    "commandCount": 18,
+    "destructiveNote": "This pack contains commands that can permanently change or remove data. Review the per-command warnings before running them."
+  },
+  {
+    "id": "network",
+    "name": "Networking & Connectivity",
+    "description": "HTTP requests, file transfer, DNS, diagnostics, SSH and certificates.",
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://curl.se/docs/manpage.html",
+    "changelog": [
+      "Initial offline command pack."
+    ],
+    "commandCount": 23
+  },
+  {
+    "id": "homebrew",
+    "name": "Homebrew",
+    "description": "Install and maintain packages and casks on macOS and Linux.",
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://docs.brew.sh/Manpage",
+    "changelog": [
+      "Initial offline command pack."
+    ],
+    "commandCount": 9
+  },
+  {
+    "id": "apt",
+    "name": "apt",
+    "description": "Install and maintain Debian and Ubuntu packages.",
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://manpages.debian.org/stable/apt/apt.8.en.html",
+    "changelog": [
+      "Initial offline command pack."
+    ],
+    "commandCount": 10,
+    "destructiveNote": "This pack contains commands that can permanently change or remove data. Review the per-command warnings before running them."
+  },
+  {
+    "id": "make",
+    "name": "Make",
+    "description": "Run Makefile targets, dry runs and parallel builds.",
+    "ordering": "listed",
+    "version": "1.0.0",
+    "schemaVersion": "2",
+    "appVersion": "0.2.0",
+    "updatedAt": "2026-11-23",
+    "source": "https://www.gnu.org/software/make/manual/make.html",
+    "changelog": [
+      "Initial offline command pack."
+    ],
+    "commandCount": 6
   }
 ]

@@ -1,0 +1,70 @@
+[
+  {
+    "id": "tf-plan",
+    "category": "tf-plan",
+    "title": "Preview infrastructure changes",
+    "description": "Shows what Terraform would create, update or destroy without applying it.",
+    "tags": ["terraform", "plan", "preview", "diff", "changes"],
+    "aliases": ["terraform plan", "dry run", "show changes"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "terraform",
+        "id": "tf-plan-terraform",
+        "command": "terraform plan",
+        "note": "Add -out=<path> to save the plan for a later terraform apply <path>.",
+        "safety": "read-only",
+        "docs": ["https://developer.hashicorp.com/terraform/cli/commands/plan"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://developer.hashicorp.com/terraform/cli/commands/plan",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://developer.hashicorp.com/terraform/cli/commands"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://developer.hashicorp.com/terraform/cli/commands",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "tf-plan-var-file",
+    "category": "tf-plan",
+    "title": "Plan with values from a variable file",
+    "description": "Runs a plan using variable definitions from a .tfvars file.",
+    "tags": ["terraform", "plan", "var-file", "variables", "tfvars"],
+    "aliases": ["terraform plan var file", "plan with tfvars", "pass variables"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "terraform",
+        "id": "tf-plan-var-file-terraform",
+        "command": "terraform plan -var-file=<path>.tfvars",
+        "note": "Repeat -var-file for multiple files; -var '<name>=<value>' sets one variable on the command line.",
+        "safety": "read-only",
+        "docs": ["https://developer.hashicorp.com/terraform/cli/commands/plan"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://developer.hashicorp.com/terraform/cli/commands/plan",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://developer.hashicorp.com/terraform/cli/commands"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://developer.hashicorp.com/terraform/cli/commands",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

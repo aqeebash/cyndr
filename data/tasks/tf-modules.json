@@ -1,0 +1,70 @@
+[
+  {
+    "id": "tf-modules-get",
+    "category": "tf-modules",
+    "title": "Update remote modules",
+    "description": "Downloads or refreshes modules referenced by the configuration.",
+    "tags": ["terraform", "get", "modules", "download", "update"],
+    "aliases": ["terraform get", "update modules", "fetch modules"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "terraform",
+        "id": "tf-modules-get-terraform",
+        "command": "terraform get -update",
+        "note": "terraform init also installs modules; -update checks for newer versions within constraints.",
+        "safety": "modifying",
+        "docs": ["https://developer.hashicorp.com/terraform/cli/commands/get"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://developer.hashicorp.com/terraform/cli/commands/get",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying",
+    "docs": ["https://developer.hashicorp.com/terraform/cli/commands"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://developer.hashicorp.com/terraform/cli/commands",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "tf-modules-list",
+    "category": "tf-modules",
+    "title": "List declared modules",
+    "description": "Shows the modules declared in the current working directory.",
+    "tags": ["terraform", "modules", "list", "dependencies", "inspect"],
+    "aliases": ["terraform modules", "show modules", "list terraform modules"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "terraform",
+        "id": "tf-modules-list-terraform",
+        "command": "terraform modules",
+        "note": "The table includes each module's source and version; use terraform providers for provider dependencies.",
+        "safety": "read-only",
+        "docs": ["https://developer.hashicorp.com/terraform/cli/commands/modules"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://developer.hashicorp.com/terraform/cli/commands/modules",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://developer.hashicorp.com/terraform/cli/commands"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://developer.hashicorp.com/terraform/cli/commands",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

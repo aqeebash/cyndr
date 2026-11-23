@@ -1,0 +1,62 @@
+[
+  {
+    "id": "aws-lambda-invoke",
+    "category": "aws-lambda",
+    "title": "Invoke a Lambda function",
+    "description": "Calls an AWS Lambda function and writes its response to a local file.",
+    "tags": ["aws", "lambda", "invoke", "serverless"],
+    "aliases": ["call lambda", "run lambda function"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "aws",
+        "id": "aws-lambda-invoke-aws",
+        "command": "aws lambda invoke --function-name <function> --cli-binary-format raw-in-base64-out --payload '<json>' /tmp/<output-file>",
+        "note": "The response body goes to the output file; invocation metadata is printed to stdout.",
+        "safety": "modifying"
+      }
+    ],
+    "safety": "modifying"
+  },
+  {
+    "id": "aws-lambda-list",
+    "category": "aws-lambda",
+    "title": "List Lambda functions",
+    "description": "Lists the Lambda functions in the current AWS Region.",
+    "tags": ["aws", "lambda", "list", "serverless"],
+    "aliases": ["show lambda functions"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "aws",
+        "id": "aws-lambda-list-aws",
+        "command": "aws lambda list-functions --query 'Functions[].[FunctionName,Runtime]' --output table",
+        "note": "Prints each function's name and runtime as a table.",
+        "safety": "read-only"
+      }
+    ],
+    "safety": "read-only"
+  },
+  {
+    "id": "aws-lambda-logs",
+    "category": "aws-lambda",
+    "title": "Read recent Lambda logs",
+    "description": "Streams recent CloudWatch log events for a Lambda function.",
+    "tags": ["aws", "lambda", "logs", "debug"],
+    "aliases": ["tail lambda logs"],
+    "verified": false,
+    "verification": { "status": "unverified" },
+    "variants": [
+      {
+        "manager": "aws",
+        "id": "aws-lambda-logs-aws",
+        "command": "aws logs tail /aws/lambda/<function> --follow",
+        "note": "Add --since to limit the time window before following.",
+        "safety": "read-only"
+      }
+    ],
+    "safety": "read-only"
+  }
+]

@@ -1,0 +1,134 @@
+[
+  {
+    "id": "git-init-repo",
+    "category": "git-start",
+    "title": "Initialize a new repository",
+    "description": "Creates a Git repository in the current folder on a chosen initial branch.",
+    "tags": ["git", "init", "new repo", "create repository", "start"],
+    "aliases": ["git init", "create git repo", "start a repository"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git init",
+    "syntax": "git init -b <branch>",
+    "safety": "modifying",
+    "docs": ["https://git-scm.com/docs/git-init"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-init",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-init-repo-git",
+        "command": "git init -b <branch>",
+        "note": "Add a folder name to create and initialize it in one step; omit -b to use your configured default.",
+        "examples": [
+          {
+            "command": "git init -b main",
+            "description": "Start a repository whose first branch is main."
+          },
+          {
+            "command": "git init <path>",
+            "description": "Initialize a repository in a new or existing directory."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-init"]
+      }
+    ]
+  },
+  {
+    "id": "git-clone-repo",
+    "category": "git-start",
+    "title": "Clone a repository",
+    "description": "Downloads a repository and checks out a working copy.",
+    "tags": ["git", "clone", "download repo", "checkout", "start"],
+    "aliases": ["git clone", "copy repository", "get a repo locally"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git clone",
+    "syntax": "git clone <url> [<directory>]",
+    "safety": "modifying",
+    "docs": ["https://git-scm.com/docs/git-clone"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-clone",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-clone-repo-git",
+        "command": "git clone <url> <directory>",
+        "note": "Omit <directory> to let Git use the repository name; the URL can be HTTPS or SSH.",
+        "docs": ["https://git-scm.com/docs/git-clone"]
+      }
+    ]
+  },
+  {
+    "id": "git-clone-shallow-branch",
+    "category": "git-start",
+    "title": "Clone one branch with shallow history",
+    "description": "Fetches only the newest commits of a single branch to save time and disk space.",
+    "tags": ["git", "clone", "depth", "branch", "shallow", "single-branch"],
+    "aliases": ["shallow clone", "git clone --depth", "clone one branch"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "name": "git clone --depth",
+    "syntax": "git clone --depth <n> --branch <branch> <url>",
+    "safety": "modifying",
+    "docs": ["https://git-scm.com/docs/git-clone"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://git-scm.com/docs/git-clone",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "git",
+        "id": "git-clone-shallow-branch-git",
+        "command": "git clone --depth <n> --branch <branch> <url>",
+        "note": "--depth implies --single-branch, so only that branch is fetched; run git fetch --unshallow to get the full history later.",
+        "options": [
+          {
+            "id": "depth",
+            "label": "Commit depth",
+            "kind": "flag",
+            "token": "--depth",
+            "placeholder": "<n>",
+            "valueType": "number",
+            "required": true,
+            "description": "Number of recent commits to fetch."
+          },
+          {
+            "id": "branch",
+            "label": "Branch",
+            "kind": "flag",
+            "token": "--branch",
+            "placeholder": "<branch>",
+            "valueType": "string",
+            "description": "Branch to check out after cloning; -b is the short form."
+          },
+          {
+            "id": "single-branch",
+            "label": "Single branch only",
+            "kind": "flag",
+            "token": "--single-branch",
+            "valueType": "boolean",
+            "description": "Clone only the history of the selected branch; implied by --depth."
+          }
+        ],
+        "examples": [
+          {
+            "command": "git clone --depth 1 --branch main https://example.com/repo.git",
+            "description": "Fetch only the tip of main."
+          }
+        ],
+        "docs": ["https://git-scm.com/docs/git-clone"]
+      }
+    ]
+  }
+]

@@ -1,0 +1,140 @@
+[
+  {
+    "id": "tf-state-list",
+    "category": "tf-state",
+    "title": "List resources in state",
+    "description": "Prints the addresses of all resources tracked in the current state.",
+    "tags": ["terraform", "state", "list", "resources", "addresses"],
+    "aliases": ["terraform state list", "list state resources", "show managed resources"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "terraform",
+        "id": "tf-state-list-terraform",
+        "command": "terraform state list",
+        "note": "Pass an address to filter the list, for example terraform state list aws_instance.web.",
+        "safety": "read-only",
+        "docs": ["https://developer.hashicorp.com/terraform/cli/commands/state/list"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://developer.hashicorp.com/terraform/cli/commands/state/list",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://developer.hashicorp.com/terraform/cli/commands/state"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://developer.hashicorp.com/terraform/cli/commands/state",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "tf-state-show",
+    "category": "tf-state",
+    "title": "Show one resource in state",
+    "description": "Prints the attributes stored for a single resource in the state.",
+    "tags": ["terraform", "state", "show", "resource", "attributes"],
+    "aliases": ["terraform state show", "inspect state resource", "show resource attributes"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "terraform",
+        "id": "tf-state-show-terraform",
+        "command": "terraform state show <address>",
+        "note": "Use terraform show for the whole state or a saved plan; use terraform state mv to rename a resource address.",
+        "safety": "read-only",
+        "docs": ["https://developer.hashicorp.com/terraform/cli/commands/state/show"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://developer.hashicorp.com/terraform/cli/commands/state/show",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only",
+    "docs": ["https://developer.hashicorp.com/terraform/cli/commands/state"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://developer.hashicorp.com/terraform/cli/commands/state",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "tf-state-mv",
+    "category": "tf-state",
+    "title": "Move a resource in state",
+    "description": "Moves a resource to a new address or into a different state file.",
+    "tags": ["terraform", "state", "mv", "move", "rename"],
+    "aliases": ["terraform state mv", "rename resource", "move state resource"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "terraform",
+        "id": "tf-state-mv-terraform",
+        "command": "terraform state mv <source-address> <destination-address>",
+        "note": "Updates only the state, not remote infrastructure; pair it with a matching configuration rename.",
+        "safety": "modifying",
+        "docs": ["https://developer.hashicorp.com/terraform/cli/commands/state/mv"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://developer.hashicorp.com/terraform/cli/commands/state/mv",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "warnings": ["Editing state by hand can lose track of real resources; back up the state before moving addresses."],
+    "safety": "modifying",
+    "docs": ["https://developer.hashicorp.com/terraform/cli/commands/state"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://developer.hashicorp.com/terraform/cli/commands/state",
+      "verifiedOn": "2026-11-23"
+    }
+  },
+  {
+    "id": "tf-state-rm",
+    "category": "tf-state",
+    "title": "Remove a resource from state",
+    "description": "Stops tracking a resource without destroying the remote object.",
+    "tags": ["terraform", "state", "rm", "remove", "untrack"],
+    "aliases": ["terraform state rm", "untrack resource", "forget resource"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "variants": [
+      {
+        "manager": "terraform",
+        "id": "tf-state-rm-terraform",
+        "command": "terraform state rm <address>",
+        "note": "The remote resource is left in place but Terraform no longer manages it; remove its configuration block too.",
+        "safety": "destructive",
+        "docs": ["https://developer.hashicorp.com/terraform/cli/commands/state/rm"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://developer.hashicorp.com/terraform/cli/commands/state/rm",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "warnings": ["Removing a resource from state abandons it: Terraform will not manage or destroy it afterwards, which can leave billable resources behind."],
+    "safety": "destructive",
+    "docs": ["https://developer.hashicorp.com/terraform/cli/commands/state"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://developer.hashicorp.com/terraform/cli/commands/state",
+      "verifiedOn": "2026-11-23"
+    }
+  }
+]

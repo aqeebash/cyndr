@@ -1,0 +1,115 @@
+[
+  {
+    "id": "make-basics-default",
+    "category": "make-basics",
+    "title": "Run the default target",
+    "description": "Builds the first target in the Makefile.",
+    "tags": ["make", "build", "default", "makefile"],
+    "aliases": ["make all", "run makefile"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://www.gnu.org/software/make/manual/make.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.gnu.org/software/make/manual/make.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "make",
+        "id": "make-basics-default-make",
+        "command": "make",
+        "note": "With no arguments, make runs the first target that is not a special target.",
+        "safety": "modifying",
+        "docs": ["https://www.gnu.org/software/make/manual/make.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.gnu.org/software/make/manual/make.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "modifying"
+  },
+  {
+    "id": "make-basics-target",
+    "category": "make-basics",
+    "title": "Run a specific target",
+    "description": "Builds one named target from the Makefile.",
+    "tags": ["make", "target", "build", "makefile"],
+    "aliases": ["make target", "run named target"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://www.gnu.org/software/make/manual/make.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.gnu.org/software/make/manual/make.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "make",
+        "id": "make-basics-target-make",
+        "command": "make <target>",
+        "note": "Common names are build, test and clean, but any defined target works.",
+        "safety": "modifying",
+        "docs": ["https://www.gnu.org/software/make/manual/make.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.gnu.org/software/make/manual/make.html",
+          "verifiedOn": "2026-11-23"
+        },
+        "options": [
+          {
+            "id": "target",
+            "label": "Target",
+            "kind": "positional",
+            "placeholder": "<target>",
+            "valueType": "string",
+            "required": true,
+            "description": "Name of the Makefile target to build."
+          }
+        ]
+      }
+    ],
+    "safety": "modifying"
+  },
+  {
+    "id": "make-basics-dry-run",
+    "category": "make-basics",
+    "title": "Preview commands without running them",
+    "description": "Prints the commands make would execute for a target.",
+    "tags": ["make", "dry-run", "debug", "makefile"],
+    "aliases": ["make dry run", "make -n"],
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://www.gnu.org/software/make/manual/make.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.gnu.org/software/make/manual/make.html",
+      "verifiedOn": "2026-11-23"
+    },
+    "variants": [
+      {
+        "manager": "make",
+        "id": "make-basics-dry-run-make",
+        "command": "make -n <target>",
+        "note": "Commands prefixed with + or containing $(MAKE) are still printed but not run.",
+        "safety": "read-only",
+        "docs": ["https://www.gnu.org/software/make/manual/make.html"],
+        "verification": {
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.gnu.org/software/make/manual/make.html",
+          "verifiedOn": "2026-11-23"
+        }
+      }
+    ],
+    "safety": "read-only"
+  }
+]

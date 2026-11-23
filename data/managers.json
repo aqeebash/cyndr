@@ -368,7 +368,8 @@
     "speedRank": 4,
     "website": "https://www.gnu.org/software/make/manual/make.html",
     "packs": [
-      "cpp"
+      "cpp",
+      "make"
     ]
   },
   {
@@ -412,7 +413,8 @@
     "speedRank": 2,
     "website": "https://curl.se/docs/manpage.html",
     "packs": [
-      "shell"
+      "shell",
+      "network"
     ]
   },
   {
@@ -567,6 +569,249 @@
     "website": "https://minikube.sigs.k8s.io/docs/commands/",
     "packs": [
       "kubernetes"
+    ]
+  },
+  {
+    "id": "git",
+    "name": "Git",
+    "kind": "vcs",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://git-scm.com/docs",
+    "packs": [
+      "git"
+    ]
+  },
+  {
+    "id": "gh",
+    "name": "GitHub CLI",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://cli.github.com/manual/",
+    "packs": [
+      "github-cli"
+    ]
+  },
+  {
+    "id": "glab",
+    "name": "GitLab CLI",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://gitlab.com/gitlab-org/cli",
+    "packs": [
+      "gitlab-cli"
+    ]
+  },
+  {
+    "id": "psql",
+    "name": "psql",
+    "kind": "database-client",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://www.postgresql.org/docs/current/app-psql.html",
+    "packs": [
+      "postgresql"
+    ]
+  },
+  {
+    "id": "podman",
+    "name": "Podman",
+    "kind": "container-runtime",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://docs.podman.io/en/latest/",
+    "packs": [
+      "podman"
+    ]
+  },
+  {
+    "id": "terraform",
+    "name": "Terraform",
+    "kind": "iac",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://developer.hashicorp.com/terraform/cli/commands",
+    "packs": [
+      "terraform"
+    ]
+  },
+  {
+    "id": "brew",
+    "name": "Homebrew",
+    "kind": "package-manager",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://docs.brew.sh/Manpage",
+    "packs": [
+      "homebrew",
+      "shell"
+    ]
+  },
+  {
+    "id": "apt",
+    "name": "apt",
+    "kind": "package-manager",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://manpages.debian.org/stable/apt/apt.8.en.html",
+    "packs": [
+      "apt"
+    ]
+  },
+  {
+    "id": "aws",
+    "name": "AWS CLI",
+    "kind": "cloud-cli",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://docs.aws.amazon.com/cli/latest/userguide/",
+    "packs": [
+      "aws-cli"
+    ]
+  },
+  {
+    "id": "jq",
+    "name": "jq",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://jqlang.github.io/jq/manual/",
+    "packs": [
+      "jq"
+    ]
+  },
+  {
+    "id": "httpie",
+    "name": "HTTPie",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://httpie.io/docs/cli",
+    "packs": [
+      "network"
+    ]
+  },
+  {
+    "id": "wget",
+    "name": "wget",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://www.gnu.org/software/wget/manual/",
+    "packs": [
+      "network"
+    ]
+  },
+  {
+    "id": "ssh",
+    "name": "SSH",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://man.openbsd.org/ssh",
+    "packs": [
+      "network"
+    ]
+  },
+  {
+    "id": "scp",
+    "name": "scp",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://man.openbsd.org/scp",
+    "packs": [
+      "network"
+    ]
+  },
+  {
+    "id": "sftp",
+    "name": "sftp",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://man.openbsd.org/sftp",
+    "packs": [
+      "network"
+    ]
+  },
+  {
+    "id": "rsync",
+    "name": "rsync",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://download.samba.org/pub/rsync/rsync.1",
+    "packs": [
+      "network"
+    ]
+  },
+  {
+    "id": "dig",
+    "name": "dig",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://bind9.readthedocs.io/en/latest/manpages.html",
+    "packs": [
+      "network"
+    ]
+  },
+  {
+    "id": "nslookup",
+    "name": "nslookup",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://bind9.readthedocs.io/en/latest/manpages.html",
+    "packs": [
+      "network"
+    ]
+  },
+  {
+    "id": "nc",
+    "name": "netcat",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://man.openbsd.org/nc",
+    "packs": [
+      "network"
+    ]
+  },
+  {
+    "id": "traceroute",
+    "name": "traceroute",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://linux.die.net/man/8/traceroute",
+    "packs": [
+      "network"
+    ]
+  },
+  {
+    "id": "tcpdump",
+    "name": "tcpdump",
+    "kind": "tool",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://www.tcpdump.org/manpages/tcpdump.1.html",
+    "packs": [
+      "network"
+    ]
+  },
+  {
+    "id": "openssl",
+    "name": "OpenSSL",
+    "kind": "security-tool",
+    "runner": null,
+    "speedRank": 5,
+    "website": "https://docs.openssl.org/master/man1/openssl/",
+    "packs": [
+      "network"
     ]
   }
 ]
