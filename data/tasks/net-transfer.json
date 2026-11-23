@@ -145,8 +145,15 @@
     "description": "Efficiently mirrors a source directory to a destination over SSH.",
     "tags": ["rsync", "sync", "mirror", "ssh"],
     "aliases": ["mirror directory", "rsync over ssh"],
-    "verified": false,
-    "verification": { "status": "unverified" },
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": ["https://download.samba.org/pub/rsync/rsync.1.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://download.samba.org/pub/rsync/rsync.1.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "rsync",
