@@ -2,6 +2,55 @@
 
 Method: each command is compared against official documentation for its tool. A task is `verified: true` with `verifiedOn` only when every variant matches the docs. Anything not confirmed stays `verified: false`. Speed ranks are editorial ("typically faster"), never benchmarks.
 
+## 2026-11-23 per-category completion pass
+
+Scope: the last 29 unverified tasks, across 12 categories. Every variant was checked against the official docs linked below; all matched, so each task is now `verified: true` with `verifiedOn: "2026-11-23"`. Task- and variant-level `unverified` verification records were replaced with `verified-docs` records, and `verified: false` / `verification.status: "unverified"` no longer appear anywhere in `data/tasks/*.json`. No commands were changed. Data-only pass: `pnpm validate:data`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm check:contrast` all passed.
+
+### Per-task docs checked
+
+| Task | Official docs |
+|---|---|
+| `apt-add-repository` | https://manpages.ubuntu.com/manpages/jammy/man1/add-apt-repository.1.html |
+| `apt-keyring-add` | https://manpages.ubuntu.com/manpages/jammy/man8/apt-key.8.html, https://manpages.ubuntu.com/manpages/jammy/man5/sources.list.5.html |
+| `aws-configure-profile` | https://docs.aws.amazon.com/cli/latest/reference/configure/index.html |
+| `aws-configure-list` | https://docs.aws.amazon.com/cli/latest/reference/configure/index.html |
+| `aws-configure-set-region` | https://docs.aws.amazon.com/cli/latest/reference/configure/index.html |
+| `aws-ec2-list` | https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instances.html, https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html |
+| `aws-ec2-start` | https://docs.aws.amazon.com/cli/latest/reference/ec2/start-instances.html |
+| `aws-ec2-stop` | https://docs.aws.amazon.com/cli/latest/reference/ec2/stop-instances.html |
+| `aws-iam-whoami` | https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html |
+| `aws-iam-list-users` | https://docs.aws.amazon.com/cli/latest/reference/iam/list-users.html, https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html |
+| `aws-iam-list-roles` | https://docs.aws.amazon.com/cli/latest/reference/iam/list-roles.html, https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html |
+| `aws-lambda-invoke` | https://docs.aws.amazon.com/cli/latest/reference/lambda/invoke.html |
+| `aws-lambda-list` | https://docs.aws.amazon.com/cli/latest/reference/lambda/list-functions.html, https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html |
+| `aws-lambda-logs` | https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html, https://docs.aws.amazon.com/cli/latest/reference/logs/tail.html |
+| `aws-logs-tail` | https://docs.aws.amazon.com/cli/latest/reference/logs/tail.html |
+| `aws-logs-filter` | https://docs.aws.amazon.com/cli/latest/reference/logs/filter-log-events.html |
+| `aws-logs-list-groups` | https://docs.aws.amazon.com/cli/latest/reference/logs/describe-log-groups.html, https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html |
+| `aws-s3-list` | https://docs.aws.amazon.com/cli/latest/reference/s3/ls.html |
+| `aws-s3-upload` | https://docs.aws.amazon.com/cli/latest/reference/s3/cp.html |
+| `aws-s3-sync` | https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html |
+| `net-certs-inspect` | https://docs.openssl.org/master/man1/openssl-x509/ |
+| `net-certs-verify-chain` | https://docs.openssl.org/master/man1/openssl-verify/ |
+| `net-certs-generate-key` | https://docs.openssl.org/master/man1/openssl-genpkey/ |
+| `net-certs-remote-tls` | https://docs.openssl.org/master/man1/openssl-s_client/ |
+| `net-diagnostics-trace-route` | https://man.openbsd.org/traceroute |
+| `net-dns-mx-record` | https://bind9.readthedocs.io/en/latest/manpages.html |
+| `net-dns-reverse` | https://bind9.readthedocs.io/en/latest/manpages.html |
+| `net-transfer-rsync-sync` | https://download.samba.org/pub/rsync/rsync.1.html |
+| `pg-tables-sizes` | https://www.postgresql.org/docs/current/monitoring-stats.html, https://www.postgresql.org/docs/current/functions-admin.html |
+
+Notes on specific checks:
+
+- `add-apt-repository ppa:<owner>/<name>` uses the documented `ppa` shortcut form (kept for backwards compatibility); the man page confirms PPA support is Ubuntu-specific and provided by `software-properties-common`.
+- The keyring command follows the `apt-key(8)` deprecation guidance and `sources.list(5)` `Signed-By` section: `/etc/apt/keyrings` is the recommended operator-managed keyring location and the binary `.gpg` format is created with `gpg --dearmor`.
+- BIND 9 `nslookup` docs confirm command-line `-type=MX` (via the `type=value` option) and that an IP first argument returns the corresponding PTR name.
+- PostgreSQL `pg_statio_user_tables.relid` (OID of a table) and `pg_total_relation_size` / `pg_size_pretty` are confirmed in the current docs.
+
+### Needs human review
+
+None from this pass — every remaining unverified task was confirmed against official documentation. The existing notes from earlier passes still apply.
+
 ## 2026-11-23 pass
 
 Scope: newly added Docker and Kubernetes packs. `pnpm validate:data` passed: `15 packs, 51 managers, 55 categories, 505 tasks` (186 new tasks, all `verified: true`, `verifiedOn: "2026-11-23"`).
