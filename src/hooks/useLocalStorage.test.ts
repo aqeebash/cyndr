@@ -33,6 +33,15 @@ describe('useLocalStorage', () => {
     expect(result.current[0]).toEqual({ count: 0 });
   });
 
+  it('evaluates a lazy fallback only on the initial read', () => {
+    const fallback = vi.fn(() => ({ count: 3 }));
+    const { result, rerender } = renderHook(() => useLocalStorage(KEY, fallback));
+
+    expect(result.current[0]).toEqual({ count: 3 });
+    rerender();
+    expect(fallback).toHaveBeenCalledTimes(1);
+  });
+
   it('reads a valid stored value and survives a remount', () => {
     localStorage.setItem(KEY, JSON.stringify({ count: 7 }));
     const first = renderHook(() => useLocalStorage(KEY, { count: 0 }, isCount));

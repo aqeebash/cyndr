@@ -108,7 +108,7 @@ const SEARCHABLE_VIEWS = new Set<AppView>([
 export default function App() {
   const [preferences, setPreferences] = useLocalStorage<Preferences>(
     STORAGE_KEY,
-    readNormalizedPreferences(),
+    readNormalizedPreferences,
     isPreferences,
   );
   const [snippets, setSnippets] = useLocalStorage<Snippet[]>(
@@ -118,7 +118,7 @@ export default function App() {
   );
   const [favorites, setFavorites] = useLocalStorage<string[]>(
     FAVORITES_STORAGE_KEY,
-    migrateLegacyFavorites(),
+    migrateLegacyFavorites,
     isFavoriteList,
   );
   const [templates, setTemplates] = useLocalStorage<Template[]>(
@@ -150,7 +150,7 @@ export default function App() {
   const [route, navigateView] = useHashView();
   const view = route.view;
   const [searchInput, setSearchInput] = useState('');
-  const query = useDebouncedValue(searchInput, 100);
+  const query = useDebouncedValue(searchInput, 50);
   const [selectedManagers, setSelectedManagers] = useState<string[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [editor, setEditor] = useState<EditorState>(null);
@@ -240,19 +240,21 @@ export default function App() {
   useEffect(() => {
     function handleShortcut(event: KeyboardEvent): void {
       if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      // event.code is the physical key: Option+digit on macOS produces glyphs
+      // such as "¡" in event.key, so key-based lookup silently fails there.
       const targets: Record<string, AppView> = {
-        '1': 'browse',
-        '2': 'favorites',
-        '3': 'mine',
-        '4': 'flags',
-        '5': 'builder',
-        '6': 'templates',
-        '7': 'collections',
-        '8': 'workflows',
-        '9': 'packs',
-        '0': 'settings',
+        Digit1: 'browse',
+        Digit2: 'favorites',
+        Digit3: 'mine',
+        Digit4: 'flags',
+        Digit5: 'builder',
+        Digit6: 'templates',
+        Digit7: 'collections',
+        Digit8: 'workflows',
+        Digit9: 'packs',
+        Digit0: 'settings',
       };
-      const target = targets[event.key];
+      const target = targets[event.code];
       if (!target) return;
       event.preventDefault();
       navigateView(target);

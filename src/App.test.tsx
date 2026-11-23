@@ -46,6 +46,16 @@ afterEach(() => {
   restoreMatchMedia = null;
 });
 
+describe('keyboard shortcuts', () => {
+  it('uses physical digit codes so Option+digit works on macOS', () => {
+    render(<App />);
+
+    fireEvent.keyDown(document, { altKey: true, code: 'Digit2', key: '¡' });
+
+    expect(window.location.hash).toBe('#/favorites');
+  });
+});
+
 describe('search flow', () => {
   it('focuses the search box on launch and filters as you type', async () => {
     render(<App />);

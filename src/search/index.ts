@@ -42,7 +42,7 @@ export interface SearchAllOptions extends SearchOptions {
   snippets?: Snippet[];
 }
 
-interface SnippetSearchDocument {
+export interface SnippetSearchDocument {
   id: string;
   title: string;
   command: string;
@@ -142,7 +142,7 @@ export function buildIndex(tasks: Task[]): MiniSearch<SearchDocument> {
   return index;
 }
 
-function buildSnippetIndex(snippets: Snippet[]): MiniSearch<SnippetSearchDocument> {
+export function buildSnippetIndex(snippets: Snippet[]): MiniSearch<SnippetSearchDocument> {
   const index = new MiniSearch<SnippetSearchDocument>({
     idField: 'id',
     fields: [...SNIPPET_FIELDS],
@@ -165,7 +165,13 @@ function inCategoryOrder(tasks: Task[], allCategories: Category[]): Task[] {
   );
 }
 
-const bundledIndex = buildIndex(bundledTasks);
+let bundledIndex: MiniSearch<SearchDocument> | undefined;
+
+/** Built on first use: no-options searches are used by tests, not by the app's startup path. */
+function getBundledIndex(): MiniSearch<SearchDocument> {
+  bundledIndex ??= buildIndex(bundledTasks);
+  return bundledIndex;
+}
 
 export function search(query: string, options: SearchOptions = {}): Task[] {
   const sourceTasks = options.tasks ?? bundledTasks;
@@ -183,7 +189,7 @@ export function search(query: string, options: SearchOptions = {}): Task[] {
     return inCategoryOrder(candidates, sourceCategories);
   }
 
-  const index = options.index ?? (options.tasks ? buildIndex(sourceTasks) : bundledIndex);
+  const index = options.index ?? (options.tasks ? buildIndex(sourceTasks) : getBundledIndex());
   const ranks = new Map(
     index.search(query.trim()).map((result, rank) => [String(result.id), rank]),
   );
@@ -211,13 +217,17 @@ export function search(query: string, options: SearchOptions = {}): Task[] {
   return candidates.filter((task) => ranks.has(task.id)).sort((left, right) => score(left) - score(right));
 }
 
-export function searchSnippets(query: string, snippets: Snippet[]): Snippet[] {
+export function searchSnippets(
+  query: string,
+  snippets: Snippet[],
+  index?: MiniSearch<SnippetSearchDocument>,
+): Snippet[] {
   if (query.trim().length === 0) {
     return [...snippets].sort((left, right) => right.updatedAt.localeCompare(left.updatedAt));
   }
 
   const ranks = new Map(
-    buildSnippetIndex(snippets)
+    (index ?? buildSnippetIndex(snippets))
       .search(query.trim())
       .map((result, rank) => [String(result.id), rank]),
   );

@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { categories, getManager, getPack, getTasksByCategory, managers, packs, tasks } from './index';
 import { validateDataset } from './validation';

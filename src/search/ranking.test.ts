@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import type { Manager, Variant } from '../data/types';
 import { sortVariants } from './ranking';

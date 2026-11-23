@@ -1,3 +1,4 @@
+// @vitest-environment node
 import type { VersionInfo } from '../data/types';
 import { describe, expect, it } from 'vitest';
 import { versionCompatibility } from './versionCompat';

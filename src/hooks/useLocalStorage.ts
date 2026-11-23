@@ -27,10 +27,16 @@ export function writeStoredValue<T>(key: string, value: T): void {
 /** Tiny typed localStorage hook. Reads and writes never throw. */
 export function useLocalStorage<T>(
   key: string,
-  initialValue: T,
+  initialValue: T | (() => T),
   isValid?: (value: unknown) => value is T,
 ) {
-  const [value, setValue] = useState<T>(() => readStoredValue(key, initialValue, isValid));
+  const [value, setValue] = useState<T>(() =>
+    readStoredValue(
+      key,
+      typeof initialValue === 'function' ? (initialValue as () => T)() : initialValue,
+      isValid,
+    ),
+  );
 
   useEffect(() => {
     writeStoredValue(key, value);

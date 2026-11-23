@@ -1,5 +1,10 @@
 import type { Category, Manager, Pack, PackOrdering, Task, Variant } from '../data/types';
-import { search, searchSnippets } from '../search';
+import {
+  buildIndex,
+  buildSnippetIndex,
+  search,
+  searchSnippets,
+} from '../search';
 import { sortVariants } from '../search/ranking';
 import { ALL_PACKS_ID, orderingForTask, packIdForTask } from './packs';
 import type { VerifiedFilter } from './preferences';
@@ -175,39 +180,108 @@ function orderByCategory(views: TaskView[], categories: Category[]): TaskView[] 
     .map(({ view }) => view);
 }
 
+interface SearchIndexes {
+  tasks: Task[];
+  snippets: Snippet[];
+  taskIndex: ReturnType<typeof buildIndex>;
+  snippetIndex: ReturnType<typeof buildSnippetIndex>;
+}
+
+interface CachedIndexes {
+  key: string;
+  taskSource: Task[];
+  snippetSource: Snippet[];
+  indexes: SearchIndexes;
+}
+
+/**
+ * Search indexes are rebuilt only when the underlying datasets or filters change,
+ * not on every keystroke. Entries are keyed by array identity so edits/snippets
+ * that replace an array always get a fresh index.
+ */
+const indexCache: CachedIndexes[] = [];
+const identities = new WeakMap<object, number>();
+let nextIdentity = 1;
+
+function identity(value: object): number {
+  let id = identities.get(value);
+  if (id === undefined) {
+    id = nextIdentity++;
+    identities.set(value, id);
+  }
+  return id;
+}
+
+function getIndexes(input: SelectorInput, views: TaskView[], categoryApplied: boolean): SearchIndexes {
+  const key = [
+    input.filters.view,
+    input.filters.verifiedFilter,
+    input.filters.packId,
+    categoryApplied ? input.filters.category ?? '' : '-',
+    identity(input.tasks),
+    identity(input.snippets),
+    identity(input.favorites),
+  ].join('|');
+
+  const cached = indexCache.find(
+    (entry) =>
+      entry.key === key &&
+      entry.taskSource === input.tasks &&
+      entry.snippetSource === input.snippets,
+  );
+  if (cached) return cached.indexes;
+
+  const tasks: Task[] = [];
+  const seenTaskIds = new Set<string>();
+  const snippets: Snippet[] = [];
+  const seenSnippetIds = new Set<string>();
+
+  for (const view of views) {
+    if (view.task && !seenTaskIds.has(view.task.id)) {
+      seenTaskIds.add(view.task.id);
+      tasks.push(view.task);
+    }
+    if (view.snippet && !seenSnippetIds.has(view.snippet.id)) {
+      seenSnippetIds.add(view.snippet.id);
+      snippets.push(view.snippet);
+    }
+  }
+
+  const indexes: SearchIndexes = {
+    tasks,
+    snippets,
+    taskIndex: buildIndex(tasks),
+    snippetIndex: buildSnippetIndex(snippets),
+  };
+  indexCache.push({ key, taskSource: input.tasks, snippetSource: input.snippets, indexes });
+  if (indexCache.length > 4) indexCache.shift();
+  return indexes;
+}
+
 /** 5. Search (MiniSearch ranks); snippets keep their own relevance order. */
 function applySearch(
   views: TaskView[],
   query: string,
   categories: Category[],
   signals: { favorites: string[]; usage: Record<string, number> },
+  getIndexes: () => SearchIndexes,
 ): TaskView[] {
   if (query.trim().length === 0) return orderByCategory(views, categories);
 
-  const tasksForIndex: Task[] = [];
-  const seenTaskIds = new Set<string>();
-  const snippetsForIndex: Snippet[] = [];
-  const seenSnippetIds = new Set<string>();
-
-  for (const view of views) {
-    if (view.task && !seenTaskIds.has(view.task.id)) {
-      seenTaskIds.add(view.task.id);
-      tasksForIndex.push(view.task);
-    }
-    if (view.snippet && !seenSnippetIds.has(view.snippet.id)) {
-      seenSnippetIds.add(view.snippet.id);
-      snippetsForIndex.push(view.snippet);
-    }
-  }
-
+  const indexes = getIndexes();
   const taskRanks = new Map(
-    search(query, { tasks: tasksForIndex, categories, signals }).map((task, rank) => [
-      task.id,
-      rank,
-    ]),
+    search(query, {
+      tasks: indexes.tasks,
+      categories,
+      signals,
+      index: indexes.taskIndex,
+    }).map((task, rank) => [task.id, rank]),
   );
   const snippetRanks = new Map(
-    searchSnippets(query, snippetsForIndex).map((snippet, rank) => [snippet.id, rank]),
+    searchSnippets(query, indexes.snippets, indexes.snippetIndex).map((snippet, rank) => [
+      snippet.id,
+      rank,
+    ]),
   );
 
   return views
@@ -271,9 +345,21 @@ export function selectTasks(input: SelectorInput): SelectorResult {
   const verified = applyVerified(scoped, input.filters.verifiedFilter);
   const packed = applyPack(verified, input.filters.packId, input.filters.query);
   const signals = { favorites: input.favorites, usage: input.usage ?? {} };
-  const searchedWithoutCategory = applySearch(packed, input.filters.query, input.categories, signals);
-  const withCategory = applyCategory(packed, input.filters.category);
-  const searched = applySearch(withCategory, input.filters.query, input.categories, signals);
+  const searchedWithoutCategory = applySearch(
+    packed,
+    input.filters.query,
+    input.categories,
+    signals,
+    () => getIndexes(input, packed, false),
+  );
+  const withCategory = input.filters.category
+    ? applyCategory(packed, input.filters.category)
+    : undefined;
+  const searched = withCategory
+    ? applySearch(withCategory, input.filters.query, input.categories, signals, () =>
+        getIndexes(input, withCategory, true),
+      )
+    : searchedWithoutCategory;
 
   const allManagers = input.managers;
   const selectedManagers = effectiveManagers(input.filters.managers, allManagers);

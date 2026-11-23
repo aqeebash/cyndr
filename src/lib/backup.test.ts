@@ -1,6 +1,15 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { tasks } from '../data';
-import { BACKUP_VERSION, createBackup, mergeBackup, parseBackup, serializeBackup } from './backup';
+import {
+  assertBackupSize,
+  BACKUP_VERSION,
+  createBackup,
+  MAX_BACKUP_BYTES,
+  mergeBackup,
+  parseBackup,
+  serializeBackup,
+} from './backup';
 import { DEFAULT_PREFERENCES } from './preferences';
 import type { Snippet } from './snippets';
 
@@ -18,6 +27,14 @@ function snippet(id: string, title: string): Snippet {
     updatedAt: '2026-01-01T00:00:00.000Z',
   };
 }
+
+describe('backup size guard', () => {
+  it('accepts normal backups and rejects oversized files', () => {
+    expect(() => assertBackupSize(1024)).not.toThrow();
+    expect(() => assertBackupSize(MAX_BACKUP_BYTES)).not.toThrow();
+    expect(() => assertBackupSize(MAX_BACKUP_BYTES + 1)).toThrow(/too large/);
+  });
+});
 
 describe('backup validation', () => {
   it('round-trips all user data with a version field', () => {

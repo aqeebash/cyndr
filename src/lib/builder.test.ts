@@ -1,3 +1,4 @@
+// @vitest-environment node
 import type { CommandArgument } from '../data/types';
 import { describe, expect, it } from 'vitest';
 import { builderBase, buildCommand, defaultBuilderValues } from './builder';

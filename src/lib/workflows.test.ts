@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { createWorkflow, duplicateWorkflow, moveWorkflowStep, previewWorkflow } from './workflows';
 

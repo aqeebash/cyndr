@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { flags, tasks } from '../data';
 import type { Flag, Task } from '../data/types';

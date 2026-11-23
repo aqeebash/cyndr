@@ -1,6 +1,7 @@
 import { Download, Upload } from 'lucide-react';
 import { useRef, useState, type ChangeEvent } from 'react';
 import {
+  assertBackupSize,
   backupToUserData,
   createBackup,
   downloadBackup,
@@ -51,6 +52,7 @@ export function BackupPanel({
     setReading(true);
 
     try {
+      assertBackupSize(file.size);
       setPending(parseBackup(await file.text()));
     } catch (cause) {
       setError(errorMessage(cause));

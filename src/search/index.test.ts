@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { categories, tasks } from '../data';
 import { MY_COMMANDS_CATEGORY_ID, type Snippet } from '../lib/snippets';

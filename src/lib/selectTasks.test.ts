@@ -90,6 +90,26 @@ function select(
 }
 
 describe('selectTasks', () => {
+  it('rebuilds search results when the snippets array is replaced', () => {
+    const originalSnippets = [snippet];
+    const edited = {
+      ...snippet,
+      title: 'unrelated title',
+      command: 'totally-other-tool run',
+    };
+    const editedSnippets = [edited];
+
+    expect(select({ query: 'my-cli' }, { snippets: originalSnippets }).tasks).toContainEqual(
+      expect.objectContaining({ id: snippet.id }),
+    );
+    expect(select({ query: 'my-cli' }, { snippets: editedSnippets }).tasks).not.toContainEqual(
+      expect.objectContaining({ id: snippet.id }),
+    );
+    expect(
+      select({ query: 'unrelated title' }, { snippets: editedSnippets }).tasks,
+    ).toContainEqual(expect.objectContaining({ id: snippet.id }));
+  });
+
   it('1. agrees on the unfiltered total across all three "All" counts', () => {
     const result = select();
 

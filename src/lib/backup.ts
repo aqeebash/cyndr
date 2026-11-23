@@ -9,6 +9,15 @@ import { workflowSchema, type Workflow } from './workflows';
 
 export const BACKUP_VERSION = 3;
 
+/** Guards against reading an unbounded file into memory during import. */
+export const MAX_BACKUP_BYTES = 25 * 1024 * 1024;
+
+export function assertBackupSize(bytes: number): void {
+  if (bytes > MAX_BACKUP_BYTES) {
+    throw new Error('Backup file is too large (maximum 25 MB).');
+  }
+}
+
 const searchEntrySchema = z
   .object({ term: z.string().min(1), count: z.number(), at: z.string() })
   .strict();
