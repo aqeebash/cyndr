@@ -8,6 +8,13 @@
     "aliases": ["show tables", "psql dt", "list postgres tables"],
     "verified": true,
     "verifiedOn": "2026-11-23",
+    "docs": ["https://www.postgresql.org/docs/current/app-psql.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.postgresql.org/docs/current/app-psql.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "psql",
@@ -24,14 +31,7 @@
         }
       }
     ],
-    "safety": "read-only",
-    "docs": ["https://www.postgresql.org/docs/current/app-psql.html"],
-    "verification": {
-      "status": "verified-docs",
-      "method": "documentation",
-      "source": "https://www.postgresql.org/docs/current/app-psql.html",
-      "verifiedOn": "2026-11-23"
-    }
+    "safety": "read-only"
   },
   {
     "id": "pg-tables-describe",
@@ -42,6 +42,13 @@
     "aliases": ["describe table", "postgres describe", "table schema"],
     "verified": true,
     "verifiedOn": "2026-11-23",
+    "docs": ["https://www.postgresql.org/docs/current/app-psql.html"],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.postgresql.org/docs/current/app-psql.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "psql",
@@ -58,14 +65,7 @@
         }
       }
     ],
-    "safety": "read-only",
-    "docs": ["https://www.postgresql.org/docs/current/app-psql.html"],
-    "verification": {
-      "status": "verified-docs",
-      "method": "documentation",
-      "source": "https://www.postgresql.org/docs/current/app-psql.html",
-      "verifiedOn": "2026-11-23"
-    }
+    "safety": "read-only"
   },
   {
     "id": "pg-tables-sizes",
@@ -74,7 +74,18 @@
     "description": "Ranks tables in a database by their total on-disk size.",
     "tags": ["postgres", "table size", "disk", "pg_total_relation_size", "sql"],
     "aliases": ["largest tables", "table disk usage", "postgres table sizes"],
-    "verified": false,
+    "verified": true,
+    "verifiedOn": "2026-11-23",
+    "docs": [
+      "https://www.postgresql.org/docs/current/monitoring-stats.html",
+      "https://www.postgresql.org/docs/current/functions-admin.html"
+    ],
+    "verification": {
+      "status": "verified-docs",
+      "method": "documentation",
+      "source": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+      "verifiedOn": "2026-11-23"
+    },
     "variants": [
       {
         "manager": "psql",
@@ -83,13 +94,13 @@
         "note": "pg_total_relation_size includes indexes and TOAST data; limit the result with LIMIT <n> if needed.",
         "safety": "read-only",
         "verification": {
-          "status": "unverified"
+          "status": "verified-docs",
+          "method": "documentation",
+          "source": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+          "verifiedOn": "2026-11-23"
         }
       }
     ],
-    "safety": "read-only",
-    "verification": {
-      "status": "unverified"
-    }
+    "safety": "read-only"
   }
 ]
